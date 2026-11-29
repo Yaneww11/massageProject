@@ -21,8 +21,12 @@ The one-way action that closes Photo Proofing for a Reservation. Once finalized,
 _Avoid_: submitting, locking
 
 **Proof Derivative**:
-A signed, time-limited, watermarked copy of an Image shown to a client during Photo Proofing, tied to that specific client's identity. The original Image file is never served directly.
-_Avoid_: preview, thumbnail
+The watermarked copy of an Image that a Proofing Gallery keeps instead of the original. It is made when the Image is uploaded, carries the client's identity and the gallery's Watermark Settings, and is the only copy the site ever stores. The original stays on the photographer's computer and is found again by its original file name.
+_Avoid_: preview, thumbnail, derivative cache
+
+**Watermark Settings**:
+How a Proofing Gallery's Proof Derivatives are watermarked and sized: watermark density, size, opacity, placement, and the largest size a client can see. Each new gallery starts from the studio's defaults and may override them; they are fixed once the gallery's first Image is uploaded, and changing them means uploading the Images again. The client's identity is always part of the watermark.
+_Avoid_: protection settings, proof settings
 
 **Photo Viewer**:
 The full-screen, one-Image-at-a-time view inside Photo Proofing, opened by clicking an Image in the grid. The client steps through the Proofing Gallery in it and can mark, label, comment on, or pick an Image for comparison without returning to the grid.
@@ -33,7 +37,7 @@ The Gallery attached to a Reservation (`Reservation.gallery`) that the client re
 _Avoid_: the gallery, reservation gallery
 
 **Draft Gallery**:
-A Gallery whose images are still being uploaded — not yet attached to its Reservation, and never seen by the client. Uploading hundreds of images takes many requests, so a Gallery exists in this state for minutes at a time, and can be abandoned and resumed. Becomes a Proofing Gallery or Final Gallery on Publishing.
+A Gallery whose images are still being uploaded — not yet attached to its Reservation, and never seen by the client. Uploading hundreds of images takes many requests, so a Gallery exists in this state for minutes at a time, and can be abandoned and resumed. Becomes a Proofing Gallery on Publishing.
 _Avoid_: unfinished gallery, pending gallery, incomplete upload
 
 **Publishing**:
@@ -44,12 +48,8 @@ _Avoid_: finishing upload, completing the gallery
 A read-only rendering of Photo Proofing for one Reservation awaiting client review, exactly as its client sees it right now — their marks, PhotoLabels, comments, and Proof Derivatives watermarked with the client's identity — opened by the Reservation's specialist or by staff to check the Proofing Gallery. It can never change ImageProof state or perform Finalizing.
 _Avoid_: impersonation, login as client
 
-**Final Gallery**:
-The Gallery attached to a Reservation (`Reservation.final_gallery`) holding the specialist's edited, delivered Images — created only after Finalizing, separate from the Proofing Gallery.
-_Avoid_: edited photos, deliverables
-
 **Marked Photos**:
-The specialist-facing view of the Images a client marked as favorite during Photo Proofing (with their PhotoLabels and comments), shown once Finalizing has happened so the specialist can download them for editing.
+The specialist-facing view of the Images a client marked as favorite during Photo Proofing (with their PhotoLabels and comments), shown once Finalizing has happened. Each shows its original file name, so the specialist can find and edit the matching original on their own computer.
 _Avoid_: selections, picks, client selections
 
 **Final Delivery**:
