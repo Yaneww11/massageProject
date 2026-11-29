@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: massageProject\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 19:03+0200\n"
+"POT-Creation-Date: 2026-11-29 15:20+0200\n"
 "PO-Revision-Date: 2026-10-09 12:46+0000\n"
 "Last-Translator: Yane Yanev <admin@admin.com>\n"
 "Language-Team: Bulgarian\n"
@@ -88,7 +88,7 @@ msgstr "Парола"
 msgid "Имейлът не е потвърден."
 msgstr "Имейлът не е потвърден."
 
-#: massageProject/accounts/forms.py:112 massageProject/main_app/models.py:1049
+#: massageProject/accounts/forms.py:112 massageProject/main_app/models.py:1060
 #: templates/partials/auth_modal.html:73
 msgid "Име"
 msgstr ""
@@ -159,7 +159,7 @@ msgstr "Вход"
 
 #: massageProject/main_app/admin.py:32 massageProject/main_app/forms.py:177
 #: massageProject/settings.py:401
-#: templates/pages/proofing_gallery_upload.html:36
+#: templates/pages/proofing_gallery_upload.html:45
 msgid "Снимки"
 msgstr "Снимки"
 
@@ -291,13 +291,13 @@ msgstr ""
 msgid "Качване на много снимки"
 msgstr "Качване на много снимки"
 
-#: massageProject/main_app/admin.py:330 massageProject/main_app/views.py:630
-#: massageProject/main_app/views.py:836
+#: massageProject/main_app/admin.py:330 massageProject/main_app/views.py:631
+#: massageProject/main_app/views.py:837
 #, python-format
 msgid "Галерията може да съдържа най-много %(cap)d снимки."
 msgstr "Галерията може да съдържа най-много %(cap)d снимки."
 
-#: massageProject/main_app/admin.py:345 massageProject/main_app/views.py:413
+#: massageProject/main_app/admin.py:345 massageProject/main_app/views.py:414
 #, python-format
 msgid "Пропусната %(name)s: %(error)s"
 msgstr "Пропусната %(name)s: %(error)s"
@@ -424,8 +424,7 @@ msgstr ""
 msgid "Изберете начален и краен час или отметнете „Цели дни“."
 msgstr ""
 
-#: massageProject/main_app/forms.py:176 massageProject/main_app/models.py:706
-#: templates/pages/proofing_gallery_upload.html:30
+#: massageProject/main_app/forms.py:176 massageProject/main_app/models.py:708
 #: templates/pages/reservation.html:11
 msgid "Резервация"
 msgstr "Резервация"
@@ -442,10 +441,10 @@ msgstr "Наименование"
 msgid "Показва се като таб-категория на страницата с услуги."
 msgstr ""
 
-#: massageProject/main_app/models.py:27 massageProject/main_app/models.py:886
-#: massageProject/main_app/models.py:1012
-#: massageProject/main_app/models.py:1057
-#: massageProject/main_app/models.py:1191
+#: massageProject/main_app/models.py:27 massageProject/main_app/models.py:888
+#: massageProject/main_app/models.py:1017
+#: massageProject/main_app/models.py:1068
+#: massageProject/main_app/models.py:1202
 msgid "Ред"
 msgstr "Ред"
 
@@ -461,114 +460,114 @@ msgstr "Група услуги"
 msgid "Групи услуги"
 msgstr "Групи услуги"
 
-#: massageProject/main_app/models.py:83
+#: massageProject/main_app/models.py:85
 msgid ""
 "Показва се в предпочитаните услуги на началната страница, на страницата с "
 "услуги и навсякъде в процеса на резервация."
 msgstr ""
 
-#: massageProject/main_app/models.py:89
+#: massageProject/main_app/models.py:91
 msgid ""
 "Показва се разгънат (при клик \"Научете повече\" / върху картата) в "
 "предпочитаните услуги на началната страница и на страницата с услуги. "
 "Поддържа удебелен и наклонен текст, списъци и нови редове."
 msgstr ""
 
-#: massageProject/main_app/models.py:98
+#: massageProject/main_app/models.py:100
 msgid ""
 "Показва се на страницата с услуги и в предпочитаните услуги на началната "
 "страница."
 msgstr ""
 
-#: massageProject/main_app/models.py:104
+#: massageProject/main_app/models.py:106
 msgid ""
 "Показва се на страницата с услуги и в предпочитаните услуги на началната "
 "страница; използва се и за изчисляване на свободните часове за резервация."
 msgstr ""
 
-#: massageProject/main_app/models.py:112
+#: massageProject/main_app/models.py:114
 msgid ""
 "Кратък текст, показван в предпочитаните услуги на началната страница и във "
 "всяка карта на страницата с услуги."
 msgstr ""
 
-#: massageProject/main_app/models.py:119
+#: massageProject/main_app/models.py:121
 msgid ""
 "Показва се на картата в страницата с услуги и в предпочитаните услуги на "
 "началната страница. Ако е празно, се показва градиентен placeholder."
 msgstr ""
 
-#: massageProject/main_app/models.py:129
+#: massageProject/main_app/models.py:131
 msgid ""
 "Когато е отметнато, услугата се показва в секция \"Предпочитани услуги\" на "
 "началната страница (максимум 3)."
 msgstr ""
 
-#: massageProject/main_app/models.py:139
+#: massageProject/main_app/models.py:141
 msgid "Група"
 msgstr "Група"
 
-#: massageProject/main_app/models.py:140
+#: massageProject/main_app/models.py:142
 msgid ""
 "Определя под кой таб-категория е класирана услугата на страницата с услуги."
 msgstr ""
 
-#: massageProject/main_app/models.py:145
+#: massageProject/main_app/models.py:147
 msgid "Услуга"
 msgstr ""
 
-#: massageProject/main_app/models.py:146 massageProject/settings.py:352
+#: massageProject/main_app/models.py:148 massageProject/settings.py:352
 #: templates/partials/header.html:33 templates/partials/header.html:125
 msgid "Услуги"
 msgstr ""
 
-#: massageProject/main_app/models.py:155
+#: massageProject/main_app/models.py:157
 msgid "Можете да изберете най-много 3 предпочитани масажа."
 msgstr ""
 
-#: massageProject/main_app/models.py:166
+#: massageProject/main_app/models.py:168
 msgid ""
 "Показва се в селектора на терапевти на страницата за резервация и в профила "
 "на клиента (предстоящи/минали резервации)."
 msgstr ""
 
-#: massageProject/main_app/models.py:171
+#: massageProject/main_app/models.py:173
 msgid ""
 "Показва се като кратко био в селектора на терапевти на страницата за "
 "резервация."
 msgstr ""
 
-#: massageProject/main_app/models.py:185
+#: massageProject/main_app/models.py:187
 msgid "Терапевт"
 msgstr ""
 
-#: massageProject/main_app/models.py:186
+#: massageProject/main_app/models.py:188
 msgid "Терапевти"
 msgstr ""
 
-#: massageProject/main_app/models.py:200 massageProject/main_app/models.py:206
+#: massageProject/main_app/models.py:202 massageProject/main_app/models.py:208
 msgid ""
 "Не се показва директно, но определя кои часове се предлагат на клиентите при "
 "резервация с този терапевт в този ден."
 msgstr ""
 
 # Templates - working_hours
-#: massageProject/main_app/models.py:213 massageProject/main_app/models.py:214
+#: massageProject/main_app/models.py:215 massageProject/main_app/models.py:216
 #: massageProject/settings.py:362 templates/pages/home.html:147
 msgid "Работно време"
 msgstr ""
 
-#: massageProject/main_app/models.py:225
+#: massageProject/main_app/models.py:227
 msgid ""
 "Използва се като алтернативен текст (alt) на снимката на студиото в страница "
 "\"За нас\"."
 msgstr ""
 
-#: massageProject/main_app/models.py:228
+#: massageProject/main_app/models.py:230
 msgid "Показва се като основен текст в страница \"За нас\"."
 msgstr ""
 
-#: massageProject/main_app/models.py:233
+#: massageProject/main_app/models.py:235
 msgid ""
 "Снимката се показва в естествените си пропорции (без изрязване), с "
 "ограничена максимална ширина. За симетричен и професионален вид препоръчваме "
@@ -584,13 +583,13 @@ msgstr ""
 "изглеждат непропорционално до текста. Показва се като главна снимка в "
 "страница \"За нас\"."
 
-#: massageProject/main_app/models.py:242
+#: massageProject/main_app/models.py:244
 msgid ""
 "Показва се в контактната карта в профила на клиента и в долния колонтитул "
 "(footer) на сайта."
 msgstr ""
 
-#: massageProject/main_app/models.py:247
+#: massageProject/main_app/models.py:249
 msgid ""
 "Показва се в профила на клиента и в долния колонтитул (footer) на сайта като "
 "линк за обаждане. Показва се и в подканата за вход, която виждат клиенти, "
@@ -600,16 +599,16 @@ msgstr ""
 "линк за обаждане. Показва се и в подканата за вход, която виждат клиенти, "
 "записали се по телефона."
 
-#: massageProject/main_app/models.py:253
+#: massageProject/main_app/models.py:255
 msgid "Показва се в долния колонтитул (footer) на сайта като mailto линк."
 msgstr ""
 
-#: massageProject/main_app/models.py:257 massageProject/main_app/models.py:261
-#: massageProject/main_app/models.py:265
+#: massageProject/main_app/models.py:259 massageProject/main_app/models.py:263
+#: massageProject/main_app/models.py:267
 msgid "Показва се като социална икона в долния колонтитул (footer) на сайта."
 msgstr ""
 
-#: massageProject/main_app/models.py:271
+#: massageProject/main_app/models.py:273
 msgid ""
 "JSON обект с показатели (изберете кои да покажете, останалите се скриват): "
 "{\"years_of_practice\": \"8+\", \"clients_served\": \"500+\", "
@@ -623,7 +622,7 @@ msgstr ""
 "years_of_practice, clients_served и certifications_count се показват като "
 "карти с показатели в страница \"За нас\"."
 
-#: massageProject/main_app/models.py:280
+#: massageProject/main_app/models.py:282
 msgid ""
 "JSON обект с два списъка — \"training\" и \"recognition\". Всеки елемент: "
 "title, subtitle, по избор year и description. Празен списък скрива "
@@ -639,7 +638,7 @@ msgstr ""
 "\"...\"}], \"recognition\": []}. Показва се като секция \"Обучения/"
 "Признания\" в страница \"За нас\"."
 
-#: massageProject/main_app/models.py:290
+#: massageProject/main_app/models.py:292
 msgid ""
 "JSON списък от въпроси и отговори. Празен списък скрива секцията. Пример: "
 "[{\"question\": \"Приемате ли без резервация?\", \"answer\": \"Не, само с "
@@ -652,66 +651,66 @@ msgstr ""
 "и отговори в страница \"За нас\"."
 
 # Templates - footer
-#: massageProject/main_app/models.py:297 massageProject/settings.py:343
+#: massageProject/main_app/models.py:299 massageProject/settings.py:343
 msgid "Студио"
 msgstr ""
 
-#: massageProject/main_app/models.py:298
+#: massageProject/main_app/models.py:300
 msgid "Студиа"
 msgstr ""
 
 # models.py - MessageReservation STATUS_CHOICES
-#: massageProject/main_app/models.py:314
+#: massageProject/main_app/models.py:316
 msgid "Предстояща"
 msgstr ""
 
-#: massageProject/main_app/models.py:315
+#: massageProject/main_app/models.py:317
 msgid "Завършена"
 msgstr ""
 
-#: massageProject/main_app/models.py:316
+#: massageProject/main_app/models.py:318
 msgid "Не се е явил"
 msgstr ""
 
-#: massageProject/main_app/models.py:317
+#: massageProject/main_app/models.py:319
 msgid "Отказана"
 msgstr ""
 
-#: massageProject/main_app/models.py:327
+#: massageProject/main_app/models.py:329
 msgid "Финалите са доставени"
 msgstr "Финалите са доставени"
 
-#: massageProject/main_app/models.py:328
+#: massageProject/main_app/models.py:330
 msgid "В процес на обработка"
 msgstr "В процес на обработка"
 
-#: massageProject/main_app/models.py:329
+#: massageProject/main_app/models.py:331
 msgid "Изчаква преглед от клиента"
 msgstr "Изчаква преглед от клиента"
 
-#: massageProject/main_app/models.py:330
+#: massageProject/main_app/models.py:332
 msgid "Галерията е качена"
 msgstr ""
 
-#: massageProject/main_app/models.py:338 massageProject/main_app/models.py:345
-#: massageProject/main_app/models.py:355 massageProject/main_app/models.py:359
+#: massageProject/main_app/models.py:340 massageProject/main_app/models.py:347
+#: massageProject/main_app/models.py:357 massageProject/main_app/models.py:361
 msgid ""
 "Показва се в потвърждението на резервацията и в списъка с резервации в "
 "профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:367
+#: massageProject/main_app/models.py:369
 msgid ""
 "Определя дали резервацията се показва като предстояща или минала в профила "
 "на клиента (или изобщо не се показва, ако е отказана)."
 msgstr ""
 
-#: massageProject/main_app/models.py:382
+#: massageProject/main_app/models.py:384
 msgid ""
 "Показва се на клиента при преглед, редакция или отказ на резервацията му."
 msgstr ""
 
-#: massageProject/main_app/models.py:396
+#: massageProject/main_app/models.py:398
 msgid ""
 "Кога финалните снимки са предадени на клиента. Когато е попълнено, в профила "
 "на клиента, под съответната резервация, се показва редът „Финалните снимки "
@@ -729,7 +728,7 @@ msgstr ""
 "изчисти и на ръка тук. Може да се зададе само след като клиентът е "
 "финализирал прегледа на снимките си."
 
-#: massageProject/main_app/models.py:408
+#: massageProject/main_app/models.py:410
 msgid ""
 "Отбележете, когато галерията е готова и клиентът трябва да прегледа и "
 "маркира снимките си в профила си. Показва се на страницата за преглед на "
@@ -747,11 +746,11 @@ msgstr ""
 "бутонът „Преглед като клиент“, с който може да се види страницата за преглед "
 "на снимки така, както я вижда клиентът."
 
-#: massageProject/main_app/models.py:420
+#: massageProject/main_app/models.py:422
 msgid "Да бъде ли изпратено уведомление до клиента при създаване на галерия?"
 msgstr ""
 
-#: massageProject/main_app/models.py:426
+#: massageProject/main_app/models.py:428
 msgid ""
 "Кога клиентът е финализирал избора на снимки от страницата за преглед на "
 "снимки от резервацията си. Докато е попълнено, клиентът вижда страницата "
@@ -761,7 +760,7 @@ msgstr ""
 "снимки от резервацията си. Докато е попълнено, клиентът вижда страницата "
 "като заключена за преглед."
 
-#: massageProject/main_app/models.py:497
+#: massageProject/main_app/models.py:499
 msgid ""
 "Финалните снимки могат да бъдат отбелязани като предадени само след като "
 "клиентът е финализирал прегледа на снимките си."
@@ -770,104 +769,104 @@ msgstr ""
 "клиентът е финализирал прегледа на снимките си."
 
 # models.py - validation errors
-#: massageProject/main_app/models.py:525
+#: massageProject/main_app/models.py:527
 msgid "Резервация трябва да се направи поне 2 часа предварително."
 msgstr ""
 
-#: massageProject/main_app/models.py:531
+#: massageProject/main_app/models.py:533
 #, python-format
 msgid "%(name)s не работи в този ден."
 msgstr ""
 
-#: massageProject/main_app/models.py:541
+#: massageProject/main_app/models.py:543
 #, python-format
 msgid ""
 "Избраният час е извън работното време на %(name)s (%(start)s - %(end)s)."
 msgstr ""
 
-#: massageProject/main_app/models.py:562
+#: massageProject/main_app/models.py:564
 #, python-format
 msgid "%(name)s отсъства в избрания час."
 msgstr ""
 
-#: massageProject/main_app/models.py:579
+#: massageProject/main_app/models.py:581
 #, python-format
 msgid "Часът се застъпва с друга резервация за %(name)s."
 msgstr ""
 
-#: massageProject/main_app/models.py:707 massageProject/settings.py:380
+#: massageProject/main_app/models.py:709 massageProject/settings.py:380
 msgid "Резервации"
 msgstr ""
 
-#: massageProject/main_app/models.py:729
+#: massageProject/main_app/models.py:731
 msgid "Показва се в секция „Отсъствия“ в профила на терапевта и на персонала."
 msgstr ""
 
-#: massageProject/main_app/models.py:733
+#: massageProject/main_app/models.py:735
 msgid ""
 "Начало на отсъствието (на кръгъл час или половин час). Показва се в секция "
 "„Отсъствия“ в профила; часовете в този период не се предлагат на клиентите "
 "за резервация."
 msgstr ""
 
-#: massageProject/main_app/models.py:739
+#: massageProject/main_app/models.py:741
 msgid ""
 "Край на отсъствието (на кръгъл час или половин час). Показва се в секция "
 "„Отсъствия“ в профила; часовете в този период не се предлагат на клиентите "
 "за резервация."
 msgstr ""
 
-#: massageProject/main_app/models.py:748
+#: massageProject/main_app/models.py:750
 msgid ""
 "Лична бележка — показва се само в секция „Отсъствия“ в профила на терапевта "
 "и на персонала, никога на клиентите."
 msgstr ""
 
-#: massageProject/main_app/models.py:763
+#: massageProject/main_app/models.py:765
 msgid "Отсъствие"
 msgstr ""
 
-#: massageProject/main_app/models.py:764
+#: massageProject/main_app/models.py:766
 #: templates/partials/time_off_section.html:5
 msgid "Отсъствия"
 msgstr ""
 
-#: massageProject/main_app/models.py:771
+#: massageProject/main_app/models.py:773
 msgid "Краят на отсъствието трябва да е след началото."
 msgstr ""
 
-#: massageProject/main_app/models.py:775
+#: massageProject/main_app/models.py:777
 msgid "Началото и краят трябва да са на кръгъл час или половин час."
 msgstr ""
 
-#: massageProject/main_app/models.py:780
+#: massageProject/main_app/models.py:782
 msgid "Краят на отсъствието трябва да е в бъдещето."
 msgstr ""
 
-#: massageProject/main_app/models.py:795
+#: massageProject/main_app/models.py:797
 #, python-format
 msgid "Отсъствието се застъпва с активни резервации: %(clashes)s."
 msgstr ""
 
-#: massageProject/main_app/models.py:833 massageProject/main_app/models.py:1138
+#: massageProject/main_app/models.py:835 massageProject/main_app/models.py:1149
 #: massageProject/settings.py:347 templates/partials/header.html:21
 #: templates/partials/header.html:116
 msgid "Начална страница"
 msgstr "Начална страница"
 
-#: massageProject/main_app/models.py:834
+#: massageProject/main_app/models.py:836
 msgid "Преглед на снимки"
 msgstr "Преглед на снимки"
 
-#: massageProject/main_app/models.py:835
+#: massageProject/main_app/models.py:837
 msgid "Албум"
 msgstr "Албум"
 
-#: massageProject/main_app/models.py:855
+#: massageProject/main_app/models.py:857
 msgid "Тип галерия"
 msgstr "Тип галерия"
 
-#: massageProject/main_app/models.py:857
+#: massageProject/main_app/models.py:859
 #, fuzzy
 #| msgid ""
 #| "Определя къде се показва тази галерия: \"Начална страница\" — секцията с "
@@ -887,11 +886,11 @@ msgstr ""
 "се като самостоятелен албум на страницата с галерии; \"Финална галерия\" — "
 "готовите, обработени снимки, доставени на клиента."
 
-#: massageProject/main_app/models.py:864
+#: massageProject/main_app/models.py:866
 msgid "Заглавие"
 msgstr "Заглавие"
 
-#: massageProject/main_app/models.py:866
+#: massageProject/main_app/models.py:868
 msgid ""
 "За албуми: показва се като заглавие на албума на страницата с галерии и на "
 "собствената му страница (задължително за албуми). За началната страница: "
@@ -901,11 +900,11 @@ msgstr ""
 "собствената му страница (задължително за албуми). За началната страница: "
 "показва се като малък надпис над секцията с галерия."
 
-#: massageProject/main_app/models.py:872
+#: massageProject/main_app/models.py:874
 msgid "Описание"
 msgstr "Описание"
 
-#: massageProject/main_app/models.py:874
+#: massageProject/main_app/models.py:876
 msgid ""
 "За албуми: показва се на собствената страница на албума. За началната "
 "страница: показва се като заглавие на секцията с галерия."
@@ -913,11 +912,11 @@ msgstr ""
 "За албуми: показва се на собствената страница на албума. За началната "
 "страница: показва се като заглавие на секцията с галерия."
 
-#: massageProject/main_app/models.py:879
+#: massageProject/main_app/models.py:881
 msgid "Slug"
 msgstr "Slug"
 
-#: massageProject/main_app/models.py:881
+#: massageProject/main_app/models.py:883
 msgid ""
 "Използва се за изграждане на адреса (URL) на страницата на албума. Не се "
 "използва за другите типове галерии."
@@ -925,50 +924,50 @@ msgstr ""
 "Използва се за изграждане на адреса (URL) на страницата на албума. Не се "
 "използва за другите типове галерии."
 
-#: massageProject/main_app/models.py:887
+#: massageProject/main_app/models.py:889
 msgid "Определя реда, в който албумите се показват на страницата с галерии."
 msgstr "Определя реда, в който албумите се показват на страницата с галерии."
 
-#: massageProject/main_app/models.py:894
+#: massageProject/main_app/models.py:896
 msgid "Чернова към резервация"
 msgstr "Чернова към резервация"
 
-#: massageProject/main_app/models.py:897
+#: massageProject/main_app/models.py:899
 msgid "Публикувана на"
 msgstr "Публикувана на"
 
-#: massageProject/main_app/models.py:902 massageProject/main_app/models.py:981
-#: massageProject/main_app/models.py:1046 massageProject/settings.py:392
+#: massageProject/main_app/models.py:904 massageProject/main_app/models.py:983
+#: massageProject/main_app/models.py:1057 massageProject/settings.py:392
 #: templates/pages/gallery.html:9 templates/partials/header.html:36
 #: templates/partials/header.html:126
 msgid "Галерия"
 msgstr "Галерия"
 
-#: massageProject/main_app/models.py:903 massageProject/settings.py:396
+#: massageProject/main_app/models.py:905 massageProject/settings.py:396
 msgid "Галерии"
 msgstr "Галерии"
 
-#: massageProject/main_app/models.py:912
+#: massageProject/main_app/models.py:914
 msgid "Може да има само една галерия от тип \"Начална страница\"."
 msgstr "Може да има само една галерия от тип \"Начална страница\"."
 
-#: massageProject/main_app/models.py:915
+#: massageProject/main_app/models.py:917
 msgid "Заглавието е задължително за галерии от тип \"Албум\"."
 msgstr "Заглавието е задължително за галерии от тип \"Албум\"."
 
-#: massageProject/main_app/models.py:971
+#: massageProject/main_app/models.py:973
 msgid "Горе"
 msgstr "Горе"
 
-#: massageProject/main_app/models.py:972
+#: massageProject/main_app/models.py:974
 msgid "В центъра"
 msgstr "В центъра"
 
-#: massageProject/main_app/models.py:973
+#: massageProject/main_app/models.py:975
 msgid "Долу"
 msgstr "Долу"
 
-#: massageProject/main_app/models.py:986
+#: massageProject/main_app/models.py:988
 msgid ""
 "Показва се в секцията с галерия на началната страница, или на страницата на "
 "албума (и като корична снимка на албума на страницата с галерии, ако е "
@@ -980,11 +979,11 @@ msgstr ""
 "първата по ред). Оразмерява се и се компресира автоматично при качване — "
 "няма нужда снимката да бъде обработена предварително."
 
-#: massageProject/main_app/models.py:994
+#: massageProject/main_app/models.py:996
 msgid "Позиция при изрязване"
 msgstr "Позиция при изрязване"
 
-#: massageProject/main_app/models.py:996
+#: massageProject/main_app/models.py:998
 msgid ""
 "Определя коя част от снимката да остане видима, когато тя бъде изрязана да "
 "пасне на рамка — в секцията с галерия и началния банер на началната "
@@ -996,19 +995,19 @@ msgstr ""
 "страница, и в плочките на страницата с галерии. Използвайте, ако важната "
 "част от снимката е отрязана при показването й."
 
-#: massageProject/main_app/models.py:1004
+#: massageProject/main_app/models.py:1006
 msgid "Използва се като алтернативен текст (alt) за тази снимка."
 msgstr "Използва се като алтернативен текст (alt) за тази снимка."
 
-#: massageProject/main_app/models.py:1009
+#: massageProject/main_app/models.py:1014
 msgid "Име на файла при качване"
 msgstr "Име на файла при качване"
 
-#: massageProject/main_app/models.py:1010
+#: massageProject/main_app/models.py:1015
 msgid "Размер при качване"
 msgstr "Размер при качване"
 
-#: massageProject/main_app/models.py:1014
+#: massageProject/main_app/models.py:1019
 msgid ""
 "Определя реда, в който снимките се показват в галерията/албума, и коя се "
 "използва като корична (първата по ред)."
@@ -1016,15 +1015,15 @@ msgstr ""
 "Определя реда, в който снимките се показват в галерията/албума, и коя се "
 "използва като корична (първата по ред)."
 
-#: massageProject/main_app/models.py:1021
+#: massageProject/main_app/models.py:1026
 msgid "Изображение"
 msgstr ""
 
-#: massageProject/main_app/models.py:1022
+#: massageProject/main_app/models.py:1027
 msgid "Изображения"
 msgstr ""
 
-#: massageProject/main_app/models.py:1037
+#: massageProject/main_app/models.py:1048
 #, python-format
 msgid ""
 "Снимката е твърде малка (%(width)dx%(height)d px). Минималният размер е "
@@ -1033,7 +1032,7 @@ msgstr ""
 "Снимката е твърде малка (%(width)dx%(height)d px). Минималният размер е "
 "%(min)dpx от по-късата страна."
 
-#: massageProject/main_app/models.py:1051
+#: massageProject/main_app/models.py:1062
 msgid ""
 "Името на етикета, който клиентът вижда и може да прикачи към снимки при "
 "преглед на снимките от своята резервация. Показва се и на специалиста в "
@@ -1043,7 +1042,7 @@ msgstr ""
 "преглед на снимките от своята резервация. Показва се и на специалиста в "
 "изгледа \"Маркирани снимки\"."
 
-#: massageProject/main_app/models.py:1059
+#: massageProject/main_app/models.py:1070
 msgid ""
 "Определя реда, в който етикетите се показват на клиента при преглед на "
 "снимките от своята резервация."
@@ -1051,15 +1050,15 @@ msgstr ""
 "Определя реда, в който етикетите се показват на клиента при преглед на "
 "снимките от своята резервация."
 
-#: massageProject/main_app/models.py:1066
+#: massageProject/main_app/models.py:1077
 msgid "Етикет за преглед на снимки"
 msgstr "Етикет за преглед на снимки"
 
-#: massageProject/main_app/models.py:1067
+#: massageProject/main_app/models.py:1078
 msgid "Етикети за преглед на снимки"
 msgstr "Етикети за преглед на снимки"
 
-#: massageProject/main_app/models.py:1078
+#: massageProject/main_app/models.py:1089
 msgid ""
 "Дали клиентът е маркирал тази снимка като любима при преглед на снимките от "
 "своята резервация."
@@ -1067,7 +1066,7 @@ msgstr ""
 "Дали клиентът е маркирал тази снимка като любима при преглед на снимките от "
 "своята резервация."
 
-#: massageProject/main_app/models.py:1085
+#: massageProject/main_app/models.py:1096
 msgid ""
 "Забележка или коментар, което клиентът е написал за тази снимка при преглед "
 "на снимките от своята резервация."
@@ -1075,7 +1074,7 @@ msgstr ""
 "Забележка или коментар, което клиентът е написал за тази снимка при преглед "
 "на снимките от своята резервация."
 
-#: massageProject/main_app/models.py:1092
+#: massageProject/main_app/models.py:1103
 msgid ""
 "Етикетите, които клиентът е избрал за тази снимка при преглед на снимките от "
 "своята резервация."
@@ -1083,15 +1082,15 @@ msgstr ""
 "Етикетите, които клиентът е избрал за тази снимка при преглед на снимките от "
 "своята резервация."
 
-#: massageProject/main_app/models.py:1099
+#: massageProject/main_app/models.py:1110
 msgid "Избор на клиент за снимка"
 msgstr "Избор на клиент за снимка"
 
-#: massageProject/main_app/models.py:1100
+#: massageProject/main_app/models.py:1111
 msgid "Избори на клиенти за снимки"
 msgstr "Избори на клиенти за снимки"
 
-#: massageProject/main_app/models.py:1109
+#: massageProject/main_app/models.py:1120
 msgid ""
 "Показва се като име на сайта в началния банер, в алтернативния текст (alt) "
 "на логото в горния колонтитул, в реда за авторски права в долния колонтитул "
@@ -1100,173 +1099,173 @@ msgid ""
 "текст и нов ред; навсякъде другаде се показва като обикновен текст."
 msgstr ""
 
-#: massageProject/main_app/models.py:1117
+#: massageProject/main_app/models.py:1128
 msgid "Показва се като подзаглавие в началния банер на началната страница."
 msgstr ""
 
-#: massageProject/main_app/models.py:1121
+#: massageProject/main_app/models.py:1132
 msgid "Показва се като лого в горния колонтитул на сайта."
 msgstr ""
 
-#: massageProject/main_app/models.py:1130
+#: massageProject/main_app/models.py:1141
 msgid "Показва се изцяло на страницата \"Политика за поверителност\"."
 msgstr ""
 
-#: massageProject/main_app/models.py:1134
+#: massageProject/main_app/models.py:1145
 msgid ""
 "Показва се като кратък текст (tagline) в долния колонтитул (footer) на сайта."
 msgstr ""
 
-#: massageProject/main_app/models.py:1139
+#: massageProject/main_app/models.py:1150
 msgid "Начални страници"
 msgstr ""
 
 # models.py - StudioWorkingHours
-#: massageProject/main_app/models.py:1175
+#: massageProject/main_app/models.py:1186
 msgid "Ден / период"
 msgstr ""
 
-#: massageProject/main_app/models.py:1177
+#: massageProject/main_app/models.py:1188
 msgid ""
 "напр. \"Понеделник до Петък\". Показва се в списъка \"Работно време\" на "
 "началната страница и в профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1184
+#: massageProject/main_app/models.py:1195
 msgid "Часове"
 msgstr ""
 
-#: massageProject/main_app/models.py:1186
+#: massageProject/main_app/models.py:1197
 msgid ""
 "напр. \"9:00 - 18:00\" — оставете празно за \"Почивен ден\". Показва се в "
 "списъка \"Работно време\" на началната страница и в профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1192
+#: massageProject/main_app/models.py:1203
 msgid "Определя реда, в който тези редове се показват."
 msgstr ""
 
-#: massageProject/main_app/models.py:1197
-#: massageProject/main_app/models.py:1198
+#: massageProject/main_app/models.py:1208
+#: massageProject/main_app/models.py:1209
 msgid "Работно време на студиото"
 msgstr ""
 
-#: massageProject/main_app/models.py:1218
+#: massageProject/main_app/models.py:1229
 msgid "резервация"
 msgstr ""
 
-#: massageProject/main_app/models.py:1225
+#: massageProject/main_app/models.py:1236
 msgid ""
 "Показва се като име на автора в секцията с отзиви на началната страница и на "
 "страницата с всички отзиви."
 msgstr ""
 
-#: massageProject/main_app/models.py:1230
+#: massageProject/main_app/models.py:1241
 msgid ""
 "Показва се като текст на отзива в секцията с отзиви на началната страница и "
 "на страницата с всички отзиви."
 msgstr ""
 
-#: massageProject/main_app/models.py:1235
+#: massageProject/main_app/models.py:1246
 msgid ""
 "Показва се като звезден рейтинг в секцията с отзиви на началната страница."
 msgstr ""
 
-#: massageProject/main_app/models.py:1240
+#: massageProject/main_app/models.py:1251
 msgid "Показва се като дата на отзива на страницата с всички отзиви."
 msgstr ""
 
-#: massageProject/main_app/models.py:1247
+#: massageProject/main_app/models.py:1258
 msgid ""
 "Трябва да е отметнато, за да се показва този отзив публично в секцията с "
 "отзиви на началната страница и на страницата с всички отзиви."
 msgstr ""
 
-#: massageProject/main_app/models.py:1253
+#: massageProject/main_app/models.py:1264
 msgid "Коментар"
 msgstr "Промени"
 
-#: massageProject/main_app/models.py:1254 massageProject/settings.py:418
+#: massageProject/main_app/models.py:1265 massageProject/settings.py:418
 msgid "Коментари"
 msgstr ""
 
-#: massageProject/main_app/models.py:1270
+#: massageProject/main_app/models.py:1281
 msgid "Въведете валиден HEX цвят, напр. #4A3728."
 msgstr "Въведете валиден HEX цвят, напр. #4A3728."
 
-#: massageProject/main_app/models.py:1276
+#: massageProject/main_app/models.py:1287
 msgid "Playfair Display + Montserrat"
 msgstr "Playfair Display + Montserrat"
 
-#: massageProject/main_app/models.py:1277
+#: massageProject/main_app/models.py:1288
 msgid "Cormorant Garamond + Lato"
 msgstr "Cormorant Garamond + Lato"
 
-#: massageProject/main_app/models.py:1278
+#: massageProject/main_app/models.py:1289
 msgid "Poppins + Open Sans"
 msgstr "Poppins + Open Sans"
 
-#: massageProject/main_app/models.py:1279
+#: massageProject/main_app/models.py:1290
 msgid "Merriweather + Source Sans 3"
 msgstr "Merriweather + Source Sans 3"
 
-#: massageProject/main_app/models.py:1280
+#: massageProject/main_app/models.py:1291
 msgid "Raleway + Roboto"
 msgstr "Raleway + Roboto"
 
-#: massageProject/main_app/models.py:1281
+#: massageProject/main_app/models.py:1292
 msgid "Yeseva One + PT Sans"
 msgstr "Yeseva One + PT Sans"
 
-#: massageProject/main_app/models.py:1282
+#: massageProject/main_app/models.py:1293
 msgid "Alegreya + Alegreya Sans"
 msgstr "Alegreya + Alegreya Sans"
 
-#: massageProject/main_app/models.py:1283
+#: massageProject/main_app/models.py:1294
 msgid "Cormorant Garamond + PT Sans"
 msgstr "Cormorant Garamond + PT Sans"
 
-#: massageProject/main_app/models.py:1284
+#: massageProject/main_app/models.py:1295
 msgid "Philosopher + Manrope"
 msgstr "Philosopher + Manrope"
 
-#: massageProject/main_app/models.py:1285
+#: massageProject/main_app/models.py:1296
 msgid "Old Standard TT + Nunito Sans"
 msgstr "Old Standard TT + Nunito Sans"
 
-#: massageProject/main_app/models.py:1289
+#: massageProject/main_app/models.py:1300
 msgid "Мек (текущи radius и сенки)"
 msgstr "Мек (текущи radius и сенки)"
 
-#: massageProject/main_app/models.py:1290
+#: massageProject/main_app/models.py:1301
 msgid "Остър (минимални radius, плоски сенки)"
 msgstr "Остър (минимални radius, плоски сенки)"
 
-#: massageProject/main_app/models.py:1291
+#: massageProject/main_app/models.py:1302
 msgid "Заоблен (pill бутони, големи radius)"
 msgstr "Заоблен (pill бутони, големи radius)"
 
-#: massageProject/main_app/models.py:1295
+#: massageProject/main_app/models.py:1306
 msgid "Split — текст и снимка една до друга"
 msgstr "Split — текст и снимка една до друга"
 
-#: massageProject/main_app/models.py:1296
+#: massageProject/main_app/models.py:1307
 msgid "Carousel — въртяща се галерия"
 msgstr "Carousel — въртяща се галерия"
 
-#: massageProject/main_app/models.py:1297
+#: massageProject/main_app/models.py:1308
 msgid "Fullbleed — снимка на цяла ширина"
 msgstr "Fullbleed — снимка на цяла ширина"
 
-#: massageProject/main_app/models.py:1300
+#: massageProject/main_app/models.py:1311
 msgid "Персонализирано"
 msgstr "Персонализирано"
 
-#: massageProject/main_app/models.py:1306
+#: massageProject/main_app/models.py:1317
 msgid "Готова цветова комбинация"
 msgstr "Готова цветова комбинация"
 
-#: massageProject/main_app/models.py:1308
+#: massageProject/main_app/models.py:1319
 msgid ""
 "Изберете готова цветова комбинация, за да зададете наведнъж всички цветове "
 "по-долу. Прилага се на всички страници на сайта."
@@ -1274,54 +1273,54 @@ msgstr ""
 "Изберете готова цветова комбинация, за да зададете наведнъж всички цветове "
 "по-долу. Прилага се на всички страници на сайта."
 
-#: massageProject/main_app/models.py:1315
+#: massageProject/main_app/models.py:1326
 msgid "Основен цвят"
 msgstr "Основен цвят"
 
-#: massageProject/main_app/models.py:1316
-#: massageProject/main_app/models.py:1321
-#: massageProject/main_app/models.py:1326
-#: massageProject/main_app/models.py:1331
-#: massageProject/main_app/models.py:1336
-#: massageProject/main_app/models.py:1341
-#: massageProject/main_app/models.py:1346
-#: massageProject/main_app/models.py:1351
+#: massageProject/main_app/models.py:1327
+#: massageProject/main_app/models.py:1332
+#: massageProject/main_app/models.py:1337
+#: massageProject/main_app/models.py:1342
+#: massageProject/main_app/models.py:1347
+#: massageProject/main_app/models.py:1352
+#: massageProject/main_app/models.py:1357
+#: massageProject/main_app/models.py:1362
 msgid "Цвят по цялата тема на сайта, използван на всички страници."
 msgstr ""
 
-#: massageProject/main_app/models.py:1320
+#: massageProject/main_app/models.py:1331
 msgid "Основен цвят (светъл)"
 msgstr "Основен цвят (светъл)"
 
-#: massageProject/main_app/models.py:1325
+#: massageProject/main_app/models.py:1336
 msgid "Вторичен цвят"
 msgstr "Вторичен цвят"
 
-#: massageProject/main_app/models.py:1330
+#: massageProject/main_app/models.py:1341
 msgid "Акцентен цвят"
 msgstr "Акцентен цвят"
 
-#: massageProject/main_app/models.py:1335
+#: massageProject/main_app/models.py:1346
 msgid "Фон"
 msgstr "Фон"
 
-#: massageProject/main_app/models.py:1340
+#: massageProject/main_app/models.py:1351
 msgid "Текст"
 msgstr "Текст"
 
-#: massageProject/main_app/models.py:1345
+#: massageProject/main_app/models.py:1356
 msgid "Текст (приглушен)"
 msgstr "Текст (приглушен)"
 
-#: massageProject/main_app/models.py:1350
+#: massageProject/main_app/models.py:1361
 msgid "Цвят на рамки"
 msgstr "Цвят на рамки"
 
-#: massageProject/main_app/models.py:1355
+#: massageProject/main_app/models.py:1366
 msgid "Фон (вдълбан)"
 msgstr "Фон (вдълбан)"
 
-#: massageProject/main_app/models.py:1357
+#: massageProject/main_app/models.py:1368
 msgid ""
 "Фон на тъмните ленти по страниците — секцията с галерията на началната "
 "страница, страницата с галерията, лентата със статистики в \"За нас\", "
@@ -1331,11 +1330,11 @@ msgstr ""
 "страница, страницата с галерията, лентата със статистики в \"За нас\", "
 "долния колонтитул и заетите часове в календара за резервация."
 
-#: massageProject/main_app/models.py:1364
+#: massageProject/main_app/models.py:1375
 msgid "Фон (карти и панели)"
 msgstr "Фон (карти и панели)"
 
-#: massageProject/main_app/models.py:1366
+#: massageProject/main_app/models.py:1377
 msgid ""
 "Фон на картите, панелите и полетата за въвеждане — горното меню, началната "
 "страница, галерията, формата за резервация, профила на клиента и прегледа на "
@@ -1345,11 +1344,11 @@ msgstr ""
 "страница, галерията, формата за резервация, профила на клиента и прегледа на "
 "снимки."
 
-#: massageProject/main_app/models.py:1373
+#: massageProject/main_app/models.py:1384
 msgid "Фон (при посочване)"
 msgstr "Фон (при посочване)"
 
-#: massageProject/main_app/models.py:1375
+#: massageProject/main_app/models.py:1386
 msgid ""
 "Фон на изскачащите прозорци за вход и за отзив, както и на плочките със "
 "специалисти и дните в календара, когато мишката е върху тях."
@@ -1357,11 +1356,11 @@ msgstr ""
 "Фон на изскачащите прозорци за вход и за отзив, както и на плочките със "
 "специалисти и дните в календара, когато мишката е върху тях."
 
-#: massageProject/main_app/models.py:1381
+#: massageProject/main_app/models.py:1392
 msgid "Фон (активен таб и основен бутон)"
 msgstr "Фон (активен таб и основен бутон)"
 
-#: massageProject/main_app/models.py:1383
+#: massageProject/main_app/models.py:1394
 msgid ""
 "Фон на активния таб за филтриране по категория и на основния бутон "
 "\"Резервирай\" в страницата с услуги."
@@ -1369,138 +1368,138 @@ msgstr ""
 "Фон на активния таб за филтриране по категория и на основния бутон "
 "\"Резервирай\" в страницата с услуги."
 
-#: massageProject/main_app/models.py:1390
+#: massageProject/main_app/models.py:1401
 #, fuzzy
 #| msgid "С код по имейл"
 msgid "Лого за имейлите"
 msgstr "С код по имейл"
 
-#: massageProject/main_app/models.py:1392
+#: massageProject/main_app/models.py:1403
 msgid ""
 "Показва се в горната част на всички имейли до клиентите (код за вход, смяна "
 "на паролата, готова галерия, финални снимки). Ако е празно, вместо лого се "
 "изписва името на сайта. Препоръчителна ширина до 320px."
 msgstr ""
 
-#: massageProject/main_app/models.py:1399
+#: massageProject/main_app/models.py:1410
 #, fuzzy
 #| msgid "Имейлът не е потвърден."
 msgid "Имейл за отговори"
 msgstr "Имейлът не е потвърден."
 
-#: massageProject/main_app/models.py:1401
+#: massageProject/main_app/models.py:1412
 msgid ""
 "Адресът, на който пристигат отговорите, когато клиент натисне \"Отговор\" на "
 "имейл от сайта. Ако е празно, отговорите отиват на адреса, от който се "
 "изпращат имейлите."
 msgstr ""
 
-#: massageProject/main_app/models.py:1408
+#: massageProject/main_app/models.py:1419
 #, fuzzy
 #| msgid "С код по имейл"
 msgid "Подпис в имейлите"
 msgstr "С код по имейл"
 
-#: massageProject/main_app/models.py:1410
+#: massageProject/main_app/models.py:1421
 msgid ""
 "Кратък завършващ ред, който се показва след основния текст на всички имейли "
 "до клиентите — например \"С поздрави, екипът на студиото\"."
 msgstr ""
 
-#: massageProject/main_app/models.py:1417
+#: massageProject/main_app/models.py:1428
 msgid "Двойка шрифтове"
 msgstr "Двойка шрифтове"
 
-#: massageProject/main_app/models.py:1418
+#: massageProject/main_app/models.py:1429
 msgid "Шрифт по цялата тема на сайта, използван на всички страници."
 msgstr ""
 
-#: massageProject/main_app/models.py:1422
+#: massageProject/main_app/models.py:1433
 msgid "Стил (форми и сенки)"
 msgstr "Стил (форми и сенки)"
 
-#: massageProject/main_app/models.py:1423
+#: massageProject/main_app/models.py:1434
 msgid ""
 "Стил на форми и сенки (заобляне на ъгли, бутони, карти) по цялата тема на "
 "сайта."
 msgstr ""
 
-#: massageProject/main_app/models.py:1427
+#: massageProject/main_app/models.py:1438
 msgid "Начален банер"
 msgstr "Начален банер"
 
-#: massageProject/main_app/models.py:1428
+#: massageProject/main_app/models.py:1439
 msgid "Определя кой изглед на банера се използва на началната страница."
 msgstr ""
 
-#: massageProject/main_app/models.py:1432
+#: massageProject/main_app/models.py:1443
 msgid "Услуга (ед. число)"
 msgstr "Услуга (ед. число)"
 
-#: massageProject/main_app/models.py:1433
+#: massageProject/main_app/models.py:1444
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"услуга\" — напр. "
 "страницата за резервация и профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1436
+#: massageProject/main_app/models.py:1447
 msgid "Услуги (мн. число)"
 msgstr "Услуги (мн. число)"
 
-#: massageProject/main_app/models.py:1437
+#: massageProject/main_app/models.py:1448
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"услуги\" — напр. "
 "страницата за резервация и профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1440
+#: massageProject/main_app/models.py:1451
 msgid "Специалист (ед. число)"
 msgstr "Специалист (ед. число)"
 
-#: massageProject/main_app/models.py:1441
+#: massageProject/main_app/models.py:1452
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"специалист\" — напр. "
 "страницата за резервация и профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1444
+#: massageProject/main_app/models.py:1455
 msgid "Специалисти (мн. число)"
 msgstr "Специалисти (мн. число)"
 
-#: massageProject/main_app/models.py:1445
+#: massageProject/main_app/models.py:1456
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"специалисти\" — напр. "
 "страницата за резервация и профила на клиента."
 msgstr ""
 
-#: massageProject/main_app/models.py:1449
+#: massageProject/main_app/models.py:1460
 msgid "Резервации активни"
 msgstr "Резервации активни"
 
-#: massageProject/main_app/models.py:1451
+#: massageProject/main_app/models.py:1462
 msgid ""
 "Когато е изключено, скрива всички бутони/линкове за резервация по целия сайт "
 "(горно меню, начална страница, страница с услуги, профил на клиента)."
 msgstr ""
 
-#: massageProject/main_app/models.py:1456
+#: massageProject/main_app/models.py:1467
 msgid "Коментари активни"
 msgstr "Коментари активни"
 
-#: massageProject/main_app/models.py:1457
+#: massageProject/main_app/models.py:1468
 msgid "Когато е изключено, скрива секцията с отзиви на началната страница."
 msgstr ""
 
-#: massageProject/main_app/models.py:1460
+#: massageProject/main_app/models.py:1471
 msgid "Вход с Google активен"
 msgstr "Вход с Google активен"
 
-#: massageProject/main_app/models.py:1461
+#: massageProject/main_app/models.py:1472
 msgid "Когато е изключено, скрива опцията \"Вход с Google\" в модала за вход."
 msgstr ""
 
-#: massageProject/main_app/models.py:1465
-#: massageProject/main_app/models.py:1466 massageProject/settings.py:372
+#: massageProject/main_app/models.py:1476
+#: massageProject/main_app/models.py:1477 massageProject/settings.py:372
 msgid "Настройки на сайта"
 msgstr "Настройки на сайта"
 
@@ -1545,23 +1544,23 @@ msgid "Залез"
 msgstr "Залез"
 
 # views.py
-#: massageProject/main_app/views.py:299
+#: massageProject/main_app/views.py:300
 msgid "Вашият коментар е изпратен успешно и ще бъде публикуван след преглед."
 msgstr ""
 
-#: massageProject/main_app/views.py:319
+#: massageProject/main_app/views.py:320
 msgid "Моля, изчакайте преди да изпратите нов коментар."
 msgstr "Моля, изчакайте преди да изпратите нов коментар."
 
-#: massageProject/main_app/views.py:329
+#: massageProject/main_app/views.py:330
 msgid "Въведете мнение"
 msgstr ""
 
-#: massageProject/main_app/views.py:332
+#: massageProject/main_app/views.py:333
 msgid "Мнението не може да надвишава 2000 символа."
 msgstr "Мнението не може да надвишава 2000 символа."
 
-#: massageProject/main_app/views.py:336
+#: massageProject/main_app/views.py:337
 msgid ""
 "Моля, въведете име и фамилия чрез формата за мнение на страница „За нас“, "
 "преди да публикувате мнение."
@@ -1569,43 +1568,43 @@ msgstr ""
 "Моля, въведете име и фамилия чрез формата за мнение на страница „За нас“, "
 "преди да публикувате мнение."
 
-#: massageProject/main_app/views.py:509
+#: massageProject/main_app/views.py:510
 msgid "Подготвя се…"
 msgstr "Подготвя се…"
 
-#: massageProject/main_app/views.py:510
+#: massageProject/main_app/views.py:511
 #, python-brace-format
 msgid "Качени {done} от {total}"
 msgstr "Качени {done} от {total}"
 
-#: massageProject/main_app/views.py:511
+#: massageProject/main_app/views.py:512
 msgid "Публикува се…"
 msgstr "Публикува се…"
 
-#: massageProject/main_app/views.py:512
+#: massageProject/main_app/views.py:513
 #, python-brace-format
 msgid ""
 "Качването спря: качени {done} от {total}. Можете да продължите по-късно."
 msgstr ""
 
-#: massageProject/main_app/views.py:513
+#: massageProject/main_app/views.py:514
 #, python-brace-format
 msgid "Галерията може да съдържа най-много {cap} снимки."
 msgstr "Галерията може да съдържа най-много {cap} снимки."
 
-#: massageProject/main_app/views.py:514
+#: massageProject/main_app/views.py:515
 msgid "Няма връзка със сървъра."
 msgstr "Няма връзка със сървъра."
 
-#: massageProject/main_app/views.py:515 templates/pages/photo_proofing.html:197
-#: templates/pages/photo_proofing.html:284
-#: templates/pages/photo_proofing.html:298
-#: templates/pages/photo_proofing.html:414
-#: templates/pages/photo_proofing.html:474 templates/partials/auth_modal.html:3
+#: massageProject/main_app/views.py:516 templates/pages/photo_proofing.html:236
+#: templates/pages/photo_proofing.html:352
+#: templates/pages/photo_proofing.html:366
+#: templates/pages/photo_proofing.html:485
+#: templates/pages/photo_proofing.html:545 templates/partials/auth_modal.html:3
 msgid "Възникна грешка. Опитайте отново."
 msgstr "Възникна грешка. Опитайте отново."
 
-#: massageProject/main_app/views.py:517
+#: massageProject/main_app/views.py:518
 msgid ""
 "Връзката прекъсна при публикуването. Проверете в профила си дали галерията е "
 "доставена, преди да опитате отново."
@@ -1613,43 +1612,43 @@ msgstr ""
 "Връзката прекъсна при публикуването. Проверете в профила си дали галерията е "
 "доставена, преди да опитате отново."
 
-#: massageProject/main_app/views.py:520
+#: massageProject/main_app/views.py:521
 msgid "Да бъде ли изтрита тази чернова заедно с качените в нея снимки?"
 msgstr "Да бъде ли изтрита тази чернова заедно с качените в нея снимки?"
 
-#: massageProject/main_app/views.py:574
+#: massageProject/main_app/views.py:575
 msgid "Изберете валидна резервация."
 msgstr "Изберете валидна резервация."
 
-#: massageProject/main_app/views.py:615
+#: massageProject/main_app/views.py:616
 #, python-format
 msgid "Наведнъж може да се качват най-много %(count)d снимки."
 msgstr "Наведнъж може да се качват най-много %(count)d снимки."
 
-#: massageProject/main_app/views.py:648 massageProject/main_app/views.py:687
-#: massageProject/main_app/views.py:701
+#: massageProject/main_app/views.py:649 massageProject/main_app/views.py:688
+#: massageProject/main_app/views.py:702
 msgid "Черновата не е намерена."
 msgstr "Черновата не е намерена."
 
-#: massageProject/main_app/views.py:666
+#: massageProject/main_app/views.py:667
 msgid "Черновата няма качени снимки."
 msgstr "Черновата няма качени снимки."
 
-#: massageProject/main_app/views.py:678
+#: massageProject/main_app/views.py:679
 #, python-format
 msgid "Резервацията не можа да бъде обновена: %(error)s"
 msgstr ""
 
-#: massageProject/main_app/views.py:740
+#: massageProject/main_app/views.py:741
 msgid "Нито една снимка не беше качена успешно."
 msgstr ""
 
-#: massageProject/main_app/views.py:782
+#: massageProject/main_app/views.py:783
 #, python-format
 msgid "Галерията е качена успешно (%(count)d снимки)."
 msgstr "Галерията е качена успешно (%(count)d снимки)."
 
-#: massageProject/main_app/views.py:786
+#: massageProject/main_app/views.py:787
 #, python-format
 msgid ""
 "Галерията е качена успешно (%(count)d снимки), но имейлът до клиента не бе "
@@ -1658,15 +1657,15 @@ msgstr ""
 "Галерията е качена успешно (%(count)d снимки), но имейлът до клиента не бе "
 "изпратен."
 
-#: massageProject/main_app/views.py:799
+#: massageProject/main_app/views.py:800
 msgid "Финалните снимки вече са отбелязани като предадени."
 msgstr "Финалните снимки вече са отбелязани като предадени."
 
-#: massageProject/main_app/views.py:807
+#: massageProject/main_app/views.py:808
 msgid "Финалните снимки са отбелязани като предадени."
 msgstr "Финалните снимки са отбелязани като предадени."
 
-#: massageProject/main_app/views.py:828
+#: massageProject/main_app/views.py:829
 msgid ""
 "Снимки могат да се добавят само докато резервацията изчаква преглед от "
 "клиента."
@@ -1674,26 +1673,26 @@ msgstr ""
 "Снимки могат да се добавят само докато резервацията изчаква преглед от "
 "клиента."
 
-#: massageProject/main_app/views.py:830
+#: massageProject/main_app/views.py:831
 msgid "Изберете поне една снимка."
 msgstr "Изберете поне една снимка."
 
-#: massageProject/main_app/views.py:832
+#: massageProject/main_app/views.py:833
 #, python-format
 msgid "Наведнъж може да се добавят най-много %(count)d снимки."
 msgstr "Наведнъж може да се добавят най-много %(count)d снимки."
 
-#: massageProject/main_app/views.py:856
+#: massageProject/main_app/views.py:857
 #, python-format
 msgid "%(name)s: %(error)s"
 msgstr "%(name)s: %(error)s"
 
-#: massageProject/main_app/views.py:861
+#: massageProject/main_app/views.py:862
 #, python-format
 msgid "Нито една снимка не беше добавена. %(errors)s"
 msgstr "Нито една снимка не беше добавена. %(errors)s"
 
-#: massageProject/main_app/views.py:876
+#: massageProject/main_app/views.py:877
 msgid ""
 "Нито една снимка не беше добавена. Възникна грешка при обработката на "
 "снимките."
@@ -1701,61 +1700,61 @@ msgstr ""
 "Нито една снимка не беше добавена. Възникна грешка при обработката на "
 "снимките."
 
-#: massageProject/main_app/views.py:879
+#: massageProject/main_app/views.py:880
 #, python-format
 msgid "Добавени снимки: %(count)d."
 msgstr "Добавени снимки: %(count)d."
 
-#: massageProject/main_app/views.py:921
+#: massageProject/main_app/views.py:922
 #: templates/partials/specialist_reservations_table.html:109
 msgid "Маркирани снимки"
 msgstr "Маркирани снимки"
 
-#: massageProject/main_app/views.py:985
+#: massageProject/main_app/views.py:986
 msgid "Управление на резервации"
 msgstr ""
 
-#: massageProject/main_app/views.py:1182
+#: massageProject/main_app/views.py:1183
 msgid "Отсъствието беше добавено."
 msgstr ""
 
-#: massageProject/main_app/views.py:1193
+#: massageProject/main_app/views.py:1194
 msgid "Отсъствието беше изтрито."
 msgstr ""
 
-#: massageProject/main_app/views.py:1350
+#: massageProject/main_app/views.py:1364
 msgid "Прегледът е финализиран."
 msgstr "Прегледът е финализиран."
 
-#: massageProject/main_app/views.py:1422
+#: massageProject/main_app/views.py:1439
 msgid "Проверка на снимки"
 msgstr "Проверка на снимки"
 
-#: massageProject/main_app/views.py:1532
+#: massageProject/main_app/views.py:1552
 msgid "Бележката не може да надвишава 2000 символа."
 msgstr "Бележката не може да надвишава 2000 символа."
 
-#: massageProject/main_app/views.py:1546
+#: massageProject/main_app/views.py:1566
 msgid "Прегледът вече е финализиран."
 msgstr "Прегледът вече е финализиран."
 
-#: massageProject/main_app/views.py:1549
+#: massageProject/main_app/views.py:1569
 msgid "Маркирайте поне една снимка."
 msgstr "Маркирайте поне една снимка."
 
-#: massageProject/main_app/views.py:1551
+#: massageProject/main_app/views.py:1571
 msgid "Изборът ви е финализиран. Благодарим ви!"
 msgstr "Изборът ви е финализиран. Благодарим ви!"
 
-#: massageProject/main_app/views.py:1580
+#: massageProject/main_app/views.py:1600
 msgid "Не можете да променяте резервация по-малко от 24 часа преди часа."
 msgstr ""
 
-#: massageProject/main_app/views.py:1608
+#: massageProject/main_app/views.py:1628
 msgid "Не можете да отменяте резервация по-малко от 24 часа преди часа."
 msgstr ""
 
-#: massageProject/main_app/views.py:1617
+#: massageProject/main_app/views.py:1637
 msgid "Резервацията беше отменена успешно."
 msgstr ""
 
@@ -2041,8 +2040,9 @@ msgid "Увеличена снимка"
 msgstr "Увеличена снимка"
 
 #: templates/pages/gallery_album.html:57 templates/pages/my_profile.html:287
-#: templates/pages/photo_proofing.html:159
-#: templates/pages/photo_proofing.html:168 templates/partials/auth_modal.html:7
+#: templates/pages/photo_proofing.html:158
+#: templates/pages/photo_proofing.html:168
+#: templates/pages/photo_proofing.html:205 templates/partials/auth_modal.html:7
 #: templates/partials/header.html:105
 #: templates/partials/specialist_reservations_table.html:152
 #: templates/partials/specialist_reservations_table.html:165
@@ -2365,7 +2365,7 @@ msgid "Демонстрационна галерия"
 msgstr "Демонстрационна галерия"
 
 #: templates/pages/photo_proofing.html:27
-#: templates/pages/photo_proofing.html:119
+#: templates/pages/photo_proofing.html:117
 msgid "маркирани"
 msgstr "маркирани"
 
@@ -2403,40 +2403,12 @@ msgid "Клавиатура:"
 msgstr "Клавиатура:"
 
 #: templates/pages/photo_proofing.html:48
-msgid "маркирай"
-msgstr "маркирай"
-
-#: templates/pages/photo_proofing.html
 msgid "отвори"
 msgstr "отвори"
 
-#: templates/pages/photo_proofing.html
-msgid "Предишна снимка"
-msgstr "Предишна снимка"
-
-#: templates/pages/photo_proofing.html
-msgid "Следваща снимка"
-msgstr "Следваща снимка"
-
-#: templates/pages/photo_proofing.html
-msgid "Маркирай"
-msgstr "Маркирай"
-
-#: templates/pages/photo_proofing.html
-msgid "Маркирана"
-msgstr "Маркирана"
-
-#: templates/pages/photo_proofing.html
-msgid "Бележка"
-msgstr "Бележка"
-
-#: templates/pages/photo_proofing.html
-msgid "Сравни"
-msgstr "Сравни"
-
-#: templates/pages/photo_proofing.html
-msgid "Следваща страница"
-msgstr "Следваща страница"
+#: templates/pages/photo_proofing.html:48
+msgid "маркирай"
+msgstr "маркирай"
 
 #: templates/pages/photo_proofing.html:49
 msgid "навигация"
@@ -2455,79 +2427,79 @@ msgid "Снимки за преглед"
 msgstr "Снимки за преглед"
 
 #: templates/pages/photo_proofing.html:57
-#: templates/pages/photo_proofing.html:83
+#: templates/pages/photo_proofing.html:78
 msgid "Кадър"
 msgstr "Кадър"
 
-#: templates/pages/photo_proofing.html:70
+#: templates/pages/photo_proofing.html:65
 msgid "Добави за сравнение"
 msgstr "Добави за сравнение"
 
-#: templates/pages/photo_proofing.html:74
+#: templates/pages/photo_proofing.html:69
 msgid "Маркирай като любима"
 msgstr "Маркирай като любима"
 
-#: templates/pages/photo_proofing.html:77
+#: templates/pages/photo_proofing.html:72
 msgid "Финализирана"
 msgstr "Финализирана"
 
-#: templates/pages/photo_proofing.html:78
+#: templates/pages/photo_proofing.html:73
 msgid "Бележка към снимката"
 msgstr "Бележка към снимката"
 
-#: templates/pages/photo_proofing.html:94
+#: templates/pages/photo_proofing.html:92
 msgid "Все още няма качени снимки от тази сесия."
 msgstr "Все още няма качени снимки от тази сесия."
 
-#: templates/pages/photo_proofing.html:99
+#: templates/pages/photo_proofing.html:97
 msgid "Няма снимки, отговарящи на този филтър."
 msgstr "Няма снимки, отговарящи на този филтър."
 
-#: templates/pages/photo_proofing.html:103
+#: templates/pages/photo_proofing.html:101
 msgid "Страници със снимки"
 msgstr "Страници със снимки"
 
-#: templates/pages/photo_proofing.html:105
+#: templates/pages/photo_proofing.html:103
 #: templates/partials/specialist_reservations_table.html:139
 msgid "Назад"
 msgstr "Назад"
 
-#: templates/pages/photo_proofing.html:108
+#: templates/pages/photo_proofing.html:106
 #: templates/partials/specialist_reservations_table.html:142
 #, python-format
 msgid "Страница %(current)s от %(total)s"
 msgstr "Страница %(current)s от %(total)s"
 
-#: templates/pages/photo_proofing.html:111
+#: templates/pages/photo_proofing.html:109
 #: templates/partials/specialist_reservations_table.html:145
 msgid "Напред"
 msgstr "Напред"
 
-#: templates/pages/photo_proofing.html:121
+#: templates/pages/photo_proofing.html:119
 msgid "Сравни избраните"
 msgstr "Сравни избраните"
 
-#: templates/pages/photo_proofing.html:125
+#: templates/pages/photo_proofing.html:123
 msgid "Прегледай и завърши"
 msgstr "Прегледай и завърши"
 
-#: templates/pages/photo_proofing.html:134
+#: templates/pages/photo_proofing.html:132
 msgid "Потвърдете избора си"
 msgstr "Потвърдете избора си"
 
-#: templates/pages/photo_proofing.html:136
+#: templates/pages/photo_proofing.html:134
 msgid "Избрахте"
 msgstr "Избрахте"
 
-#: templates/pages/photo_proofing.html:136
+#: templates/pages/photo_proofing.html:134
 msgid "от"
 msgstr "от"
 
-#: templates/pages/photo_proofing.html:136
+#: templates/pages/photo_proofing.html:134
 msgid "снимки за професионална обработка."
 msgstr "снимки за професионална обработка."
 
-#: templates/pages/photo_proofing.html:141
+#: templates/pages/photo_proofing.html:140
 msgid ""
 "След финализиране изборът ви се заключва за обработка. Промени след този "
 "момент изискват съгласието на вашия специалист."
@@ -2535,93 +2507,183 @@ msgstr ""
 "След финализиране изборът ви се заключва за обработка. Промени след този "
 "момент изискват съгласието на вашия специалист."
 
-#: templates/pages/photo_proofing.html:144
-#: templates/pages/photo_proofing.html:176
+#: templates/pages/photo_proofing.html:143
+#: templates/pages/photo_proofing.html:213
 msgid "Откажи"
 msgstr ""
 
-#: templates/pages/photo_proofing.html:145
+#: templates/pages/photo_proofing.html:144
 msgid "Финализирай избора"
 msgstr "Финализирай избора"
 
-#: templates/pages/photo_proofing.html:154
+#: templates/pages/photo_proofing.html:153
 msgid "Сравнение на кадри"
 msgstr "Сравнение на кадри"
 
-#: templates/pages/photo_proofing.html:155
+#: templates/pages/photo_proofing.html:154
 msgid ""
 "Разгледайте двата кадъра един до друг, преди да решите кой да маркирате."
 msgstr ""
 "Разгледайте двата кадъра един до друг, преди да решите кой да маркирате."
 
-#: templates/pages/photo_proofing.html:167
+#: templates/pages/photo_proofing.html:174
+msgid "Предишна снимка"
+msgstr "Предишна снимка"
+
+#: templates/pages/photo_proofing.html:175
+msgid "Следваща снимка"
+msgstr "Следваща снимка"
+
+#: templates/pages/photo_proofing.html:177
+msgid "Следваща страница"
+msgstr "Следваща страница"
+
+#: templates/pages/photo_proofing.html:183
+#: templates/pages/photo_proofing.html:224
+msgid "Маркирай"
+msgstr "Маркирай"
+
+#: templates/pages/photo_proofing.html:192
+msgid "Бележка"
+msgstr "Бележка"
+
+#: templates/pages/photo_proofing.html:196
+msgid "Сравни"
+msgstr "Сравни"
+
+#: templates/pages/photo_proofing.html:204
 msgid "Бележка към фотографа"
 msgstr "Бележка към фотографа"
 
-#: templates/pages/photo_proofing.html:172
+#: templates/pages/photo_proofing.html:209
 msgid "Какво искате да промените или запазите на този кадър?"
 msgstr "Какво искате да промените или запазите на този кадър?"
 
-#: templates/pages/photo_proofing.html:173
+#: templates/pages/photo_proofing.html:210
 msgid "Напр. изрежете отдясно, по-топъл тон..."
 msgstr "Напр. изрежете отдясно, по-топъл тон..."
 
-#: templates/pages/photo_proofing.html:177
+#: templates/pages/photo_proofing.html:214
 msgid "Запази бележката"
 msgstr "Запази бележката"
 
-#: templates/pages/photo_proofing.html:185
+#: templates/pages/photo_proofing.html:222
 msgid "Има бележка"
 msgstr "Има бележка"
 
-#: templates/pages/photo_proofing.html:186
+#: templates/pages/photo_proofing.html:223
 #, python-brace-format
 msgid "+ още {count} маркирани на други страници"
 msgstr "+ още {count} маркирани на други страници"
+
+#: templates/pages/photo_proofing.html:225
+msgid "Маркирана"
+msgstr "Маркирана"
 
 # Templates - privacy_policy
 #: templates/pages/privacy_policy.html:11
 msgid "Съдържанието се подготвя..."
 msgstr ""
 
-#: templates/pages/proofing_gallery_upload.html:9
-msgid "ГАЛЕРИЯ ЗА ПРЕГЛЕД"
-msgstr "ГАЛЕРИЯ ЗА ПРЕГЛЕД"
-
-#: templates/pages/proofing_gallery_upload.html:10
+#: templates/pages/proofing_gallery_upload.html:8
 msgid "Качване на галерия за преглед"
 msgstr "Качване на галерия за преглед"
 
-#: templates/pages/proofing_gallery_upload.html:11
-msgid "Изберете резервация, качете снимките и настройте етикетите за преглед."
-msgstr ""
-
-#: templates/pages/proofing_gallery_upload.html:42
-msgid "ЕТИКЕТИ ЗА ПРЕГЛЕД"
-msgstr "ЕТИКЕТИ ЗА ПРЕГЛЕД"
-
-#: templates/pages/proofing_gallery_upload.html:43
+#: templates/pages/proofing_gallery_upload.html:9
 msgid ""
-"По избор: задайте етикети (напр. „за печат“), с които клиентът може да "
-"маркира снимки."
+"Качете снимките от фотосесията. Клиентът получава имейл едва когато всички "
+"снимки са качени, и тогава избира любимите си."
 msgstr ""
-"По избор: задайте етикети (напр. „за печат“), с които клиентът може да "
-"маркира снимки."
+"Качете снимките от фотосесията. Клиентът получава имейл едва когато всички "
+"снимки са качени, и тогава избира любимите си."
 
-#: templates/pages/proofing_gallery_upload.html:54
-msgid "Име на етикет"
-msgstr ""
+#: templates/pages/proofing_gallery_upload.html:18
+#: templates/pages/proofing_gallery_upload.html:107
+msgid "Изберете фотосесия"
+msgstr "Изберете фотосесия"
 
-#: templates/pages/proofing_gallery_upload.html:64
+#: templates/pages/proofing_gallery_upload.html:19
+#: templates/pages/proofing_gallery_upload.html:108
+msgid "Няма избрани снимки"
+msgstr "Няма избрани снимки"
+
+#: templates/pages/proofing_gallery_upload.html:20
+#, python-brace-format
+msgid "1 снимка, {size}"
+msgstr "1 снимка, {size}"
+
+#: templates/pages/proofing_gallery_upload.html:21
+#, python-brace-format
+msgid "{count} снимки, {size}"
+msgstr "{count} снимки, {size}"
+
+#: templates/pages/proofing_gallery_upload.html:22
+#, python-brace-format
+msgid "Етикети: {labels}"
+msgstr "Етикети: {labels}"
+
+#: templates/pages/proofing_gallery_upload.html:34
+msgid "Фотосесия"
+msgstr "Фотосесия"
+
+#: templates/pages/proofing_gallery_upload.html:35
+msgid "Показват се само минали сесии, които още нямат галерия."
+msgstr "Показват се само минали сесии, които още нямат галерия."
+
+#: templates/pages/proofing_gallery_upload.html:46
 #, python-format
 msgid ""
 "Снимките се качват на групи по %(chunk_size)s и стават видими за клиента "
 "едва след като качването приключи."
 msgstr ""
+"Снимките се качват на групи по %(chunk_size)s и стават видими за клиента "
+"едва след като качването приключи."
 
-#: templates/pages/proofing_gallery_upload.html:68
-msgid "Качете галерията"
-msgstr "Качете галерията"
+#: templates/pages/proofing_gallery_upload.html:52
+msgid "Пуснете снимките тук"
+msgstr "Пуснете снимките тук"
+
+#: templates/pages/proofing_gallery_upload.html:53
+msgid "или щракнете, за да ги изберете от компютъра"
+msgstr "или щракнете, за да ги изберете от компютъра"
+
+#: templates/pages/proofing_gallery_upload.html:58
+msgid "Щракнете или пуснете други снимки, за да смените избора."
+msgstr "Щракнете или пуснете други снимки, за да смените избора."
+
+#: templates/pages/proofing_gallery_upload.html:69
+msgid "Етикети"
+msgstr "Етикети"
+
+#: templates/pages/proofing_gallery_upload.html:69
+msgid "по избор"
+msgstr "по избор"
+
+#: templates/pages/proofing_gallery_upload.html:70
+msgid ""
+"Категории, с които клиентът подрежда избраните снимки, например „за печат“ "
+"или „за албум“."
+msgstr ""
+"Категории, с които клиентът подрежда избраните снимки, например „за печат“ "
+"или „за албум“."
+
+#: templates/pages/proofing_gallery_upload.html:82
+#: templates/pages/proofing_gallery_upload.html:94
+msgid "Име на етикет"
+msgstr "Име на етикет"
+
+#: templates/pages/proofing_gallery_upload.html:84
+#: templates/pages/proofing_gallery_upload.html:96
+msgid "Премахни етикета"
+msgstr "Премахни етикета"
+
+#: templates/pages/proofing_gallery_upload.html:100
+msgid "Добави етикет"
+msgstr "Добави етикет"
+
+#: templates/pages/proofing_gallery_upload.html:111
+msgid "Качи и уведоми клиента"
+msgstr "Качи и уведоми клиента"
 
 #: templates/pages/reservation.html:13
 msgid ""
@@ -5603,6 +5665,25 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:969
 msgid "Select currency"
 msgstr ""
+
+#~ msgid "Нова галерия за преглед"
+#~ msgstr "Нова галерия за преглед"
+
+#~ msgid "ГАЛЕРИЯ ЗА ПРЕГЛЕД"
+#~ msgstr "ГАЛЕРИЯ ЗА ПРЕГЛЕД"
+
+#~ msgid "ЕТИКЕТИ ЗА ПРЕГЛЕД"
+#~ msgstr "ЕТИКЕТИ ЗА ПРЕГЛЕД"
+
+#~ msgid ""
+#~ "По избор: задайте етикети (напр. „за печат“), с които клиентът може да "
+#~ "маркира снимки."
+#~ msgstr ""
+#~ "По избор: задайте етикети (напр. „за печат“), с които клиентът може да "
+#~ "маркира снимки."
+
+#~ msgid "Качете галерията"
+#~ msgstr "Качете галерията"
 
 #~ msgid "Качи финали"
 #~ msgstr "Качи финали"

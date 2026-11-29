@@ -194,4 +194,4 @@ class ProofingLabelForm(forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-textarea'}),
     )
 
-ProofingLabelFormSet = forms.formset_factory(ProofingLabelForm, extra=3)
+ProofingLabelFormSet = forms.formset_factory(ProofingLabelForm, extra=1)
