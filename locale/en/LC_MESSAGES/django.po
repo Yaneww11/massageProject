@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: massageProject\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:20+0200\n"
+"POT-Creation-Date: 2026-12-01 22:25+0200\n"
 "PO-Revision-Date: 2026-09-04 06:05+0000\n"
 "Last-Translator: Yane Yanev <admin@admin.com>\n"
 "Language-Team: English\n"
@@ -93,7 +93,7 @@ msgstr "Password"
 msgid "Имейлът не е потвърден."
 msgstr "The email hasn't been verified."
 
-#: massageProject/accounts/forms.py:112 massageProject/main_app/models.py:1060
+#: massageProject/accounts/forms.py:112 massageProject/main_app/models.py:1143
 #: templates/partials/auth_modal.html:73
 msgid "Име"
 msgstr "Name"
@@ -299,13 +299,13 @@ msgstr "Photo count"
 msgid "Качване на много снимки"
 msgstr "Bulk upload images"
 
-#: massageProject/main_app/admin.py:330 massageProject/main_app/views.py:631
-#: massageProject/main_app/views.py:837
+#: massageProject/main_app/admin.py:330 massageProject/main_app/views.py:640
+#: massageProject/main_app/views.py:846
 #, python-format
 msgid "Галерията може да съдържа най-много %(cap)d снимки."
 msgstr "The gallery can hold at most %(cap)d photos."
 
-#: massageProject/main_app/admin.py:345 massageProject/main_app/views.py:414
+#: massageProject/main_app/admin.py:345 massageProject/main_app/views.py:415
 #, python-format
 msgid "Пропусната %(name)s: %(error)s"
 msgstr "Skipped %(name)s: %(error)s"
@@ -345,12 +345,20 @@ msgid "Функционалности"
 msgstr "Features"
 
 #: massageProject/main_app/admin.py:442
+msgid "Воден знак при преглед на снимки"
+msgstr "Photo proofing watermark"
+
+#: massageProject/main_app/admin.py:446
+msgid "Защита на снимките"
+msgstr "Photo protection"
+
+#: massageProject/main_app/admin.py:447
 #, fuzzy
 #| msgid "Имейл"
 msgid "Имейли"
 msgstr "Email"
 
-#: massageProject/main_app/admin.py:475
+#: massageProject/main_app/admin.py:480
 #, python-format
 msgid ""
 "Ниска контрастност между \"%(a)s\" и \"%(b)s\" (%(ratio).1f:1, "
@@ -434,7 +442,7 @@ msgstr "Note (optional)"
 msgid "Изберете начален и краен час или отметнете „Цели дни“."
 msgstr "Choose a start and end time, or tick “All day”."
 
-#: massageProject/main_app/forms.py:176 massageProject/main_app/models.py:708
+#: massageProject/main_app/forms.py:176 massageProject/main_app/models.py:711
 #: templates/pages/reservation.html:11
 msgid "Резервация"
 msgstr "Reservation"
@@ -443,34 +451,34 @@ msgstr "Reservation"
 msgid "Етикет"
 msgstr ""
 
-#: massageProject/main_app/models.py:22
+#: massageProject/main_app/models.py:25
 msgid "Наименование"
 msgstr "Name"
 
-#: massageProject/main_app/models.py:23
+#: massageProject/main_app/models.py:26
 msgid "Показва се като таб-категория на страницата с услуги."
 msgstr "Shown as a category tab on the services page."
 
-#: massageProject/main_app/models.py:27 massageProject/main_app/models.py:888
-#: massageProject/main_app/models.py:1017
-#: massageProject/main_app/models.py:1068
-#: massageProject/main_app/models.py:1202
+#: massageProject/main_app/models.py:30 massageProject/main_app/models.py:891
+#: massageProject/main_app/models.py:1100
+#: massageProject/main_app/models.py:1151
+#: massageProject/main_app/models.py:1285
 msgid "Ред"
 msgstr "Order"
 
-#: massageProject/main_app/models.py:28
+#: massageProject/main_app/models.py:31
 msgid "Определя реда, в който категориите се показват на страницата с услуги."
 msgstr "Controls the order category tabs appear in on the services page."
 
-#: massageProject/main_app/models.py:33
+#: massageProject/main_app/models.py:36
 msgid "Група услуги"
 msgstr "Service group"
 
-#: massageProject/main_app/models.py:34
+#: massageProject/main_app/models.py:37
 msgid "Групи услуги"
 msgstr "Service groups"
 
-#: massageProject/main_app/models.py:85
+#: massageProject/main_app/models.py:88
 msgid ""
 "Показва се в предпочитаните услуги на началната страница, на страницата с "
 "услуги и навсякъде в процеса на резервация."
@@ -478,7 +486,7 @@ msgstr ""
 "Shown in the homepage's featured services, the services page, and throughout "
 "the booking flow."
 
-#: massageProject/main_app/models.py:91
+#: massageProject/main_app/models.py:94
 msgid ""
 "Показва се разгънат (при клик \"Научете повече\" / върху картата) в "
 "предпочитаните услуги на началната страница и на страницата с услуги. "
@@ -488,13 +496,13 @@ msgstr ""
 "featured services and on the services page. Supports bold and italic text, "
 "lists and line breaks."
 
-#: massageProject/main_app/models.py:100
+#: massageProject/main_app/models.py:103
 msgid ""
 "Показва се на страницата с услуги и в предпочитаните услуги на началната "
 "страница."
 msgstr "Shown on the services page and the homepage's featured services."
 
-#: massageProject/main_app/models.py:106
+#: massageProject/main_app/models.py:109
 msgid ""
 "Показва се на страницата с услуги и в предпочитаните услуги на началната "
 "страница; използва се и за изчисляване на свободните часове за резервация."
@@ -502,7 +510,7 @@ msgstr ""
 "Shown on the services page and the homepage's featured services; also used "
 "to calculate available booking time slots."
 
-#: massageProject/main_app/models.py:114
+#: massageProject/main_app/models.py:117
 msgid ""
 "Кратък текст, показван в предпочитаните услуги на началната страница и във "
 "всяка карта на страницата с услуги."
@@ -510,7 +518,7 @@ msgstr ""
 "Shown as the short teaser text on the homepage's featured services and on "
 "each service card on the services page."
 
-#: massageProject/main_app/models.py:121
+#: massageProject/main_app/models.py:124
 msgid ""
 "Показва се на картата в страницата с услуги и в предпочитаните услуги на "
 "началната страница. Ако е празно, се показва градиентен placeholder."
@@ -518,7 +526,7 @@ msgstr ""
 "Shown on the services page card and the homepage's featured services. If "
 "left empty, a gradient placeholder is shown instead."
 
-#: massageProject/main_app/models.py:131
+#: massageProject/main_app/models.py:134
 msgid ""
 "Когато е отметнато, услугата се показва в секция \"Предпочитани услуги\" на "
 "началната страница (максимум 3)."
@@ -526,33 +534,33 @@ msgstr ""
 "When checked, this service appears in the \"Featured services\" section on "
 "the homepage (maximum 3)."
 
-#: massageProject/main_app/models.py:141
+#: massageProject/main_app/models.py:144
 msgid "Група"
 msgstr "Group"
 
-#: massageProject/main_app/models.py:142
+#: massageProject/main_app/models.py:145
 msgid ""
 "Определя под кой таб-категория е класирана услугата на страницата с услуги."
 msgstr ""
 "Determines which category tab this service is filed under on the services "
 "page."
 
-#: massageProject/main_app/models.py:147
+#: massageProject/main_app/models.py:150
 #, fuzzy
 #| msgid "Услуги"
 msgid "Услуга"
 msgstr "Services"
 
-#: massageProject/main_app/models.py:148 massageProject/settings.py:352
+#: massageProject/main_app/models.py:151 massageProject/settings.py:352
 #: templates/partials/header.html:33 templates/partials/header.html:125
 msgid "Услуги"
 msgstr "Services"
 
-#: massageProject/main_app/models.py:157
+#: massageProject/main_app/models.py:160
 msgid "Можете да изберете най-много 3 предпочитани масажа."
 msgstr ""
 
-#: massageProject/main_app/models.py:168
+#: massageProject/main_app/models.py:171
 msgid ""
 "Показва се в селектора на терапевти на страницата за резервация и в профила "
 "на клиента (предстоящи/минали резервации)."
@@ -560,21 +568,21 @@ msgstr ""
 "Shown on the booking page's specialist selector and on the customer's "
 "profile page (upcoming/past bookings)."
 
-#: massageProject/main_app/models.py:173
+#: massageProject/main_app/models.py:176
 msgid ""
 "Показва се като кратко био в селектора на терапевти на страницата за "
 "резервация."
 msgstr "Shown as a short bio on the booking page's specialist selector."
 
-#: massageProject/main_app/models.py:187
+#: massageProject/main_app/models.py:190
 msgid "Терапевт"
 msgstr ""
 
-#: massageProject/main_app/models.py:188
+#: massageProject/main_app/models.py:191
 msgid "Терапевти"
 msgstr ""
 
-#: massageProject/main_app/models.py:202 massageProject/main_app/models.py:208
+#: massageProject/main_app/models.py:205 massageProject/main_app/models.py:211
 msgid ""
 "Не се показва директно, но определя кои часове се предлагат на клиентите при "
 "резервация с този терапевт в този ден."
@@ -583,22 +591,22 @@ msgstr ""
 "booking with this specialist on this day."
 
 # Templates - working_hours
-#: massageProject/main_app/models.py:215 massageProject/main_app/models.py:216
+#: massageProject/main_app/models.py:218 massageProject/main_app/models.py:219
 #: massageProject/settings.py:362 templates/pages/home.html:147
 msgid "Работно време"
 msgstr "Working Hours"
 
-#: massageProject/main_app/models.py:227
+#: massageProject/main_app/models.py:230
 msgid ""
 "Използва се като алтернативен текст (alt) на снимката на студиото в страница "
 "\"За нас\"."
 msgstr "Used as the alt text for the studio photo on the About page."
 
-#: massageProject/main_app/models.py:230
+#: massageProject/main_app/models.py:233
 msgid "Показва се като основен текст в страница \"За нас\"."
 msgstr "Shown as the main body text on the About page."
 
-#: massageProject/main_app/models.py:235
+#: massageProject/main_app/models.py:238
 #, fuzzy
 msgid ""
 "Снимката се показва в естествените си пропорции (без изрязване), с "
@@ -614,13 +622,13 @@ msgstr ""
 "shorter side. Very elongated (panoramic or narrow) images can look "
 "disproportionate next to the text."
 
-#: massageProject/main_app/models.py:244
+#: massageProject/main_app/models.py:247
 msgid ""
 "Показва се в контактната карта в профила на клиента и в долния колонтитул "
 "(footer) на сайта."
 msgstr "Shown on the customer profile page's contact card and the site footer."
 
-#: massageProject/main_app/models.py:249
+#: massageProject/main_app/models.py:252
 msgid ""
 "Показва се в профила на клиента и в долния колонтитул (footer) на сайта като "
 "линк за обаждане. Показва се и в подканата за вход, която виждат клиенти, "
@@ -629,16 +637,16 @@ msgstr ""
 "Shown on the client profile page and in the site footer as a call link. Also "
 "shown in the login prompt seen by clients who booked over the phone."
 
-#: massageProject/main_app/models.py:255
+#: massageProject/main_app/models.py:258
 msgid "Показва се в долния колонтитул (footer) на сайта като mailto линк."
 msgstr "Shown in the site footer as a mailto link."
 
-#: massageProject/main_app/models.py:259 massageProject/main_app/models.py:263
-#: massageProject/main_app/models.py:267
+#: massageProject/main_app/models.py:262 massageProject/main_app/models.py:266
+#: massageProject/main_app/models.py:270
 msgid "Показва се като социална икона в долния колонтитул (footer) на сайта."
 msgstr "Shown as a social icon link in the site footer."
 
-#: massageProject/main_app/models.py:273
+#: massageProject/main_app/models.py:276
 #, fuzzy
 msgid ""
 "JSON обект с показатели (изберете кои да покажете, останалите се скриват): "
@@ -651,7 +659,7 @@ msgstr ""
 "{\"years_of_practice\": \"8+\", \"clients_served\": \"500+\", "
 "\"average_rating\": \"4.9\", \"certifications_count\": \"12\"}"
 
-#: massageProject/main_app/models.py:282
+#: massageProject/main_app/models.py:285
 #, fuzzy
 msgid ""
 "JSON обект с два списъка — \"training\" и \"recognition\". Всеки елемент: "
@@ -667,7 +675,7 @@ msgstr ""
 "\"subtitle\": \"Vienna Institute\", \"year\": \"2019\", \"description\": "
 "\"...\"}], \"recognition\": []}"
 
-#: massageProject/main_app/models.py:292
+#: massageProject/main_app/models.py:295
 #, fuzzy
 msgid ""
 "JSON списък от въпроси и отговори. Празен списък скрива секцията. Пример: "
@@ -680,52 +688,52 @@ msgstr ""
 "appointment only.\"}]"
 
 # Templates - footer
-#: massageProject/main_app/models.py:299 massageProject/settings.py:343
+#: massageProject/main_app/models.py:302 massageProject/settings.py:343
 msgid "Студио"
 msgstr "Studio"
 
 # Templates - footer
-#: massageProject/main_app/models.py:300
+#: massageProject/main_app/models.py:303
 msgid "Студиа"
 msgstr "Studio"
 
 # models.py - MessageReservation STATUS_CHOICES
-#: massageProject/main_app/models.py:316
+#: massageProject/main_app/models.py:319
 msgid "Предстояща"
 msgstr "Upcoming"
 
-#: massageProject/main_app/models.py:317
+#: massageProject/main_app/models.py:320
 msgid "Завършена"
 msgstr "Completed"
 
-#: massageProject/main_app/models.py:318
+#: massageProject/main_app/models.py:321
 msgid "Не се е явил"
 msgstr "No Show"
 
-#: massageProject/main_app/models.py:319
+#: massageProject/main_app/models.py:322
 msgid "Отказана"
 msgstr "Cancelled"
 
 # Templates - register
-#: massageProject/main_app/models.py:329
+#: massageProject/main_app/models.py:332
 msgid "Финалите са доставени"
 msgstr "Finals delivered"
 
-#: massageProject/main_app/models.py:330
+#: massageProject/main_app/models.py:333
 msgid "В процес на обработка"
 msgstr "Editing in progress"
 
-#: massageProject/main_app/models.py:331
+#: massageProject/main_app/models.py:334
 msgid "Изчаква преглед от клиента"
 msgstr "Awaiting client review"
 
 # accounts/forms.py
-#: massageProject/main_app/models.py:332
+#: massageProject/main_app/models.py:335
 msgid "Галерията е качена"
 msgstr "Gallery uploaded"
 
-#: massageProject/main_app/models.py:340 massageProject/main_app/models.py:347
-#: massageProject/main_app/models.py:357 massageProject/main_app/models.py:361
+#: massageProject/main_app/models.py:343 massageProject/main_app/models.py:350
+#: massageProject/main_app/models.py:360 massageProject/main_app/models.py:364
 msgid ""
 "Показва се в потвърждението на резервацията и в списъка с резервации в "
 "профила на клиента."
@@ -733,7 +741,7 @@ msgstr ""
 "Shown in the booking confirmation and on the customer's profile page "
 "bookings list."
 
-#: massageProject/main_app/models.py:369
+#: massageProject/main_app/models.py:372
 msgid ""
 "Определя дали резервацията се показва като предстояща или минала в профила "
 "на клиента (или изобщо не се показва, ако е отказана)."
@@ -741,13 +749,13 @@ msgstr ""
 "Determines whether the booking appears in the customer's upcoming or past "
 "bookings list (or is hidden entirely, if cancelled)."
 
-#: massageProject/main_app/models.py:384
+#: massageProject/main_app/models.py:387
 msgid ""
 "Показва се на клиента при преглед, редакция или отказ на резервацията му."
 msgstr ""
 "Shown to the customer when viewing, editing, or cancelling their booking."
 
-#: massageProject/main_app/models.py:398
+#: massageProject/main_app/models.py:401
 msgid ""
 "Кога финалните снимки са предадени на клиента. Когато е попълнено, в профила "
 "на клиента, под съответната резервация, се показва редът „Финалните снимки "
@@ -765,7 +773,7 @@ msgstr ""
 "cleared by hand here. It can only be set after the client has finalized "
 "their photo review."
 
-#: massageProject/main_app/models.py:410
+#: massageProject/main_app/models.py:413
 msgid ""
 "Отбележете, когато галерията е готова и клиентът трябва да прегледа и "
 "маркира снимките си в профила си. Показва се на страницата за преглед на "
@@ -782,11 +790,11 @@ msgstr ""
 "\"Preview as client\" button next to the reservation, which opens the photo "
 "review page exactly as the customer sees it."
 
-#: massageProject/main_app/models.py:422
+#: massageProject/main_app/models.py:425
 msgid "Да бъде ли изпратено уведомление до клиента при създаване на галерия?"
 msgstr ""
 
-#: massageProject/main_app/models.py:428
+#: massageProject/main_app/models.py:431
 msgid ""
 "Кога клиентът е финализирал избора на снимки от страницата за преглед на "
 "снимки от резервацията си. Докато е попълнено, клиентът вижда страницата "
@@ -796,7 +804,7 @@ msgstr ""
 "photo proofing page. While set, the client sees the page as locked for "
 "review."
 
-#: massageProject/main_app/models.py:499
+#: massageProject/main_app/models.py:502
 msgid ""
 "Финалните снимки могат да бъдат отбелязани като предадени само след като "
 "клиентът е финализирал прегледа на снимките си."
@@ -805,42 +813,42 @@ msgstr ""
 "their photo review."
 
 # models.py - validation errors
-#: massageProject/main_app/models.py:527
+#: massageProject/main_app/models.py:530
 msgid "Резервация трябва да се направи поне 2 часа предварително."
 msgstr "Reservation must be made at least 2 hours in advance."
 
-#: massageProject/main_app/models.py:533
+#: massageProject/main_app/models.py:536
 #, python-format
 msgid "%(name)s не работи в този ден."
 msgstr "%(name)s does not work on this day."
 
-#: massageProject/main_app/models.py:543
+#: massageProject/main_app/models.py:546
 #, python-format
 msgid ""
 "Избраният час е извън работното време на %(name)s (%(start)s - %(end)s)."
 msgstr ""
 "The selected time is outside %(name)s's working hours (%(start)s - %(end)s)."
 
-#: massageProject/main_app/models.py:564
+#: massageProject/main_app/models.py:567
 #, python-format
 msgid "%(name)s отсъства в избрания час."
 msgstr "%(name)s is unavailable at the selected time."
 
-#: massageProject/main_app/models.py:581
+#: massageProject/main_app/models.py:584
 #, python-format
 msgid "Часът се застъпва с друга резервация за %(name)s."
 msgstr "The time overlaps with another reservation for %(name)s."
 
-#: massageProject/main_app/models.py:709 massageProject/settings.py:380
+#: massageProject/main_app/models.py:712 massageProject/settings.py:380
 msgid "Резервации"
 msgstr "Reservations"
 
-#: massageProject/main_app/models.py:731
+#: massageProject/main_app/models.py:734
 msgid "Показва се в секция „Отсъствия“ в профила на терапевта и на персонала."
 msgstr ""
 "Shown in the “Time off” section of the specialist's and staff's profile."
 
-#: massageProject/main_app/models.py:735
+#: massageProject/main_app/models.py:738
 msgid ""
 "Начало на отсъствието (на кръгъл час или половин час). Показва се в секция "
 "„Отсъствия“ в профила; часовете в този период не се предлагат на клиентите "
@@ -850,7 +858,7 @@ msgstr ""
 "section of the profile; slots in this period are not offered to clients for "
 "booking."
 
-#: massageProject/main_app/models.py:741
+#: massageProject/main_app/models.py:744
 msgid ""
 "Край на отсъствието (на кръгъл час или половин час). Показва се в секция "
 "„Отсъствия“ в профила; часовете в този период не се предлагат на клиентите "
@@ -860,7 +868,7 @@ msgstr ""
 "section of the profile; slots in this period are not offered to clients for "
 "booking."
 
-#: massageProject/main_app/models.py:750
+#: massageProject/main_app/models.py:753
 msgid ""
 "Лична бележка — показва се само в секция „Отсъствия“ в профила на терапевта "
 "и на персонала, никога на клиентите."
@@ -868,51 +876,51 @@ msgstr ""
 "Private note — shown only in the “Time off” section of the specialist's and "
 "staff's profile, never to clients."
 
-#: massageProject/main_app/models.py:765
+#: massageProject/main_app/models.py:768
 msgid "Отсъствие"
 msgstr "Time off"
 
-#: massageProject/main_app/models.py:766
+#: massageProject/main_app/models.py:769
 #: templates/partials/time_off_section.html:5
 msgid "Отсъствия"
 msgstr "Time off"
 
-#: massageProject/main_app/models.py:773
+#: massageProject/main_app/models.py:776
 msgid "Краят на отсъствието трябва да е след началото."
 msgstr "The end of the time off must be after its start."
 
-#: massageProject/main_app/models.py:777
+#: massageProject/main_app/models.py:780
 msgid "Началото и краят трябва да са на кръгъл час или половин час."
 msgstr "Start and end must be on the hour or half hour."
 
-#: massageProject/main_app/models.py:782
+#: massageProject/main_app/models.py:785
 msgid "Краят на отсъствието трябва да е в бъдещето."
 msgstr "The end of the time off must be in the future."
 
-#: massageProject/main_app/models.py:797
+#: massageProject/main_app/models.py:800
 #, python-format
 msgid "Отсъствието се застъпва с активни резервации: %(clashes)s."
 msgstr "The time off overlaps with active reservations: %(clashes)s."
 
-#: massageProject/main_app/models.py:835 massageProject/main_app/models.py:1149
+#: massageProject/main_app/models.py:838 massageProject/main_app/models.py:1232
 #: massageProject/settings.py:347 templates/partials/header.html:21
 #: templates/partials/header.html:116
 msgid "Начална страница"
 msgstr "Homepage"
 
-#: massageProject/main_app/models.py:836
+#: massageProject/main_app/models.py:839
 msgid "Преглед на снимки"
 msgstr "Photo Proofing"
 
-#: massageProject/main_app/models.py:837
+#: massageProject/main_app/models.py:840
 msgid "Албум"
 msgstr "Album"
 
-#: massageProject/main_app/models.py:857
+#: massageProject/main_app/models.py:860
 msgid "Тип галерия"
 msgstr "Gallery type"
 
-#: massageProject/main_app/models.py:859
+#: massageProject/main_app/models.py:862
 #, fuzzy
 #| msgid ""
 #| "Определя къде се показва тази галерия: \"Начална страница\" — секцията с "
@@ -932,11 +940,11 @@ msgstr ""
 "the gallery page; \"Final Gallery\" — the finished, edited photos delivered "
 "to the client."
 
-#: massageProject/main_app/models.py:866
+#: massageProject/main_app/models.py:869
 msgid "Заглавие"
 msgstr "Title"
 
-#: massageProject/main_app/models.py:868
+#: massageProject/main_app/models.py:871
 msgid ""
 "За албуми: показва се като заглавие на албума на страницата с галерии и на "
 "собствената му страница (задължително за албуми). За началната страница: "
@@ -946,11 +954,11 @@ msgstr ""
 "page (required for albums). For the homepage: shown as a small caption above "
 "the gallery section."
 
-#: massageProject/main_app/models.py:874
+#: massageProject/main_app/models.py:877
 msgid "Описание"
 msgstr "Description"
 
-#: massageProject/main_app/models.py:876
+#: massageProject/main_app/models.py:879
 msgid ""
 "За албуми: показва се на собствената страница на албума. За началната "
 "страница: показва се като заглавие на секцията с галерия."
@@ -958,11 +966,11 @@ msgstr ""
 "For albums: shown on the album's own page. For the homepage: shown as the "
 "gallery section's heading."
 
-#: massageProject/main_app/models.py:881
+#: massageProject/main_app/models.py:884
 msgid "Slug"
 msgstr "Slug"
 
-#: massageProject/main_app/models.py:883
+#: massageProject/main_app/models.py:886
 msgid ""
 "Използва се за изграждане на адреса (URL) на страницата на албума. Не се "
 "използва за другите типове галерии."
@@ -970,50 +978,140 @@ msgstr ""
 "Used to build the URL of the album's page. Not used for the other gallery "
 "types."
 
-#: massageProject/main_app/models.py:889
+#: massageProject/main_app/models.py:892
 msgid "Определя реда, в който албумите се показват на страницата с галерии."
 msgstr "Determines the order in which albums are shown on the gallery page."
 
-#: massageProject/main_app/models.py:896
+#: massageProject/main_app/models.py:899
 msgid "Чернова към резервация"
 msgstr "Draft for booking"
 
-#: massageProject/main_app/models.py:899
+#: massageProject/main_app/models.py:902
 msgid "Публикувана на"
 msgstr "Published at"
 
-#: massageProject/main_app/models.py:904 massageProject/main_app/models.py:983
-#: massageProject/main_app/models.py:1057 massageProject/settings.py:392
+#: massageProject/main_app/models.py:911 massageProject/main_app/models.py:1561
+msgid "Воден знак: разположение"
+msgstr "Watermark: placement"
+
+#: massageProject/main_app/models.py:913
+msgid ""
+"Само за галерии за преглед на снимки: къде стои водният знак върху снимките, "
+"които клиентът вижда при прегледа. Не може да се променя, след като в "
+"галерията има качени снимки."
+msgstr ""
+"Photo proofing galleries only: where the watermark sits on the photos the "
+"client sees in their photo review. It cannot be changed once the gallery has "
+"uploaded photos."
+
+#: massageProject/main_app/models.py:921 massageProject/main_app/models.py:1571
+msgid "Воден знак: гъстота"
+msgstr "Watermark: density"
+
+#: massageProject/main_app/models.py:923
+msgid ""
+"Само за галерии за преглед на снимки: колко често се повтаря водният знак, "
+"когато е \"По цялата снимка\". Не може да се променя, след като в галерията "
+"има качени снимки."
+msgstr ""
+"Photo proofing galleries only: how often the watermark repeats when it "
+"covers the whole photo. It cannot be changed once the gallery has uploaded "
+"photos."
+
+#: massageProject/main_app/models.py:931 massageProject/main_app/models.py:1581
+msgid "Воден знак: размер на текста"
+msgstr "Watermark: text size"
+
+#: massageProject/main_app/models.py:933
+msgid ""
+"Само за галерии за преглед на снимки: колко голям е текстът на водния знак. "
+"Не може да се променя, след като в галерията има качени снимки."
+msgstr ""
+"Photo proofing galleries only: how large the watermark text is. It cannot be "
+"changed once the gallery has uploaded photos."
+
+#: massageProject/main_app/models.py:942 massageProject/main_app/models.py:1593
+msgid "Воден знак: плътност (%)"
+msgstr "Watermark: opacity (%)"
+
+#: massageProject/main_app/models.py:944
+msgid ""
+"Само за галерии за преглед на снимки: колко ясно се вижда водният знак — от "
+"10 (едва се вижда) до 60 (силно изпъква). Не може да се променя, след като в "
+"галерията има качени снимки."
+msgstr ""
+"Photo proofing galleries only: how clearly the watermark shows, from 10 "
+"(barely visible) to 60 (stands out strongly). It cannot be changed once the "
+"gallery has uploaded photos."
+
+#: massageProject/main_app/models.py:951 massageProject/main_app/models.py:1603
+msgid "Най-голям размер за клиента"
+msgstr "Largest client size"
+
+#: massageProject/main_app/models.py:953
+msgid ""
+"Само за галерии за преглед на снимки: най-голямата дължина на страната (в "
+"пиксели), с която клиентът вижда снимките при прегледа. Не може да се "
+"променя, след като в галерията има качени снимки."
+msgstr ""
+"Photo proofing galleries only: the longest side (in pixels) at which the "
+"client sees the photos in their photo review. It cannot be changed once the "
+"gallery has uploaded photos."
+
+#: massageProject/main_app/models.py:960 massageProject/main_app/models.py:1613
+msgid "Воден знак: допълнителен текст"
+msgstr "Watermark: extra text"
+
+#: massageProject/main_app/models.py:962
+msgid ""
+"Само за галерии за преглед на снимки: кратък текст (до 40 знака), изписан "
+"след името на клиента във водния знак. Не може да се променя, след като в "
+"галерията има качени снимки."
+msgstr ""
+"Photo proofing galleries only: a short text (up to 40 characters) written "
+"after the client's name in the watermark. It cannot be changed once the "
+"gallery has uploaded photos."
+
+#: massageProject/main_app/models.py:970 massageProject/main_app/models.py:1066
+#: massageProject/main_app/models.py:1140 massageProject/settings.py:392
 #: templates/pages/gallery.html:9 templates/partials/header.html:36
 #: templates/partials/header.html:126
 msgid "Галерия"
 msgstr "Gallery"
 
-#: massageProject/main_app/models.py:905 massageProject/settings.py:396
+#: massageProject/main_app/models.py:971 massageProject/settings.py:396
 msgid "Галерии"
 msgstr "Galleries"
 
-#: massageProject/main_app/models.py:914
+#: massageProject/main_app/models.py:980
 msgid "Може да има само една галерия от тип \"Начална страница\"."
 msgstr "There can only be one gallery of type \"Homepage\"."
 
-#: massageProject/main_app/models.py:917
+#: massageProject/main_app/models.py:983
 msgid "Заглавието е задължително за галерии от тип \"Албум\"."
 msgstr "Title is required for galleries of type \"Album\"."
 
-#: massageProject/main_app/models.py:973
+#: massageProject/main_app/models.py:993
+msgid ""
+"Настройките на водния знак не могат да се променят, след като в галерията "
+"има снимки. Изтрийте снимките и ги качете отново."
+msgstr ""
+"The watermark settings cannot be changed once the gallery has photos. Delete "
+"the photos and upload them again."
+
+#: massageProject/main_app/models.py:1056
 msgid "Горе"
 msgstr "Top"
 
-#: massageProject/main_app/models.py:974
+#: massageProject/main_app/models.py:1057
 msgid "В центъра"
 msgstr "Center"
 
-#: massageProject/main_app/models.py:975
+#: massageProject/main_app/models.py:1058
 msgid "Долу"
 msgstr "Bottom"
 
-#: massageProject/main_app/models.py:988
+#: massageProject/main_app/models.py:1071
 msgid ""
 "Показва се в секцията с галерия на началната страница, или на страницата на "
 "албума (и като корична снимка на албума на страницата с галерии, ако е "
@@ -1025,11 +1123,11 @@ msgstr ""
 "Automatically resized and compressed on upload — no need to process the "
 "photo beforehand."
 
-#: massageProject/main_app/models.py:996
+#: massageProject/main_app/models.py:1079
 msgid "Позиция при изрязване"
 msgstr "Crop position"
 
-#: massageProject/main_app/models.py:998
+#: massageProject/main_app/models.py:1081
 msgid ""
 "Определя коя част от снимката да остане видима, когато тя бъде изрязана да "
 "пасне на рамка — в секцията с галерия и началния банер на началната "
@@ -1041,19 +1139,19 @@ msgstr ""
 "tiles on the gallery page. Use this if the important part of the photo gets "
 "cut off when it's displayed."
 
-#: massageProject/main_app/models.py:1006
+#: massageProject/main_app/models.py:1089
 msgid "Използва се като алтернативен текст (alt) за тази снимка."
 msgstr "Used as the alt text for this photo."
 
-#: massageProject/main_app/models.py:1014
+#: massageProject/main_app/models.py:1097
 msgid "Име на файла при качване"
 msgstr "Uploaded file name"
 
-#: massageProject/main_app/models.py:1015
+#: massageProject/main_app/models.py:1098
 msgid "Размер при качване"
 msgstr "Uploaded file size"
 
-#: massageProject/main_app/models.py:1019
+#: massageProject/main_app/models.py:1102
 msgid ""
 "Определя реда, в който снимките се показват в галерията/албума, и коя се "
 "използва като корична (първата по ред)."
@@ -1061,15 +1159,15 @@ msgstr ""
 "Determines the order in which photos are shown in the gallery/album, and "
 "which one is used as the cover (the first in order)."
 
-#: massageProject/main_app/models.py:1026
+#: massageProject/main_app/models.py:1109
 msgid "Изображение"
 msgstr "Image"
 
-#: massageProject/main_app/models.py:1027
+#: massageProject/main_app/models.py:1110
 msgid "Изображения"
 msgstr "Images"
 
-#: massageProject/main_app/models.py:1048
+#: massageProject/main_app/models.py:1131
 #, python-format
 msgid ""
 "Снимката е твърде малка (%(width)dx%(height)d px). Минималният размер е "
@@ -1078,7 +1176,7 @@ msgstr ""
 "The photo is too small (%(width)dx%(height)d px). The minimum size is "
 "%(min)dpx on the shorter side."
 
-#: massageProject/main_app/models.py:1062
+#: massageProject/main_app/models.py:1145
 msgid ""
 "Името на етикета, който клиентът вижда и може да прикачи към снимки при "
 "преглед на снимките от своята резервация. Показва се и на специалиста в "
@@ -1088,7 +1186,7 @@ msgstr ""
 "proofing photos from their reservation. Also shown to the specialist on the "
 "Marked Photos view."
 
-#: massageProject/main_app/models.py:1070
+#: massageProject/main_app/models.py:1153
 msgid ""
 "Определя реда, в който етикетите се показват на клиента при преглед на "
 "снимките от своята резервация."
@@ -1096,15 +1194,15 @@ msgstr ""
 "Determines the order in which labels are shown to the client when proofing "
 "photos from their reservation."
 
-#: massageProject/main_app/models.py:1077
+#: massageProject/main_app/models.py:1160
 msgid "Етикет за преглед на снимки"
 msgstr "Photo proofing label"
 
-#: massageProject/main_app/models.py:1078
+#: massageProject/main_app/models.py:1161
 msgid "Етикети за преглед на снимки"
 msgstr "Photo proofing labels"
 
-#: massageProject/main_app/models.py:1089
+#: massageProject/main_app/models.py:1172
 msgid ""
 "Дали клиентът е маркирал тази снимка като любима при преглед на снимките от "
 "своята резервация."
@@ -1112,7 +1210,7 @@ msgstr ""
 "Whether the client has marked this photo as a favorite when proofing photos "
 "from their reservation."
 
-#: massageProject/main_app/models.py:1096
+#: massageProject/main_app/models.py:1179
 msgid ""
 "Забележка или коментар, което клиентът е написал за тази снимка при преглед "
 "на снимките от своята резервация."
@@ -1120,7 +1218,7 @@ msgstr ""
 "A note or comment the client has written about this photo when proofing "
 "photos from their reservation."
 
-#: massageProject/main_app/models.py:1103
+#: massageProject/main_app/models.py:1186
 msgid ""
 "Етикетите, които клиентът е избрал за тази снимка при преглед на снимките от "
 "своята резервация."
@@ -1128,15 +1226,15 @@ msgstr ""
 "The labels the client has selected for this photo when proofing photos from "
 "their reservation."
 
-#: massageProject/main_app/models.py:1110
+#: massageProject/main_app/models.py:1193
 msgid "Избор на клиент за снимка"
 msgstr "Client photo selection"
 
-#: massageProject/main_app/models.py:1111
+#: massageProject/main_app/models.py:1194
 msgid "Избори на клиенти за снимки"
 msgstr "Client photo selections"
 
-#: massageProject/main_app/models.py:1120
+#: massageProject/main_app/models.py:1203
 msgid ""
 "Показва се като име на сайта в началния банер, в алтернативния текст (alt) "
 "на логото в горния колонтитул, в реда за авторски права в долния колонтитул "
@@ -1151,36 +1249,36 @@ msgstr ""
 "in the homepage hero, the header logo's alt text, the footer copyright line, "
 "and in emails sent to customers (booking codes, password resets)."
 
-#: massageProject/main_app/models.py:1128
+#: massageProject/main_app/models.py:1211
 msgid "Показва се като подзаглавие в началния банер на началната страница."
 msgstr "Shown as the subtitle text in the homepage hero."
 
-#: massageProject/main_app/models.py:1132
+#: massageProject/main_app/models.py:1215
 #, fuzzy
 msgid "Показва се като лого в горния колонтитул на сайта."
 msgstr "Shown as a social icon link in the site footer."
 
-#: massageProject/main_app/models.py:1141
+#: massageProject/main_app/models.py:1224
 #, fuzzy
 msgid "Показва се изцяло на страницата \"Политика за поверителност\"."
 msgstr "Privacy Policy"
 
-#: massageProject/main_app/models.py:1145
+#: massageProject/main_app/models.py:1228
 msgid ""
 "Показва се като кратък текст (tagline) в долния колонтитул (footer) на сайта."
 msgstr "Shown as the tagline text in the site footer."
 
 # Templates - register
-#: massageProject/main_app/models.py:1150
+#: massageProject/main_app/models.py:1233
 msgid "Начални страници"
 msgstr "Registration"
 
 # models.py - StudioWorkingHours
-#: massageProject/main_app/models.py:1186
+#: massageProject/main_app/models.py:1269
 msgid "Ден / период"
 msgstr "Day / Period"
 
-#: massageProject/main_app/models.py:1188
+#: massageProject/main_app/models.py:1271
 msgid ""
 "напр. \"Понеделник до Петък\". Показва се в списъка \"Работно време\" на "
 "началната страница и в профила на клиента."
@@ -1188,11 +1286,11 @@ msgstr ""
 "e.g. \"Monday to Friday\". Shown in the \"Working hours\" list on the "
 "homepage and the customer profile page."
 
-#: massageProject/main_app/models.py:1195
+#: massageProject/main_app/models.py:1278
 msgid "Часове"
 msgstr "Hours"
 
-#: massageProject/main_app/models.py:1197
+#: massageProject/main_app/models.py:1280
 msgid ""
 "напр. \"9:00 - 18:00\" — оставете празно за \"Почивен ден\". Показва се в "
 "списъка \"Работно време\" на началната страница и в профила на клиента."
@@ -1200,20 +1298,20 @@ msgstr ""
 "e.g. \"9:00 - 18:00\" — leave empty for \"Closed\". Shown in the \"Working "
 "hours\" list on the homepage and the customer profile page."
 
-#: massageProject/main_app/models.py:1203
+#: massageProject/main_app/models.py:1286
 msgid "Определя реда, в който тези редове се показват."
 msgstr "Controls the order these rows appear in."
 
-#: massageProject/main_app/models.py:1208
-#: massageProject/main_app/models.py:1209
+#: massageProject/main_app/models.py:1291
+#: massageProject/main_app/models.py:1292
 msgid "Работно време на студиото"
 msgstr "Studio Working Hours"
 
-#: massageProject/main_app/models.py:1229
+#: massageProject/main_app/models.py:1312
 msgid "резервация"
 msgstr "Reservations"
 
-#: massageProject/main_app/models.py:1236
+#: massageProject/main_app/models.py:1319
 msgid ""
 "Показва се като име на автора в секцията с отзиви на началната страница и на "
 "страницата с всички отзиви."
@@ -1221,7 +1319,7 @@ msgstr ""
 "Shown as the reviewer's name on the homepage reviews section and the full "
 "reviews page."
 
-#: massageProject/main_app/models.py:1241
+#: massageProject/main_app/models.py:1324
 msgid ""
 "Показва се като текст на отзива в секцията с отзиви на началната страница и "
 "на страницата с всички отзиви."
@@ -1229,16 +1327,16 @@ msgstr ""
 "Shown as the review text on the homepage reviews section and the full "
 "reviews page."
 
-#: massageProject/main_app/models.py:1246
+#: massageProject/main_app/models.py:1329
 msgid ""
 "Показва се като звезден рейтинг в секцията с отзиви на началната страница."
 msgstr "Shown as the star rating on the homepage reviews section."
 
-#: massageProject/main_app/models.py:1251
+#: massageProject/main_app/models.py:1334
 msgid "Показва се като дата на отзива на страницата с всички отзиви."
 msgstr "Shown as the review date on the full reviews page."
 
-#: massageProject/main_app/models.py:1258
+#: massageProject/main_app/models.py:1341
 msgid ""
 "Трябва да е отметнато, за да се показва този отзив публично в секцията с "
 "отзиви на началната страница и на страницата с всички отзиви."
@@ -1246,92 +1344,92 @@ msgstr ""
 "Must be checked for this review to appear publicly on the homepage and the "
 "full reviews page."
 
-#: massageProject/main_app/models.py:1264
+#: massageProject/main_app/models.py:1347
 msgid "Коментар"
 msgstr "Comments"
 
-#: massageProject/main_app/models.py:1265 massageProject/settings.py:418
+#: massageProject/main_app/models.py:1348 massageProject/settings.py:418
 msgid "Коментари"
 msgstr "Comments"
 
-#: massageProject/main_app/models.py:1281
+#: massageProject/main_app/models.py:1364
 msgid "Въведете валиден HEX цвят, напр. #4A3728."
 msgstr "Enter a valid HEX color, e.g. #4A3728."
 
-#: massageProject/main_app/models.py:1287
+#: massageProject/main_app/models.py:1370
 msgid "Playfair Display + Montserrat"
 msgstr "Playfair Display + Montserrat"
 
-#: massageProject/main_app/models.py:1288
+#: massageProject/main_app/models.py:1371
 msgid "Cormorant Garamond + Lato"
 msgstr "Cormorant Garamond + Lato"
 
-#: massageProject/main_app/models.py:1289
+#: massageProject/main_app/models.py:1372
 msgid "Poppins + Open Sans"
 msgstr "Poppins + Open Sans"
 
-#: massageProject/main_app/models.py:1290
+#: massageProject/main_app/models.py:1373
 msgid "Merriweather + Source Sans 3"
 msgstr "Merriweather + Source Sans 3"
 
-#: massageProject/main_app/models.py:1291
+#: massageProject/main_app/models.py:1374
 msgid "Raleway + Roboto"
 msgstr "Raleway + Roboto"
 
-#: massageProject/main_app/models.py:1292
+#: massageProject/main_app/models.py:1375
 msgid "Yeseva One + PT Sans"
 msgstr "Yeseva One + PT Sans"
 
-#: massageProject/main_app/models.py:1293
+#: massageProject/main_app/models.py:1376
 msgid "Alegreya + Alegreya Sans"
 msgstr "Alegreya + Alegreya Sans"
 
-#: massageProject/main_app/models.py:1294
+#: massageProject/main_app/models.py:1377
 msgid "Cormorant Garamond + PT Sans"
 msgstr "Cormorant Garamond + PT Sans"
 
-#: massageProject/main_app/models.py:1295
+#: massageProject/main_app/models.py:1378
 msgid "Philosopher + Manrope"
 msgstr "Philosopher + Manrope"
 
-#: massageProject/main_app/models.py:1296
+#: massageProject/main_app/models.py:1379
 msgid "Old Standard TT + Nunito Sans"
 msgstr "Old Standard TT + Nunito Sans"
 
-#: massageProject/main_app/models.py:1300
+#: massageProject/main_app/models.py:1383
 msgid "Мек (текущи radius и сенки)"
 msgstr "Soft (current radius and shadows)"
 
-#: massageProject/main_app/models.py:1301
+#: massageProject/main_app/models.py:1384
 msgid "Остър (минимални radius, плоски сенки)"
 msgstr "Sharp (minimal radius, flat shadows)"
 
-#: massageProject/main_app/models.py:1302
+#: massageProject/main_app/models.py:1385
 msgid "Заоблен (pill бутони, големи radius)"
 msgstr "Round (pill buttons, large radius)"
 
-#: massageProject/main_app/models.py:1306
+#: massageProject/main_app/models.py:1389
 msgid "Split — текст и снимка една до друга"
 msgstr "Split — text and photo side by side"
 
-#: massageProject/main_app/models.py:1307
+#: massageProject/main_app/models.py:1390
 msgid "Carousel — въртяща се галерия"
 msgstr "Carousel — rotating gallery"
 
-#: massageProject/main_app/models.py:1308
+#: massageProject/main_app/models.py:1391
 msgid "Fullbleed — снимка на цяла ширина"
 msgstr "Fullbleed — full-width photo"
 
 # Templates - register
-#: massageProject/main_app/models.py:1311
+#: massageProject/main_app/models.py:1394
 msgid "Персонализирано"
 msgstr "Custom"
 
-#: massageProject/main_app/models.py:1317
+#: massageProject/main_app/models.py:1400
 msgid "Готова цветова комбинация"
 msgstr "Ready-made color combination"
 
-#: massageProject/main_app/models.py:1319
+#: massageProject/main_app/models.py:1402
 msgid ""
 "Изберете готова цветова комбинация, за да зададете наведнъж всички цветове "
 "по-долу. Прилага се на всички страници на сайта."
@@ -1339,54 +1437,54 @@ msgstr ""
 "Choose a ready-made color combination to set all the colors below at once. "
 "Applies to every page of the site."
 
-#: massageProject/main_app/models.py:1326
+#: massageProject/main_app/models.py:1409
 msgid "Основен цвят"
 msgstr "Primary color"
 
-#: massageProject/main_app/models.py:1327
-#: massageProject/main_app/models.py:1332
-#: massageProject/main_app/models.py:1337
-#: massageProject/main_app/models.py:1342
-#: massageProject/main_app/models.py:1347
-#: massageProject/main_app/models.py:1352
-#: massageProject/main_app/models.py:1357
-#: massageProject/main_app/models.py:1362
+#: massageProject/main_app/models.py:1410
+#: massageProject/main_app/models.py:1415
+#: massageProject/main_app/models.py:1420
+#: massageProject/main_app/models.py:1425
+#: massageProject/main_app/models.py:1430
+#: massageProject/main_app/models.py:1435
+#: massageProject/main_app/models.py:1440
+#: massageProject/main_app/models.py:1445
 msgid "Цвят по цялата тема на сайта, използван на всички страници."
 msgstr "Site-wide theme color, used across all pages."
 
-#: massageProject/main_app/models.py:1331
+#: massageProject/main_app/models.py:1414
 msgid "Основен цвят (светъл)"
 msgstr "Primary color (light)"
 
-#: massageProject/main_app/models.py:1336
+#: massageProject/main_app/models.py:1419
 msgid "Вторичен цвят"
 msgstr "Secondary color"
 
-#: massageProject/main_app/models.py:1341
+#: massageProject/main_app/models.py:1424
 msgid "Акцентен цвят"
 msgstr "Accent color"
 
-#: massageProject/main_app/models.py:1346
+#: massageProject/main_app/models.py:1429
 msgid "Фон"
 msgstr "Background"
 
-#: massageProject/main_app/models.py:1351
+#: massageProject/main_app/models.py:1434
 msgid "Текст"
 msgstr "Text"
 
-#: massageProject/main_app/models.py:1356
+#: massageProject/main_app/models.py:1439
 msgid "Текст (приглушен)"
 msgstr "Text (muted)"
 
-#: massageProject/main_app/models.py:1361
+#: massageProject/main_app/models.py:1444
 msgid "Цвят на рамки"
 msgstr "Border color"
 
-#: massageProject/main_app/models.py:1366
+#: massageProject/main_app/models.py:1449
 msgid "Фон (вдълбан)"
 msgstr "Background (recessed)"
 
-#: massageProject/main_app/models.py:1368
+#: massageProject/main_app/models.py:1451
 msgid ""
 "Фон на тъмните ленти по страниците — секцията с галерията на началната "
 "страница, страницата с галерията, лентата със статистики в \"За нас\", "
@@ -1396,11 +1494,11 @@ msgstr ""
 "home page, the gallery page, the statistics band on the About page, the "
 "footer, and unavailable hours in the booking calendar."
 
-#: massageProject/main_app/models.py:1375
+#: massageProject/main_app/models.py:1458
 msgid "Фон (карти и панели)"
 msgstr "Background (cards and panels)"
 
-#: massageProject/main_app/models.py:1377
+#: massageProject/main_app/models.py:1460
 msgid ""
 "Фон на картите, панелите и полетата за въвеждане — горното меню, началната "
 "страница, галерията, формата за резервация, профила на клиента и прегледа на "
@@ -1409,11 +1507,11 @@ msgstr ""
 "Background of the cards, panels, and input fields — the top menu, the home "
 "page, the gallery, the booking form, the client profile, and photo proofing."
 
-#: massageProject/main_app/models.py:1384
+#: massageProject/main_app/models.py:1467
 msgid "Фон (при посочване)"
 msgstr "Background (on hover)"
 
-#: massageProject/main_app/models.py:1386
+#: massageProject/main_app/models.py:1469
 msgid ""
 "Фон на изскачащите прозорци за вход и за отзив, както и на плочките със "
 "специалисти и дните в календара, когато мишката е върху тях."
@@ -1421,11 +1519,11 @@ msgstr ""
 "Background of the sign-in and review pop-ups, and of the specialist tiles "
 "and calendar days while the pointer is over them."
 
-#: massageProject/main_app/models.py:1392
+#: massageProject/main_app/models.py:1475
 msgid "Фон (активен таб и основен бутон)"
 msgstr "Background (active tab and primary button)"
 
-#: massageProject/main_app/models.py:1394
+#: massageProject/main_app/models.py:1477
 msgid ""
 "Фон на активния таб за филтриране по категория и на основния бутон "
 "\"Резервирай\" в страницата с услуги."
@@ -1433,75 +1531,75 @@ msgstr ""
 "Background of the active category filter tab and the primary \"Book now\" "
 "button on the services page."
 
-#: massageProject/main_app/models.py:1401
+#: massageProject/main_app/models.py:1484
 #, fuzzy
 #| msgid "С код по имейл"
 msgid "Лого за имейлите"
 msgstr "With an emailed code"
 
-#: massageProject/main_app/models.py:1403
+#: massageProject/main_app/models.py:1486
 msgid ""
 "Показва се в горната част на всички имейли до клиентите (код за вход, смяна "
 "на паролата, готова галерия, финални снимки). Ако е празно, вместо лого се "
 "изписва името на сайта. Препоръчителна ширина до 320px."
 msgstr ""
 
-#: massageProject/main_app/models.py:1410
+#: massageProject/main_app/models.py:1493
 #, fuzzy
 #| msgid "Имейлът не е потвърден."
 msgid "Имейл за отговори"
 msgstr "The email hasn't been verified."
 
-#: massageProject/main_app/models.py:1412
+#: massageProject/main_app/models.py:1495
 msgid ""
 "Адресът, на който пристигат отговорите, когато клиент натисне \"Отговор\" на "
 "имейл от сайта. Ако е празно, отговорите отиват на адреса, от който се "
 "изпращат имейлите."
 msgstr ""
 
-#: massageProject/main_app/models.py:1419
+#: massageProject/main_app/models.py:1502
 #, fuzzy
 #| msgid "С код по имейл"
 msgid "Подпис в имейлите"
 msgstr "With an emailed code"
 
-#: massageProject/main_app/models.py:1421
+#: massageProject/main_app/models.py:1504
 msgid ""
 "Кратък завършващ ред, който се показва след основния текст на всички имейли "
 "до клиентите — например \"С поздрави, екипът на студиото\"."
 msgstr ""
 
-#: massageProject/main_app/models.py:1428
+#: massageProject/main_app/models.py:1511
 msgid "Двойка шрифтове"
 msgstr "Font pair"
 
-#: massageProject/main_app/models.py:1429
+#: massageProject/main_app/models.py:1512
 msgid "Шрифт по цялата тема на сайта, използван на всички страници."
 msgstr "Site-wide font choice, used across all pages."
 
-#: massageProject/main_app/models.py:1433
+#: massageProject/main_app/models.py:1516
 msgid "Стил (форми и сенки)"
 msgstr "Style (shapes and shadows)"
 
-#: massageProject/main_app/models.py:1434
+#: massageProject/main_app/models.py:1517
 msgid ""
 "Стил на форми и сенки (заобляне на ъгли, бутони, карти) по цялата тема на "
 "сайта."
 msgstr "Site-wide shape/shadow style (corners, buttons, cards)."
 
-#: massageProject/main_app/models.py:1438
+#: massageProject/main_app/models.py:1521
 msgid "Начален банер"
 msgstr "Hero banner"
 
-#: massageProject/main_app/models.py:1439
+#: massageProject/main_app/models.py:1522
 msgid "Определя кой изглед на банера се използва на началната страница."
 msgstr "Controls which homepage hero layout is used."
 
-#: massageProject/main_app/models.py:1443
+#: massageProject/main_app/models.py:1526
 msgid "Услуга (ед. число)"
 msgstr "Service (singular)"
 
-#: massageProject/main_app/models.py:1444
+#: massageProject/main_app/models.py:1527
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"услуга\" — напр. "
 "страницата за резервация и профила на клиента."
@@ -1509,11 +1607,11 @@ msgstr ""
 "Used wherever the site refers to a \"service\" — e.g. the booking page and "
 "profile page."
 
-#: massageProject/main_app/models.py:1447
+#: massageProject/main_app/models.py:1530
 msgid "Услуги (мн. число)"
 msgstr "Services (plural)"
 
-#: massageProject/main_app/models.py:1448
+#: massageProject/main_app/models.py:1531
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"услуги\" — напр. "
 "страницата за резервация и профила на клиента."
@@ -1521,11 +1619,11 @@ msgstr ""
 "Used wherever the site refers to \"services\" — e.g. the booking page and "
 "profile page."
 
-#: massageProject/main_app/models.py:1451
+#: massageProject/main_app/models.py:1534
 msgid "Специалист (ед. число)"
 msgstr "Specialist (singular)"
 
-#: massageProject/main_app/models.py:1452
+#: massageProject/main_app/models.py:1535
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"специалист\" — напр. "
 "страницата за резервация и профила на клиента."
@@ -1533,11 +1631,11 @@ msgstr ""
 "Used wherever the site refers to a \"specialist\" — e.g. the booking page "
 "and profile page."
 
-#: massageProject/main_app/models.py:1455
+#: massageProject/main_app/models.py:1538
 msgid "Специалисти (мн. число)"
 msgstr "Specialists (plural)"
 
-#: massageProject/main_app/models.py:1456
+#: massageProject/main_app/models.py:1539
 msgid ""
 "Използва се навсякъде, където сайтът се обръща към \"специалисти\" — напр. "
 "страницата за резервация и профила на клиента."
@@ -1545,11 +1643,11 @@ msgstr ""
 "Used wherever the site refers to \"specialists\" — e.g. the booking page and "
 "profile page."
 
-#: massageProject/main_app/models.py:1460
+#: massageProject/main_app/models.py:1543
 msgid "Резервации активни"
 msgstr "Booking enabled"
 
-#: massageProject/main_app/models.py:1462
+#: massageProject/main_app/models.py:1545
 msgid ""
 "Когато е изключено, скрива всички бутони/линкове за резервация по целия сайт "
 "(горно меню, начална страница, страница с услуги, профил на клиента)."
@@ -1557,25 +1655,104 @@ msgstr ""
 "When unchecked, hides all booking buttons/links site-wide (header, homepage, "
 "services page, profile page)."
 
-#: massageProject/main_app/models.py:1467
+#: massageProject/main_app/models.py:1550
 msgid "Коментари активни"
 msgstr "Comments enabled"
 
-#: massageProject/main_app/models.py:1468
+#: massageProject/main_app/models.py:1551
 msgid "Когато е изключено, скрива секцията с отзиви на началната страница."
 msgstr "When unchecked, hides the reviews section on the homepage."
 
-#: massageProject/main_app/models.py:1471
+#: massageProject/main_app/models.py:1554
 msgid "Вход с Google активен"
 msgstr "Google login enabled"
 
-#: massageProject/main_app/models.py:1472
+#: massageProject/main_app/models.py:1555
 msgid "Когато е изключено, скрива опцията \"Вход с Google\" в модала за вход."
 msgstr ""
 "When unchecked, hides the \"Sign in with Google\" option in the login modal."
 
-#: massageProject/main_app/models.py:1476
-#: massageProject/main_app/models.py:1477 massageProject/settings.py:372
+#: massageProject/main_app/models.py:1563
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: къде стои "
+"водният знак върху снимките, които клиентът вижда при прегледа. Може да се "
+"промени за отделна галерия на страницата за качване на снимки."
+msgstr ""
+"Starting value for every new photo proofing gallery: where the watermark "
+"sits on the photos the client sees in their photo review. It can be changed "
+"for a single gallery on the photo upload page."
+
+#: massageProject/main_app/models.py:1573
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: колко често се "
+"повтаря водният знак, когато е \"По цялата снимка\". Може да се промени за "
+"отделна галерия на страницата за качване на снимки."
+msgstr ""
+"Starting value for every new photo proofing gallery: how often the watermark "
+"repeats when it covers the whole photo. It can be changed for a single "
+"gallery on the photo upload page."
+
+#: massageProject/main_app/models.py:1583
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: колко голям е "
+"текстът на водния знак върху снимките, които клиентът вижда при прегледа. "
+"Може да се промени за отделна галерия на страницата за качване на снимки."
+msgstr ""
+"Starting value for every new photo proofing gallery: how large the watermark "
+"text is on the photos the client sees in their photo review. It can be "
+"changed for a single gallery on the photo upload page."
+
+#: massageProject/main_app/models.py:1595
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: колко ясно се "
+"вижда водният знак върху снимките при прегледа — от 10 (едва се вижда) до 60 "
+"(силно изпъква). Може да се промени за отделна галерия на страницата за "
+"качване на снимки."
+msgstr ""
+"Starting value for every new photo proofing gallery: how clearly the "
+"watermark shows on the photos in the photo review, from 10 (barely visible) "
+"to 60 (stands out strongly). It can be changed for a single gallery on the "
+"photo upload page."
+
+#: massageProject/main_app/models.py:1605
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: най-голямата "
+"дължина на страната (в пиксели), с която клиентът вижда снимките при "
+"прегледа. Може да се промени за отделна галерия на страницата за качване на "
+"снимки."
+msgstr ""
+"Starting value for every new photo proofing gallery: the longest side (in "
+"pixels) at which the client sees the photos in their photo review. It can be "
+"changed for a single gallery on the photo upload page."
+
+#: massageProject/main_app/models.py:1615
+msgid ""
+"Начална стойност за всяка нова галерия за преглед на снимки: кратък текст "
+"(до 40 знака, напр. името на студиото), изписан след името на клиента във "
+"водния знак. Може да се промени за отделна галерия на страницата за качване "
+"на снимки. Ако е празно, се изписва само името на клиента."
+msgstr ""
+"Starting value for every new photo proofing gallery: a short text (up to 40 "
+"characters, e.g. the studio's name) written after the client's name in the "
+"watermark. It can be changed for a single gallery on the photo upload page. "
+"If empty, only the client's name is written."
+
+#: massageProject/main_app/models.py:1622
+msgid "Блокирай десен бутон и запазване"
+msgstr "Block right-click and saving"
+
+#: massageProject/main_app/models.py:1624
+msgid ""
+"Когато е включено, клиентът не може да отвори менюто с десен бутон, да "
+"издърпа или да запази с продължително натискане снимките при прегледа на "
+"снимки. Това затруднява копирането, но не може да спре снимка на екрана."
+msgstr ""
+"When on, the client cannot open the right-click menu, drag, or long-press to "
+"save the photos in their photo review. This discourages copying but cannot "
+"stop screenshots."
+
+#: massageProject/main_app/models.py:1631
+#: massageProject/main_app/models.py:1632 massageProject/settings.py:372
 msgid "Настройки на сайта"
 msgstr "Site Configuration"
 
@@ -1621,24 +1798,24 @@ msgid "Залез"
 msgstr "Sunset"
 
 # views.py
-#: massageProject/main_app/views.py:300
+#: massageProject/main_app/views.py:301
 msgid "Вашият коментар е изпратен успешно и ще бъде публикуван след преглед."
 msgstr ""
 "Your comment was submitted successfully and will be published after review."
 
-#: massageProject/main_app/views.py:320
+#: massageProject/main_app/views.py:321
 msgid "Моля, изчакайте преди да изпратите нов коментар."
 msgstr "Please wait before submitting another comment."
 
-#: massageProject/main_app/views.py:330
+#: massageProject/main_app/views.py:331
 msgid "Въведете мнение"
 msgstr "Please enter a review"
 
-#: massageProject/main_app/views.py:333
+#: massageProject/main_app/views.py:334
 msgid "Мнението не може да надвишава 2000 символа."
 msgstr "The comment cannot exceed 2000 characters."
 
-#: massageProject/main_app/views.py:337
+#: massageProject/main_app/views.py:338
 msgid ""
 "Моля, въведете име и фамилия чрез формата за мнение на страница „За нас“, "
 "преди да публикувате мнение."
@@ -1646,35 +1823,35 @@ msgstr ""
 "Please enter your first and last name using the review form on the \"About\" "
 "page before posting a review."
 
-#: massageProject/main_app/views.py:510
+#: massageProject/main_app/views.py:511
 msgid "Подготвя се…"
 msgstr "Preparing…"
 
-#: massageProject/main_app/views.py:511
+#: massageProject/main_app/views.py:512
 #, python-brace-format
 msgid "Качени {done} от {total}"
 msgstr "Uploaded {done} of {total}"
 
-#: massageProject/main_app/views.py:512
+#: massageProject/main_app/views.py:513
 msgid "Публикува се…"
 msgstr "Publishing…"
 
-#: massageProject/main_app/views.py:513
+#: massageProject/main_app/views.py:514
 #, python-brace-format
 msgid ""
 "Качването спря: качени {done} от {total}. Можете да продължите по-късно."
 msgstr ""
 
-#: massageProject/main_app/views.py:514
+#: massageProject/main_app/views.py:515
 #, python-brace-format
 msgid "Галерията може да съдържа най-много {cap} снимки."
 msgstr "The gallery can hold at most {cap} photos."
 
-#: massageProject/main_app/views.py:515
+#: massageProject/main_app/views.py:516
 msgid "Няма връзка със сървъра."
 msgstr "No connection to the server."
 
-#: massageProject/main_app/views.py:516 templates/pages/photo_proofing.html:236
+#: massageProject/main_app/views.py:517 templates/pages/photo_proofing.html:236
 #: templates/pages/photo_proofing.html:352
 #: templates/pages/photo_proofing.html:366
 #: templates/pages/photo_proofing.html:485
@@ -1682,7 +1859,7 @@ msgstr "No connection to the server."
 msgid "Възникна грешка. Опитайте отново."
 msgstr "An error occurred. Please try again."
 
-#: massageProject/main_app/views.py:518
+#: massageProject/main_app/views.py:519
 msgid ""
 "Връзката прекъсна при публикуването. Проверете в профила си дали галерията е "
 "доставена, преди да опитате отново."
@@ -1690,44 +1867,44 @@ msgstr ""
 "The connection dropped while publishing. Check in your profile whether the "
 "gallery was delivered before trying again."
 
-#: massageProject/main_app/views.py:521
+#: massageProject/main_app/views.py:522
 msgid "Да бъде ли изтрита тази чернова заедно с качените в нея снимки?"
 msgstr "Delete this draft and the photos already uploaded to it?"
 
-#: massageProject/main_app/views.py:575
+#: massageProject/main_app/views.py:576
 msgid "Изберете валидна резервация."
 msgstr "Select a valid booking."
 
-#: massageProject/main_app/views.py:616
+#: massageProject/main_app/views.py:625
 #, python-format
 msgid "Наведнъж може да се качват най-много %(count)d снимки."
 msgstr "At most %(count)d photos can be uploaded at once."
 
 # accounts/forms.py
-#: massageProject/main_app/views.py:649 massageProject/main_app/views.py:688
-#: massageProject/main_app/views.py:702
+#: massageProject/main_app/views.py:658 massageProject/main_app/views.py:697
+#: massageProject/main_app/views.py:711
 msgid "Черновата не е намерена."
 msgstr "Draft not found."
 
-#: massageProject/main_app/views.py:667
+#: massageProject/main_app/views.py:676
 msgid "Черновата няма качени снимки."
 msgstr "The draft has no uploaded photos."
 
-#: massageProject/main_app/views.py:679
+#: massageProject/main_app/views.py:688
 #, python-format
 msgid "Резервацията не можа да бъде обновена: %(error)s"
 msgstr "The reservation could not be updated: %(error)s"
 
-#: massageProject/main_app/views.py:741
+#: massageProject/main_app/views.py:750
 msgid "Нито една снимка не беше качена успешно."
 msgstr "None of the photos were uploaded successfully."
 
-#: massageProject/main_app/views.py:783
+#: massageProject/main_app/views.py:792
 #, python-format
 msgid "Галерията е качена успешно (%(count)d снимки)."
 msgstr "The gallery was uploaded successfully (%(count)d photos)."
 
-#: massageProject/main_app/views.py:787
+#: massageProject/main_app/views.py:796
 #, python-format
 msgid ""
 "Галерията е качена успешно (%(count)d снимки), но имейлът до клиента не бе "
@@ -1736,105 +1913,141 @@ msgstr ""
 "The gallery was uploaded successfully (%(count)d photos), but the email to "
 "the client was not sent."
 
-#: massageProject/main_app/views.py:800
+#: massageProject/main_app/views.py:809
 msgid "Финалните снимки вече са отбелязани като предадени."
 msgstr "The final photos are already marked as delivered."
 
-#: massageProject/main_app/views.py:808
+#: massageProject/main_app/views.py:817
 msgid "Финалните снимки са отбелязани като предадени."
 msgstr "The final photos have been marked as delivered."
 
-#: massageProject/main_app/views.py:829
+#: massageProject/main_app/views.py:838
 msgid ""
 "Снимки могат да се добавят само докато резервацията изчаква преглед от "
 "клиента."
 msgstr "Photos can only be added while the booking is awaiting client review."
 
-#: massageProject/main_app/views.py:831
+#: massageProject/main_app/views.py:840
 msgid "Изберете поне една снимка."
 msgstr "Select at least one photo."
 
-#: massageProject/main_app/views.py:833
+#: massageProject/main_app/views.py:842
 #, python-format
 msgid "Наведнъж може да се добавят най-много %(count)d снимки."
 msgstr "At most %(count)d photos can be added at once."
 
-#: massageProject/main_app/views.py:857
+#: massageProject/main_app/views.py:866
 #, python-format
 msgid "%(name)s: %(error)s"
 msgstr "%(name)s: %(error)s"
 
-#: massageProject/main_app/views.py:862
+#: massageProject/main_app/views.py:871
 #, python-format
 msgid "Нито една снимка не беше добавена. %(errors)s"
 msgstr "No photos were added. %(errors)s"
 
-#: massageProject/main_app/views.py:877
+#: massageProject/main_app/views.py:886
 msgid ""
 "Нито една снимка не беше добавена. Възникна грешка при обработката на "
 "снимките."
 msgstr ""
 "No photos were added. Something went wrong while processing the photos."
 
-#: massageProject/main_app/views.py:880
+#: massageProject/main_app/views.py:889
 #, python-format
 msgid "Добавени снимки: %(count)d."
 msgstr "Photos added: %(count)d."
 
-#: massageProject/main_app/views.py:922
+#: massageProject/main_app/views.py:931
 #: templates/partials/specialist_reservations_table.html:109
 msgid "Маркирани снимки"
 msgstr "Marked Photos"
 
-#: massageProject/main_app/views.py:986
+#: massageProject/main_app/views.py:995
 msgid "Управление на резервации"
 msgstr "Reservation Management"
 
-#: massageProject/main_app/views.py:1183
+#: massageProject/main_app/views.py:1192
 msgid "Отсъствието беше добавено."
 msgstr "Time off added."
 
-#: massageProject/main_app/views.py:1194
+#: massageProject/main_app/views.py:1203
 msgid "Отсъствието беше изтрито."
 msgstr "Time off deleted."
 
-#: massageProject/main_app/views.py:1364
+#: massageProject/main_app/views.py:1373
 msgid "Прегледът е финализиран."
 msgstr "The review has been finalized."
 
-#: massageProject/main_app/views.py:1439
+#: massageProject/main_app/views.py:1448
 msgid "Проверка на снимки"
 msgstr "Photo review"
 
-#: massageProject/main_app/views.py:1552
+#: massageProject/main_app/views.py:1561
 msgid "Бележката не може да надвишава 2000 символа."
 msgstr "The note cannot exceed 2000 characters."
 
-#: massageProject/main_app/views.py:1566
+#: massageProject/main_app/views.py:1575
 msgid "Прегледът вече е финализиран."
 msgstr "The review has already been finalized."
 
-#: massageProject/main_app/views.py:1569
+#: massageProject/main_app/views.py:1578
 msgid "Маркирайте поне една снимка."
 msgstr "Mark at least one photo."
 
-#: massageProject/main_app/views.py:1571
+#: massageProject/main_app/views.py:1580
 msgid "Изборът ви е финализиран. Благодарим ви!"
 msgstr "Your selection has been finalized. Thank you!"
 
-#: massageProject/main_app/views.py:1600
+#: massageProject/main_app/views.py:1609
 msgid "Не можете да променяте резервация по-малко от 24 часа преди часа."
 msgstr ""
 "You cannot modify a reservation less than 24 hours before the appointment."
 
-#: massageProject/main_app/views.py:1628
+#: massageProject/main_app/views.py:1637
 msgid "Не можете да отменяте резервация по-малко от 24 часа преди часа."
 msgstr ""
 "You cannot cancel a reservation less than 24 hours before the appointment."
 
-#: massageProject/main_app/views.py:1637
+#: massageProject/main_app/views.py:1646
 msgid "Резервацията беше отменена успешно."
 msgstr "The reservation was successfully cancelled."
+
+#: massageProject/main_app/watermark.py:12
+msgid "По цялата снимка"
+msgstr "Across the whole photo"
+
+#: massageProject/main_app/watermark.py:13
+msgid "Веднъж в центъра"
+msgstr "Once in the centre"
+
+#: massageProject/main_app/watermark.py:14
+msgid "В ъгъла"
+msgstr "In the corner"
+
+#: massageProject/main_app/watermark.py:21
+msgid "Рядко"
+msgstr "Sparse"
+
+#: massageProject/main_app/watermark.py:22
+msgid "Нормално"
+msgstr "Normal"
+
+#: massageProject/main_app/watermark.py:23
+msgid "Гъсто"
+msgstr "Dense"
+
+#: massageProject/main_app/watermark.py:30
+msgid "Малък"
+msgstr "Small"
+
+#: massageProject/main_app/watermark.py:31
+msgid "Среден"
+msgstr "Medium"
+
+#: massageProject/main_app/watermark.py:32
+msgid "Голям"
+msgstr "Large"
 
 # settings.py
 #: massageProject/settings.py:200
@@ -2695,12 +2908,12 @@ msgstr ""
 "photo is uploaded, and then picks their favourites."
 
 #: templates/pages/proofing_gallery_upload.html:18
-#: templates/pages/proofing_gallery_upload.html:107
+#: templates/pages/proofing_gallery_upload.html:104
 msgid "Изберете фотосесия"
 msgstr "Choose a session"
 
 #: templates/pages/proofing_gallery_upload.html:19
-#: templates/pages/proofing_gallery_upload.html:108
+#: templates/pages/proofing_gallery_upload.html:105
 msgid "Няма избрани снимки"
 msgstr "No photos chosen"
 
@@ -2748,15 +2961,15 @@ msgstr "or click to choose them from your computer"
 msgid "Щракнете или пуснете други снимки, за да смените избора."
 msgstr "Click or drop other photos to change the selection."
 
-#: templates/pages/proofing_gallery_upload.html:69
+#: templates/pages/proofing_gallery_upload.html:66
 msgid "Етикети"
 msgstr "Labels"
 
-#: templates/pages/proofing_gallery_upload.html:69
+#: templates/pages/proofing_gallery_upload.html:66
 msgid "по избор"
 msgstr "optional"
 
-#: templates/pages/proofing_gallery_upload.html:70
+#: templates/pages/proofing_gallery_upload.html:67
 msgid ""
 "Категории, с които клиентът подрежда избраните снимки, например „за печат“ "
 "или „за албум“."
@@ -2764,21 +2977,21 @@ msgstr ""
 "Categories the client sorts their picks into, for example “for print” or "
 "“for the album”."
 
-#: templates/pages/proofing_gallery_upload.html:82
-#: templates/pages/proofing_gallery_upload.html:94
+#: templates/pages/proofing_gallery_upload.html:79
+#: templates/pages/proofing_gallery_upload.html:91
 msgid "Име на етикет"
 msgstr "Label name"
 
-#: templates/pages/proofing_gallery_upload.html:84
-#: templates/pages/proofing_gallery_upload.html:96
+#: templates/pages/proofing_gallery_upload.html:81
+#: templates/pages/proofing_gallery_upload.html:93
 msgid "Премахни етикета"
 msgstr "Remove label"
 
-#: templates/pages/proofing_gallery_upload.html:100
+#: templates/pages/proofing_gallery_upload.html:97
 msgid "Добави етикет"
 msgstr "Add label"
 
-#: templates/pages/proofing_gallery_upload.html:111
+#: templates/pages/proofing_gallery_upload.html:108
 msgid "Качи и уведоми клиента"
 msgstr "Upload and notify client"
 
@@ -3490,76 +3703,99 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:5
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:7
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_icon.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_icon.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_icon.html:11
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_logo.html:9
 msgid "Home"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/_pytest/config/argparsing.py:474
+#: venv/lib64/python3.12/site-packages/_pytest/config/argparsing.py:474
 #, python-format
 msgid "ambiguous option: %(option)s could match %(matches)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/messages/apps.py:16
+#: venv/lib64/python3.12/site-packages/django/contrib/messages/apps.py:16
 msgid "Messages"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/sitemaps/apps.py:8
+#: venv/lib64/python3.12/site-packages/django/contrib/sitemaps/apps.py:8
 msgid "Site Maps"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/staticfiles/apps.py:9
+#: venv/lib64/python3.12/site-packages/django/contrib/staticfiles/apps.py:9
 msgid "Static Files"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/contrib/syndication/apps.py:7
+#: venv/lib64/python3.12/site-packages/django/contrib/syndication/apps.py:7
 msgid "Syndication"
 msgstr ""
 
 #. Translators: String used to replace omitted page numbers in elided page
 #. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
 #: venv/lib/python3.12/site-packages/django/core/paginator.py:33
+#: venv/lib64/python3.12/site-packages/django/core/paginator.py:33
 msgid "…"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/paginator.py:35
+#: venv/lib64/python3.12/site-packages/django/core/paginator.py:35
 msgid "That page number is not an integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/paginator.py:36
+#: venv/lib64/python3.12/site-packages/django/core/paginator.py:36
 msgid "That page number is less than 1"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/paginator.py:37
+#: venv/lib64/python3.12/site-packages/django/core/paginator.py:37
 msgid "That page contains no results"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:22
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:22
 msgid "Enter a valid value."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:70
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:70
 msgid "Enter a valid domain name."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:153
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:773
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:153
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:773
 msgid "Enter a valid URL."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:200
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:200
 msgid "Enter a valid integer."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:211
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:211
 msgid "Enter a valid email address."
 msgstr ""
 
 #. Translators: "letters" means latin letters: a-z and A-Z.
 #: venv/lib/python3.12/site-packages/django/core/validators.py:289
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:289
 msgid ""
 "Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:297
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:297
 msgid ""
 "Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
 "hyphens."
@@ -3569,48 +3805,62 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/django/core/validators.py:318
 #: venv/lib/python3.12/site-packages/django/core/validators.py:332
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2220
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:309
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:318
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:332
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2220
 #, python-format
 msgid "Enter a valid %(protocol)s address."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:311
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:311
 msgid "IPv4"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:320
 #: venv/lib/python3.12/site-packages/django/utils/ipv6.py:43
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:320
+#: venv/lib64/python3.12/site-packages/django/utils/ipv6.py:43
 msgid "IPv6"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:334
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:334
 msgid "IPv4 or IPv6"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:375
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:375
 msgid "Enter only digits separated by commas."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:381
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:381
 #, python-format
 msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:416
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:416
 #, python-format
 msgid "Ensure this value is less than or equal to %(limit_value)s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:425
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:425
 #, python-format
 msgid "Ensure this value is greater than or equal to %(limit_value)s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:434
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:434
 #, python-format
 msgid "Ensure this value is a multiple of step size %(limit_value)s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:441
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:441
 #, python-format
 msgid ""
 "Ensure this value is a multiple of step size %(limit_value)s, starting from "
@@ -3618,6 +3868,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:473
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:473
 #, python-format
 msgid ""
 "Ensure this value has at least %(limit_value)d character (it has "
@@ -3629,6 +3880,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:491
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:491
 #, python-format
 msgid ""
 "Ensure this value has at most %(limit_value)d character (it has "
@@ -3642,10 +3894,14 @@ msgstr[1] ""
 #: venv/lib/python3.12/site-packages/django/core/validators.py:514
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:364
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:403
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:514
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:364
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:403
 msgid "Enter a number."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:516
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:516
 #, python-format
 msgid "Ensure that there are no more than %(max)s digit in total."
 msgid_plural "Ensure that there are no more than %(max)s digits in total."
@@ -3653,6 +3909,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:521
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:521
 #, python-format
 msgid "Ensure that there are no more than %(max)s decimal place."
 msgid_plural "Ensure that there are no more than %(max)s decimal places."
@@ -3660,6 +3917,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:526
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:526
 #, python-format
 msgid ""
 "Ensure that there are no more than %(max)s digit before the decimal point."
@@ -3669,6 +3927,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:597
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:597
 #, python-format
 msgid ""
 "File extension “%(extension)s” is not allowed. Allowed extensions are: "
@@ -3676,39 +3935,49 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/core/validators.py:659
+#: venv/lib64/python3.12/site-packages/django/core/validators.py:659
 msgid "Null characters are not allowed."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/base.py:1633
 #: venv/lib/python3.12/site-packages/django/forms/models.py:932
 #: venv/lib/python3.12/site-packages/unfold/contrib/inlines/admin.py:111
+#: venv/lib64/python3.12/site-packages/django/db/models/base.py:1633
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:932
+#: venv/lib64/python3.12/site-packages/unfold/contrib/inlines/admin.py:111
 msgid "and"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/base.py:1635
+#: venv/lib64/python3.12/site-packages/django/db/models/base.py:1635
 #, python-format
 msgid "%(model_name)s with this %(field_labels)s already exists."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/constraints.py:20
+#: venv/lib64/python3.12/site-packages/django/db/models/constraints.py:20
 #, python-format
 msgid "Constraint “%(name)s” is violated."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:134
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:134
 #, python-format
 msgid "Value %(value)r is not a valid choice."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:135
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:135
 msgid "This field cannot be null."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:136
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:136
 msgid "This field cannot be blank."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:137
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:137
 #, python-format
 msgid "%(model_name)s with this %(field_label)s already exists."
 msgstr ""
@@ -3716,44 +3985,53 @@ msgstr ""
 #. Translators: The 'lookup_type' is one of 'date', 'year' or
 #. 'month'. Eg: "Title must be unique for pub_date year"
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:141
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:141
 #, python-format
 msgid ""
 "%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:180
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:180
 #, python-format
 msgid "Field of type: %(field_type)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1161
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1161
 #, python-format
 msgid "“%(value)s” value must be either True or False."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1162
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1162
 #, python-format
 msgid "“%(value)s” value must be either True, False, or None."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1164
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1164
 msgid "Boolean (Either True or False)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1214
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1214
 #, python-format
 msgid "String (up to %(max_length)s)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1216
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1216
 msgid "String (unlimited)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1325
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1325
 msgid "Comma-separated integers"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1426
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1426
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
@@ -3762,6 +4040,8 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1430
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1565
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1430
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1565
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
@@ -3769,10 +4049,12 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1434
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1434
 msgid "Date (without time)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1561
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1561
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
@@ -3780,6 +4062,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1569
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1569
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
@@ -3787,19 +4070,23 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1574
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1574
 msgid "Date (with time)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1701
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1701
 #, python-format
 msgid "“%(value)s” value must be a decimal number."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1703
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1703
 msgid "Decimal number"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1864
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1864
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
@@ -3807,83 +4094,103 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1868
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1868
 msgid "Duration"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1920
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1920
 msgid "Email address"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:1945
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:1945
 msgid "File path"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2023
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2023
 #, python-format
 msgid "“%(value)s” value must be a float."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2025
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2025
 msgid "Floating point number"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2065
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2065
 #, python-format
 msgid "“%(value)s” value must be an integer."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2067
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2067
 msgid "Integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2163
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2163
 msgid "Big (8 byte) integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2180
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2180
 msgid "Small integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2188
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2188
 msgid "IPv4 address"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2219
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2219
 msgid "IP address"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2310
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2311
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2310
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2311
 #, python-format
 msgid "“%(value)s” value must be either None, True or False."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2313
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2313
 msgid "Boolean (Either True, False or None)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2364
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2364
 msgid "Positive big integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2379
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2379
 msgid "Positive integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2394
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2394
 msgid "Positive small integer"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2410
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2410
 #, python-format
 msgid "Slug (up to %(max_length)s)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2446
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2446
 msgid "Text"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2526
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2526
 #, python-format
 msgid ""
 "“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
@@ -3891,6 +4198,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2530
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2530
 #, python-format
 msgid ""
 "“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
@@ -3902,66 +4210,85 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:307
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:589
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:634
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2534
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:291
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:307
+#: venv/lib64/python3.12/site-packages/unfold/widgets.py:589
+#: venv/lib64/python3.12/site-packages/unfold/widgets.py:634
 msgid "Time"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2642
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2642
 msgid "URL"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2666
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2666
 msgid "Raw binary data"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2731
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2731
 #, python-format
 msgid "“%(value)s” is not a valid UUID."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/__init__.py:2733
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/__init__.py:2733
 msgid "Universally unique identifier"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:244
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/files.py:244
 msgid "File"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/files.py:420
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/files.py:420
 msgid "Image"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:24
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/json.py:24
 msgid "A JSON object"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/json.py:26
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/json.py:26
 msgid "Value must be valid JSON."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:974
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:974
 #, python-format
 msgid "%(model)s instance with %(field)s %(value)r is not a valid choice."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:977
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:977
 msgid "Foreign Key (type determined by related field)"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1271
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:1271
 msgid "One-to-one relationship"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1328
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:1328
 #, python-format
 msgid "%(from)s-%(to)s relationship"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1330
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:1330
 #, python-format
 msgid "%(from)s-%(to)s relationships"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/db/models/fields/related.py:1378
+#: venv/lib64/python3.12/site-packages/django/db/models/fields/related.py:1378
 msgid "Many-to-many relationship"
 msgstr ""
 
@@ -3969,53 +4296,67 @@ msgstr ""
 #. characters will prevent the default label_suffix to be appended to
 #. the label
 #: venv/lib/python3.12/site-packages/django/forms/boundfield.py:188
+#: venv/lib64/python3.12/site-packages/django/forms/boundfield.py:188
 msgid ":?.!"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:91
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:91
 msgid "This field is required."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:313
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:313
 msgid "Enter a whole number."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:484
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1241
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:484
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1241
 msgid "Enter a valid date."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:507
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1242
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:507
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1242
 msgid "Enter a valid time."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:534
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:534
 msgid "Enter a valid date/time."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:568
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:568
 msgid "Enter a valid duration."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:569
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:569
 #, python-brace-format
 msgid "The number of days must be between {min_days} and {max_days}."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:638
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:638
 msgid "No file was submitted. Check the encoding type on the form."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:639
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:639
 msgid "No file was submitted."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:640
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:640
 msgid "The submitted file is empty."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:642
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:642
 #, python-format
 msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
 msgid_plural ""
@@ -4024,10 +4365,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:647
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:647
 msgid "Please either submit a file or check the clear checkbox, not both."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:715
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:715
 msgid ""
 "Upload a valid image. The file you uploaded was either not an image or a "
 "corrupted image."
@@ -4036,6 +4379,9 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:862
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:949
 #: venv/lib/python3.12/site-packages/django/forms/models.py:1621
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:862
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:949
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:1621
 #, python-format
 msgid "Select a valid choice. %(value)s is not one of the available choices."
 msgstr ""
@@ -4043,32 +4389,41 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:951
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1070
 #: venv/lib/python3.12/site-packages/django/forms/models.py:1619
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:951
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1070
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:1619
 msgid "Enter a list of values."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1071
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1071
 msgid "Enter a complete value."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1313
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1313
 msgid "Enter a valid UUID."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/fields.py:1343
+#: venv/lib64/python3.12/site-packages/django/forms/fields.py:1343
 msgid "Enter a valid JSON."
 msgstr ""
 
 #. Translators: This is the default suffix added to form field labels
 #: venv/lib/python3.12/site-packages/django/forms/forms.py:97
+#: venv/lib64/python3.12/site-packages/django/forms/forms.py:97
 msgid ":"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/forms.py:239
+#: venv/lib64/python3.12/site-packages/django/forms/forms.py:239
 #, python-format
 msgid "(Hidden field %(name)s) %(error)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:61
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:61
 #, python-format
 msgid ""
 "ManagementForm data is missing or has been tampered with. Missing fields: "
@@ -4076,6 +4431,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:65
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:65
 #, python-format
 msgid "Please submit at most %(num)d form."
 msgid_plural "Please submit at most %(num)d forms."
@@ -4083,6 +4439,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:70
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:70
 #, python-format
 msgid "Please submit at least %(num)d form."
 msgid_plural "Please submit at least %(num)d forms."
@@ -4091,26 +4448,34 @@ msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:484
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:491
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:484
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:491
 msgid "Order"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/formsets.py:499
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:28
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:62
+#: venv/lib64/python3.12/site-packages/django/forms/formsets.py:499
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:62
 msgid "Delete"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:925
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:925
 #, python-format
 msgid "Please correct the duplicate data for %(field)s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:930
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:930
 #, python-format
 msgid "Please correct the duplicate data for %(field)s, which must be unique."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:937
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:937
 #, python-format
 msgid ""
 "Please correct the duplicate data for %(field_name)s which must be unique "
@@ -4118,23 +4483,28 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:946
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:946
 msgid "Please correct the duplicate values below."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:1383
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:1383
 msgid "The inline value did not match the parent instance."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:1474
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:1474
 msgid "Select a valid choice. That choice is not one of the available choices."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/models.py:1623
+#: venv/lib64/python3.12/site-packages/django/forms/models.py:1623
 #, python-format
 msgid "“%(pk)s” is not a valid value."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/utils.py:229
+#: venv/lib64/python3.12/site-packages/django/forms/utils.py:229
 #, python-format
 msgid ""
 "%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
@@ -4143,61 +4513,80 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:528
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:27
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:528
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:27
 msgid "Clear"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:529
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:529
 msgid "Currently"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:530
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:42
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_links.html:7
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:530
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:42
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_links.html:7
 msgid "Change"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:869
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:869
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
 msgid "Unknown"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:870
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:88
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:870
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:88
 msgid "Yes"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/forms/widgets.py:871
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:89
+#: venv/lib64/python3.12/site-packages/django/forms/widgets.py:871
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:89
 msgid "No"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/tasks/base.py:34
+#: venv/lib64/python3.12/site-packages/django/tasks/base.py:34
 msgctxt "Task"
 msgid "Ready"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/tasks/base.py:36
+#: venv/lib64/python3.12/site-packages/django/tasks/base.py:36
 msgctxt "Task"
 msgid "Running"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/tasks/base.py:38
+#: venv/lib64/python3.12/site-packages/django/tasks/base.py:38
 msgctxt "Task"
 msgid "Failed"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/tasks/base.py:40
+#: venv/lib64/python3.12/site-packages/django/tasks/base.py:40
 msgctxt "Task"
 msgid "Successful"
 msgstr ""
 
 #. Translators: Please do not add spaces around commas.
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:878
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:878
 msgid "yes,no,maybe"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:908
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:925
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:908
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:925
 #, python-format
 msgid "%(size)d byte"
 msgid_plural "%(size)d bytes"
@@ -4205,347 +4594,426 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:927
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:927
 #, python-format
 msgid "%s KB"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:929
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:929
 #, python-format
 msgid "%s MB"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:931
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:931
 #, python-format
 msgid "%s GB"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:933
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:933
 #, python-format
 msgid "%s TB"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/template/defaultfilters.py:935
+#: venv/lib64/python3.12/site-packages/django/template/defaultfilters.py:935
 #, python-format
 msgid "%s PB"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:74
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:74
 msgid "p.m."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:75
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:75
 msgid "a.m."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:80
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:80
 msgid "PM"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:81
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:81
 msgid "AM"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:153
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:153
 msgid "midnight"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dateformat.py:155
+#: venv/lib64/python3.12/site-packages/django/utils/dateformat.py:155
 msgid "noon"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:7
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:7
 msgid "Monday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:8
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:8
 msgid "Tuesday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:9
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:9
 msgid "Wednesday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:10
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:10
 msgid "Thursday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:11
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:11
 msgid "Friday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:12
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:12
 msgid "Saturday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:13
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:13
 msgid "Sunday"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:16
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:16
 msgid "Mon"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:17
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:17
 msgid "Tue"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:18
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:18
 msgid "Wed"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:19
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:19
 msgid "Thu"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:20
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:20
 msgid "Fri"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:21
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:21
 msgid "Sat"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:22
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:22
 msgid "Sun"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:25
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:25
 msgid "January"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:26
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:26
 msgid "February"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:27
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:27
 msgid "March"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:28
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:28
 msgid "April"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:29
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:29
 msgid "May"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:30
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:30
 msgid "June"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:31
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:31
 msgid "July"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:32
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:32
 msgid "August"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:33
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:33
 msgid "September"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:34
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:34
 msgid "October"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:35
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:35
 msgid "November"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:36
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:36
 msgid "December"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:39
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:39
 msgid "jan"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:40
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:40
 msgid "feb"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:41
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:41
 msgid "mar"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:42
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:42
 msgid "apr"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:43
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:43
 msgid "may"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:44
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:44
 msgid "jun"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:45
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:45
 msgid "jul"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:46
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:46
 msgid "aug"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:47
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:47
 msgid "sep"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:48
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:48
 msgid "oct"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:49
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:49
 msgid "nov"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:50
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:50
 msgid "dec"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:53
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:53
 msgctxt "abbrev. month"
 msgid "Jan."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:54
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:54
 msgctxt "abbrev. month"
 msgid "Feb."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:55
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:55
 msgctxt "abbrev. month"
 msgid "March"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:56
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:56
 msgctxt "abbrev. month"
 msgid "April"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:57
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:57
 msgctxt "abbrev. month"
 msgid "May"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:58
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:58
 msgctxt "abbrev. month"
 msgid "June"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:59
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:59
 msgctxt "abbrev. month"
 msgid "July"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:60
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:60
 msgctxt "abbrev. month"
 msgid "Aug."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:61
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:61
 msgctxt "abbrev. month"
 msgid "Sept."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:62
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:62
 msgctxt "abbrev. month"
 msgid "Oct."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:63
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:63
 msgctxt "abbrev. month"
 msgid "Nov."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:64
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:64
 msgctxt "abbrev. month"
 msgid "Dec."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:67
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:67
 msgctxt "alt. month"
 msgid "January"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:68
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:68
 msgctxt "alt. month"
 msgid "February"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:69
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:69
 msgctxt "alt. month"
 msgid "March"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:70
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:70
 msgctxt "alt. month"
 msgid "April"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:71
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:71
 msgctxt "alt. month"
 msgid "May"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:72
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:72
 msgctxt "alt. month"
 msgid "June"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:73
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:73
 msgctxt "alt. month"
 msgid "July"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:74
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:74
 msgctxt "alt. month"
 msgid "August"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:75
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:75
 msgctxt "alt. month"
 msgid "September"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:76
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:76
 msgctxt "alt. month"
 msgid "October"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:77
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:77
 msgctxt "alt. month"
 msgid "November"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/dates.py:78
+#: venv/lib64/python3.12/site-packages/django/utils/dates.py:78
 msgctxt "alt. month"
 msgid "December"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/ipv6.py:20
+#: venv/lib64/python3.12/site-packages/django/utils/ipv6.py:20
 msgid "This is not a valid IPv6 address."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/text.py:76
+#: venv/lib64/python3.12/site-packages/django/utils/text.py:76
 #, python-format
 msgctxt "String to return when truncating text"
 msgid "%(truncated_text)s…"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/text.py:282
+#: venv/lib64/python3.12/site-packages/django/utils/text.py:282
 msgid "or"
 msgstr ""
 
 #. Translators: This string is used as a separator between list elements
 #: venv/lib/python3.12/site-packages/django/utils/text.py:301
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:135
+#: venv/lib64/python3.12/site-packages/django/utils/text.py:301
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:135
 msgid ", "
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:8
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:8
 #, python-format
 msgid "%(num)d year"
 msgid_plural "%(num)d years"
@@ -4553,6 +5021,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:9
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:9
 #, python-format
 msgid "%(num)d month"
 msgid_plural "%(num)d months"
@@ -4560,6 +5029,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:10
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:10
 #, python-format
 msgid "%(num)d week"
 msgid_plural "%(num)d weeks"
@@ -4567,6 +5037,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:11
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:11
 #, python-format
 msgid "%(num)d day"
 msgid_plural "%(num)d days"
@@ -4574,6 +5045,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:12
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:12
 #, python-format
 msgid "%(num)d hour"
 msgid_plural "%(num)d hours"
@@ -4581,6 +5053,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/utils/timesince.py:13
+#: venv/lib64/python3.12/site-packages/django/utils/timesince.py:13
 #, python-format
 msgid "%(num)d minute"
 msgid_plural "%(num)d minutes"
@@ -4588,14 +5061,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:29
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:29
 msgid "Forbidden"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:30
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:30
 msgid "CSRF verification failed. Request aborted."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:34
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:34
 msgid ""
 "You are seeing this message because this HTTPS site requires a “Referer "
 "header” to be sent by your web browser, but none was sent. This header is "
@@ -4604,6 +5080,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:40
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:40
 msgid ""
 "If you have configured your browser to disable “Referer” headers, please re-"
 "enable them, at least for this site, or for HTTPS connections, or for “same-"
@@ -4611,6 +5088,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:45
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:45
 msgid ""
 "If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
 "including the “Referrer-Policy: no-referrer” header, please remove them. The "
@@ -4620,6 +5098,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:54
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:54
 msgid ""
 "You are seeing this message because this site requires a CSRF cookie when "
 "submitting forms. This cookie is required for security reasons, to ensure "
@@ -4627,44 +5106,56 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:60
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:60
 msgid ""
 "If you have configured your browser to disable cookies, please re-enable "
 "them, at least for this site, or for “same-origin” requests."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/csrf.py:66
+#: venv/lib64/python3.12/site-packages/django/views/csrf.py:66
 msgid "More information is available with DEBUG=True."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:44
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:44
 msgid "No year specified"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:64
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:115
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:214
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:64
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:115
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:214
 msgid "Date out of range"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:94
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:94
 msgid "No month specified"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:147
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:147
 msgid "No day specified"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:194
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:194
 msgid "No week specified"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:353
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:384
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:353
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:384
 #, python-format
 msgid "No %(verbose_name_plural)s available"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:680
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:680
 #, python-format
 msgid ""
 "Future %(verbose_name_plural)s not available because %(class_name)s."
@@ -4672,34 +5163,41 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/dates.py:720
+#: venv/lib64/python3.12/site-packages/django/views/generic/dates.py:720
 #, python-format
 msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/detail.py:56
+#: venv/lib64/python3.12/site-packages/django/views/generic/detail.py:56
 #, python-format
 msgid "No %(verbose_name)s found matching the query"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/list.py:70
+#: venv/lib64/python3.12/site-packages/django/views/generic/list.py:70
 msgid "Page is not “last”, nor can it be converted to an int."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/list.py:77
+#: venv/lib64/python3.12/site-packages/django/views/generic/list.py:77
 #, python-format
 msgid "Invalid page (%(page_number)s): %(message)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/generic/list.py:173
+#: venv/lib64/python3.12/site-packages/django/views/generic/list.py:173
 #, python-format
 msgid "Empty list and “%(class_name)s.allow_empty” is False."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/static.py:49
+#: venv/lib64/python3.12/site-packages/django/views/static.py:49
 msgid "Directory indexes are not allowed here."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/static.py:51
+#: venv/lib64/python3.12/site-packages/django/views/static.py:51
 #, python-format
 msgid "“%(path)s” does not exist"
 msgstr ""
@@ -4707,16 +5205,22 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/django/views/static.py:68
 #: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:8
 #: venv/lib/python3.12/site-packages/django/views/templates/directory_index.html:11
+#: venv/lib64/python3.12/site-packages/django/views/static.py:68
+#: venv/lib64/python3.12/site-packages/django/views/templates/directory_index.html:8
+#: venv/lib64/python3.12/site-packages/django/views/templates/directory_index.html:11
 #, python-format
 msgid "Index of %(directory)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:7
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:204
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:7
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:204
 msgid "The install worked successfully! Congratulations!"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:206
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:206
 #, python-format
 msgid ""
 "View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
@@ -4724,6 +5228,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:208
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:208
 #, python-format
 msgid ""
 "You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
@@ -4733,55 +5238,68 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:217
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:217
 msgid "Django Documentation"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:218
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:218
 msgid "Topics, references, &amp; how-to’s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:226
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:226
 msgid "Tutorial: A Polling App"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:227
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:227
 msgid "Get started with Django"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:235
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:235
 msgid "Django Community"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/django/views/templates/default_urlconf.html:236
+#: venv/lib64/python3.12/site-packages/django/views/templates/default_urlconf.html:236
 msgid "Connect, get help, or contribute"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:409
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:409
 #, python-format
 msgid "Content purported to be compressed with %s but failed to decompress."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:574
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:574
 #, python-format
 msgid "Unsupported value for qop: %s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:578
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:656
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:578
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:656
 #, python-format
 msgid "Unsupported value for algorithm: %s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:651
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:651
 msgid "The challenge doesn't contain a server nonce, or this one is empty."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:661
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:661
 #, python-format
 msgid "Unsupported value for pw-algorithm: %s."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/httplib2/__init__.py:1499
+#: venv/lib64/python3.12/site-packages/httplib2/__init__.py:1499
 msgid "Redirected but the response is missing a Location: header."
 msgstr ""
 
@@ -4803,49 +5321,80 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:500
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:512
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:520
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:14
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:94
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:102
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:112
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:122
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:126
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:158
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:177
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:406
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:411
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:421
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:441
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:458
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:477
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:483
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:500
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:512
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:520
 msgid "title"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:18
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:18
 msgid "password"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:287
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:306
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:287
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:306
 msgid "title a"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:291
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:317
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:291
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:317
 msgid "title b"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:295
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:295
 msgid "title c"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:299
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:299
 msgid "title d"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/models.py:422
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/models.py:422
 msgid "visits"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/tests/translation.py:74
+#: venv/lib64/python3.12/site-packages/modeltranslation/tests/translation.py:74
 msgid "Sorry, translation is not available."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/modeltranslation/widgets.py:32
+#: venv/lib64/python3.12/site-packages/modeltranslation/widgets.py:32
 msgid "None"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/admin.py:42
 #: venv/lib/python3.12/site-packages/unfold/templatetags/unfold_list.py:351
+#: venv/lib64/python3.12/site-packages/unfold/admin.py:42
+#: venv/lib64/python3.12/site-packages/unfold/templatetags/unfold_list.py:351
 msgid "Select record"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/admin.py:226
+#: venv/lib64/python3.12/site-packages/unfold/admin.py:226
 msgid "Select action"
 msgstr ""
 
@@ -4854,36 +5403,50 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_user.html:25
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/pagination.html:19
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:9
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/change_list.html:44
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_group.html:24
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_user.html:25
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/pagination.html:19
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:9
 msgid "Save"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:10
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:10
 msgid "Collapse"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:19
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:19
 msgid "Name"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:20
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:178
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:20
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:178
 msgid "Value"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:21
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:21
 msgid "Default"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:22
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:59
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:22
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:59
 msgid "Code"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:40
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:40
 msgid "Current file"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:71
+#: venv/lib64/python3.12/site-packages/unfold/contrib/constance/templates/admin/constance/includes/results_list.html:71
 msgid "Reset to default"
 msgstr ""
 
@@ -4892,6 +5455,11 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:70
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/admin/dropdown_filters.py:23
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/admin/mixins.py:47
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:18
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:57
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:70
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/dropdown_filters.py:23
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/mixins.py:47
 msgid "All"
 msgstr ""
 
@@ -4913,58 +5481,91 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_slider.html:7
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/filter.html:11
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/filter.html:32
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:38
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:95
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:123
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/choice_filters.py:151
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/dropdown_filters.py:39
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/dropdown_filters.py:93
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/dropdown_filters.py:142
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/mixins.py:70
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/mixins.py:171
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/text_filters.py:28
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/admin/text_filters.py:57
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_date_range.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_datetime_range.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_range.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_single.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_slider.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/filter.html:11
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/filter.html:32
 #, python-format
 msgid " By %(filter_title)s "
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:207
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:252
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:207
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:252
 msgid "From"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:218
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:262
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:218
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:262
 msgid "To"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:286
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:286
 msgid "Date from"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/forms.py:302
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/forms.py:302
 msgid "Date to"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_slider.html:21
+#: venv/lib64/python3.12/site-packages/unfold/contrib/filters/templates/unfold/filters/filters_numeric_slider.html:21
 msgid "Not enough data."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/array.html:30
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/array.html:30
 msgid "Add new item"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:7
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:7
 msgid "Paragraph"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:11
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:11
 msgid "Underlined"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:15
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:15
 msgid "Bold"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:19
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:19
 msgid "Italic"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:23
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:23
 msgid "Strike"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:27
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:98
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:27
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:98
 msgid "Link"
 msgstr ""
 
@@ -4972,46 +5573,60 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:39
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:43
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:47
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:35
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:39
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:43
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:47
 msgid "Heading"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:55
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:55
 msgid "Quote"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:63
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:63
 msgid "Unordered list"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:67
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:67
 msgid "Ordered list"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:71
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:71
 msgid "Indent increase"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:75
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:75
 msgid "Indent decrease"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:83
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:83
 msgid "Undo"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:87
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:87
 msgid "Redo"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:95
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:95
 msgid "Enter an URL"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:102
+#: venv/lib64/python3.12/site-packages/unfold/contrib/forms/templates/unfold/forms/helpers/toolbar.html:102
 msgid "Unlink"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/change_form.html:8
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/change_form.html:8
 msgid "Object permissions"
 msgstr ""
 
@@ -5019,11 +5634,17 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_user.html:14
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:9
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:43
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_group.html:13
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_user.html:14
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:9
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:43
 msgid "Object"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_group.html:16
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:15
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_group.html:16
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:15
 msgid "Group"
 msgstr ""
 
@@ -5033,10 +5654,17 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:33
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:14
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:30
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/admin/guardian/model/obj_perms_manage_user.html:17
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:33
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:15
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:33
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:14
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:30
 msgid "User"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:7
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:7
 msgid "Group permissions"
 msgstr ""
 
@@ -5046,63 +5674,84 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:49
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:18
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:34
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:25
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:49
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:25
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:49
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:34
 msgid "Action"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:51
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:51
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:51
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:51
 msgid "Edit"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:68
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/group_form.html:68
 msgid "Manage group"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:7
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:7
 msgid "User permissions"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:68
+#: venv/lib64/python3.12/site-packages/unfold/contrib/guardian/templates/unfold/guardian/user_form.html:68
 msgid "Manage user"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/contrib/admin/button.html:10
+#: venv/lib64/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/contrib/admin/button.html:10
 msgctxt "verb"
 msgid "impersonate"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/contrib/admin/button.html:12
+#: venv/lib64/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/contrib/admin/button.html:12
 #, python-format
 msgid "impersonate %(username)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:6
+#: venv/lib64/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:6
 #, python-format
 msgid "You are currently working on behalf of <em>%(user)s</em>."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:16
+#: venv/lib64/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:16
 msgid "stop impersonating"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:20
+#: venv/lib64/python3.12/site-packages/unfold/contrib/hijack/templates/hijack/notification.html:20
 msgid "hide warning"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/forms.py:30
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/forms.py:30
 msgid "Select format"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_form.html:9
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_list_export_item.html:4
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_form.html:9
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_list_export_item.html:4
 msgid "Export"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_list_import_item.html:4
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/change_list_import_item.html:4
 msgid "Import"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:18
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:18
 #, python-format
 msgid ""
 "\n"
@@ -5116,50 +5765,63 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:52
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:52
 msgid "This exporter will export the following fields"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:83
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_form.html:24
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/dialog.html:52
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/export.html:83
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_form.html:24
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/dialog.html:52
 msgid "Submit"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_confirm.html:10
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_confirm.html:10
 msgid ""
 "Below is a preview of data to be imported. If you are satisfied with the "
 "results, click 'Confirm import'"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_confirm.html:12
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_confirm.html:12
 msgid "Confirm import"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_errors.html:19
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_errors.html:19
 msgid "Line number"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_errors.html:24
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_errors.html:24
 msgid "View traceback"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:22
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:22
 msgid "New"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:25
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:25
 msgid "Skipped"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:31
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_preview.html:31
 msgid "Update"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:5
 msgid "Some rows failed to validate"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:5
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:5
 msgid ""
 "Please correct these errors in your data where possible, then reupload it "
 "using the form above."
@@ -5167,29 +5829,36 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:16
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:69
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:16
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:69
 msgid "Row"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:53
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/import_validation.html:53
 msgid "Non field specific"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/resource_fields_list.html:6
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/resource_fields_list.html:6
 msgid "This exporter will export the following fields: "
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/resource_fields_list.html:8
+#: venv/lib64/python3.12/site-packages/unfold/contrib/import_export/templates/admin/import_export/resource_fields_list.html:8
 msgid "This importer will import the following fields: "
 msgstr ""
 
 #. Translators: Model verbose name and instance representation,
 #. suitable to be an item in a list.
 #: venv/lib/python3.12/site-packages/unfold/contrib/inlines/admin.py:102
+#: venv/lib64/python3.12/site-packages/unfold/contrib/inlines/admin.py:102
 #, python-format
 msgid "%(class_name)s %(instance)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/inlines/admin.py:114
+#: venv/lib64/python3.12/site-packages/unfold/contrib/inlines/admin.py:114
 #, python-format
 msgid ""
 "Deleting %(class_name)s %(instance)s would require deleting the following "
@@ -5197,6 +5866,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:7
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:7
 msgid ""
 "Choose a date from the list below to revert to a previous version of this "
 "object"
@@ -5204,21 +5874,26 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:27
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:57
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:27
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:57
 msgid "entry"
 msgid_plural "entries"
 msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:30
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history.html:30
 msgid "This object doesn't have a change history."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_form.html:16
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_form.html:16
 msgid ""
 "Press the 'Revert' button below to revert to this version of the object."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_form.html:20
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_form.html:20
 msgid "Press the 'Change History' button below to edit the history."
 msgstr ""
 
@@ -5226,47 +5901,65 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:55
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:10
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:26
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:19
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:55
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:10
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:26
 msgid "Date/time"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:23
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:59
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:23
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:59
 msgid "Comment"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:27
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:63
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:27
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:63
 msgid "Changed by"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:31
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:73
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:31
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:73
 msgid "Change reason"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:35
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:81
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:35
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/object_history_list.html:81
 msgid "Changes"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:8
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:8
 msgid "Revert"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:14
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:14
 msgid "Change History"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:19
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:53
+#: venv/lib64/python3.12/site-packages/unfold/contrib/simple_history/templates/simple_history/submit_line.html:19
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:53
 msgid "Close"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/forms.py:74
+#: venv/lib64/python3.12/site-packages/unfold/forms.py:74
 msgid "Select action to run"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/forms.py:130
+#: venv/lib64/python3.12/site-packages/unfold/forms.py:130
 msgid ""
 "Raw passwords are not stored, so there is no way to see this user’s "
 "password, but you can change the password using <a href=\"{}\" class=\"text-"
@@ -5274,21 +5967,26 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/mixins/dataset_model_admin.py:56
+#: venv/lib64/python3.12/site-packages/unfold/mixins/dataset_model_admin.py:56
 msgid ""
 "Items must be selected in order to perform actions on them. No items have "
 "been changed."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/mixins/dataset_model_admin.py:69
+#: venv/lib64/python3.12/site-packages/unfold/mixins/dataset_model_admin.py:69
 msgid "Dataset not found. No action performed."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:56
 #: venv/lib/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:75
+#: venv/lib64/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:56
+#: venv/lib64/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:75
 msgid "Select value"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:145
+#: venv/lib64/python3.12/site-packages/unfold/mixins/formfield_model_admin.py:145
 #, python-brace-format
 msgid ""
 "Field <strong class=\"font-semibold\">{field_name}</strong> is not an "
@@ -5296,32 +5994,43 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/mixins/nested_inlines_model_admin.py:31
+#: venv/lib64/python3.12/site-packages/unfold/mixins/nested_inlines_model_admin.py:31
 msgid "You can not create nested object without parent"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/actions.html:23
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:46
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/actions.html:23
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:46
 msgid "Run the selected action"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/actions.html:24
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:49
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/actions.html:24
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:49
 msgid "Run"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/actions.html:44
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:17
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/actions.html:44
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:17
 msgid "Click here to select the objects across all pages"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/actions.html:45
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/actions.html:45
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:18
 #, python-format
 msgid "Select all %(total_count)s %(module_name)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/actions.html:51
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:24
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/actions.html:51
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/dataset_actions.html:24
 msgid "Clear selection"
 msgstr ""
 
@@ -5330,11 +6039,18 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/index.html:5
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/login.html:15
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/layouts/base.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/app_index.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/base_site.html:3
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/index.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/login.html:15
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/layouts/base.html:7
 msgid "Django site admin"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/app_list.html:12
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/app_list.html:12
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:9
 #, python-format
 msgid "Models in the %(name)s application"
 msgstr ""
@@ -5342,14 +6058,19 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/app_list.html:48
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list.html:55
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:59
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/app_list.html:48
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list.html:55
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:59
 msgid "You don’t have permission to view or edit anything."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/auth/user/add_form.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/auth/user/add_form.html:5
 msgid "After you've created a user, you’ll be able to edit more user options."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/auth/user/change_password.html:20
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/auth/user/change_password.html:20
 #, python-format
 msgid "Enter a new password for the user <strong>%(username)s</strong>."
 msgstr ""
@@ -5357,22 +6078,29 @@ msgstr ""
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/auth/user/change_password.html:30
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/password_change_form.html:32
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/auth/user/change_password.html:30
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/password_change_form.html:32
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:18
 msgid "Change password"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/change_form_object_tools.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/change_form_object_tools.html:6
 msgid "History"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/change_form_object_tools.html:12
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/change_form_object_tools.html:12
 msgid "View on site"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/change_list_results.html:35
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/change_list_results.html:35
 msgid "Expand row"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:16
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:16
 #, python-format
 msgid ""
 "Deleting the %(object_name)s '%(escaped_object)s' would result in deleting "
@@ -5381,6 +6109,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:32
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:32
 #, python-format
 msgid ""
 "Deleting the %(object_name)s '%(escaped_object)s' would require deleting the "
@@ -5388,6 +6117,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:48
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:48
 #, python-format
 msgid ""
 "Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
@@ -5396,10 +6126,13 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:55
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:49
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_confirmation.html:55
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:49
 msgid "Objects"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:15
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:15
 #, python-format
 msgid ""
 "Deleting the selected %(objects_name)s would result in deleting related "
@@ -5408,6 +6141,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:28
 #, python-format
 msgid ""
 "Deleting the selected %(objects_name)s would require deleting the following "
@@ -5415,6 +6149,7 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:42
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/delete_selected_confirmation.html:42
 #, python-format
 msgid ""
 "Are you sure you want to delete the selected %(objects_name)s? All of the "
@@ -5422,14 +6157,17 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/includes/object_delete_summary.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/includes/object_delete_summary.html:5
 msgid "Summary"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/login.html:15
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/login.html:15
 msgid "Welcome back to"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/login.html:26
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/login.html:26
 #, python-format
 msgid ""
 "You are authenticated as %(username)s, but are not authorized to access this "
@@ -5437,14 +6175,17 @@ msgid ""
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/login.html:47
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/login.html:47
 msgid "Log in"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/login.html:55
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/login.html:55
 msgid "Forgotten your password or username?"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/object_history.html:60
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/object_history.html:60
 msgid ""
 "This object doesn’t have a change history. It probably wasn’t added via this "
 "admin site."
@@ -5452,150 +6193,190 @@ msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/pagination.html:12
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/pagination.html:12
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
 msgid "Show all"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/search_form.html:18
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command.html:24
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/search_form.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command.html:24
 msgid "Type to search"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:28
 msgid "Save and continue editing"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:30
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:30
 msgid "Save and view"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:37
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:37
 msgid "Save and add another"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/admin/submit_line.html:43
+#: venv/lib64/python3.12/site-packages/unfold/templates/admin/submit_line.html:43
 msgid "Save as new"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/logged_out.html:14
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/logged_out.html:14
 msgid "You have been successfully logged out from the administration"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/logged_out.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/logged_out.html:18
 msgid "Thanks for spending some quality time with the web site today."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/logged_out.html:23
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/logged_out.html:23
 msgid "Log in again"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/password_change_done.html:8
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/password_change_done.html:8
 msgid "Your password was changed."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/registration/password_change_form.html:19
+#: venv/lib64/python3.12/site-packages/unfold/templates/registration/password_change_form.html:19
 msgid ""
 "Please enter your old password, for security’s sake, and then enter your new "
 "password twice so we can verify you typed it in correctly."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/components/table.html:93
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/components/table.html:93
 msgid "No data"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:5
 msgid "View site"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/account_links.html:28
 msgid "Log out"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/actions_row.html:4
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/actions_row.html:4
 msgid "More actions"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/add_link.html:5
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/add_link.html:8
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:4
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/add_link.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/add_link.html:8
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:4
 #, python-format
 msgid "Add %(name)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_all.html:11
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_all.html:11
 msgid "All applications"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:31
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:31
 msgid "Add"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:38
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_links.html:17
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/app_list_default.html:38
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_links.html:17
 msgid "View"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
 msgid "True"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/boolean.html:4
 msgid "False"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:7
 msgid "Apply Filters"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:16
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:16
 msgid "Hide counts"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:20
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:20
 msgid "Show counts"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:27
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_actions.html:27
 msgid "Clear all filters"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_button.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_filter_button.html:5
 msgid "Filters"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:27
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:27
 msgid "Select all rows"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:41
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:41
 msgid "Toggle sorting"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:49
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:49
 msgid "Remove from sorting"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:55
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/change_list_headers.html:55
 #, python-format
 msgid "Sorting priority: %(priority_number)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:6
 msgid "Navigate"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:17
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_help.html:17
 msgid "Select"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_history.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_history.html:6
 msgid "Recent searches"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_results.html:45
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_results.html:45
 msgid "Nothing matched your search"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/command_results.html:54
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/command_results.html:54
 #, python-format
 msgid ""
 "\n"
@@ -5611,120 +6392,154 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/delete_submit_line.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/delete_submit_line.html:5
 msgid "No, take me back"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/delete_submit_line.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/delete_submit_line.html:9
 msgid "Yes, I’m sure"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/dialog.html:41
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/dialog.html:41
 msgid "Cancel"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/display_header.html:10
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/display_header.html:10
 msgid "Record picture"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:5
 msgid "This item will be deleted."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:8
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/inline_delete_undo.html:8
 msgid "Click to cancel"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/tabular_delete.html:4
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/edit_inline/tabular_delete.html:4
 msgid "Remove"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:14
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:14
 msgid "No results found"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:18
 msgid ""
 "This page yielded into no results. Create a new item or reset your filters."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:32
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/empty_results.html:32
 msgid "Reset filters"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/field_readonly_value_file.html:8
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/field_readonly_value_file.html:8
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input.html:6
 msgid "Image preview"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/field_readonly_value_file.html:13
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/field_readonly_value_file.html:13
 msgid "Click to download"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/header_back_button.html:7
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/header_back_button.html:15
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/header_back_button.html:7
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/header_back_button.html:15
 msgid "Go back"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/history.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/history.html:9
 msgid "Recent actions"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/history.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/history.html:28
 msgid "Unknown content"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/messages/errornote.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/messages/errornote.html:5
 msgid "Please correct the error below."
 msgid_plural "Please correct the errors below."
 msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/pagination_infinite.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/pagination_infinite.html:5
 msgid "Previous"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/pagination_infinite.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/pagination_infinite.html:9
 msgid "Next"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:10
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:40
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:10
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:40
 msgid "Search apps and models..."
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:41
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/search.html:41
 msgid "Filter navigation items"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/site_branding.html:3
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/site_branding.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_branding.html:3
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/site_branding.html:6
 msgid "Django administration"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/tab_items.html:16
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/tab_items.html:16
 msgid "General"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:9
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:16
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:9
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:16
 msgid "Light"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:16
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:23
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:16
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:23
 msgid "Dark"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:23
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:30
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch.html:23
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/theme_switch_dropdown.html:30
 msgid "System"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/unauthenticated_header.html:6
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/unauthenticated_header.html:6
 msgid "Return to site"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
 #, python-format
 msgid "%(counter)s result"
 msgid_plural "%(counter)s results"
@@ -5732,57 +6547,74 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/helpers/welcomemsg.html:21
 #, python-format
 msgid "%(full_result_count)s total"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input.html:25
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input_small.html:18
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input.html:25
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/clearable_file_input_small.html:18
 msgid "Choose file to upload"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/password_toggle.html:5
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/password_toggle.html:5
 msgid "Toggle password visibility"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:28
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:29
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:28
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:29
 #, python-format
 msgid "Change selected %(model)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:34
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:35
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:34
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:35
 #, python-format
 msgid "Add another %(model)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:40
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:41
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:40
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:41
 #, python-format
 msgid "View selected %(model)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:46
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:47
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:46
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold/widgets/related_widget_wrapper.html:47
 #, python-format
 msgid "Delete selected %(model)s"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templates/unfold_crispy/layout/table_inline_formset.html:65
+#: venv/lib64/python3.12/site-packages/unfold/templates/unfold_crispy/layout/table_inline_formset.html:65
 msgid "Add row"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/templatetags/unfold_list.py:123
+#: venv/lib64/python3.12/site-packages/unfold/templatetags/unfold_list.py:123
 msgid "Select all objects on this page for an action"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:588
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:629
+#: venv/lib64/python3.12/site-packages/unfold/widgets.py:588
+#: venv/lib64/python3.12/site-packages/unfold/widgets.py:629
 msgid "Date"
 msgstr ""
 
 #: venv/lib/python3.12/site-packages/unfold/widgets.py:969
+#: venv/lib64/python3.12/site-packages/unfold/widgets.py:969
 msgid "Select currency"
 msgstr ""
 
@@ -5869,9 +6701,6 @@ msgstr ""
 
 #~ msgid "Изберете ZIP архив (.zip)."
 #~ msgstr "Choose a ZIP archive (.zip)."
-
-#~ msgid "Изпратете на клиента"
-#~ msgstr "Send to client"
 
 #~ msgid "Качи финали"
 #~ msgstr "Upload finals"

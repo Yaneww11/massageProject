@@ -40,7 +40,8 @@ from massageProject.main_app.forms import ReservationCreateForm, ReservationEdit
 from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_required, \
     CommentsEnabledMixin, comments_enabled_required, PhotographerModeMixin
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
-    Gallery, Image, ImageProof, PhotoLabel, TimeOff
+    Gallery, Image, ImageProof, PhotoLabel, SiteConfiguration, TimeOff
+from massageProject.main_app import watermark
 
 logger = logging.getLogger(__name__)
 
@@ -582,6 +583,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
         if gallery is None:
             gallery = Gallery.objects.create(
                 gallery_type=self.gallery_type, draft_reservation=reservation,
+                **self._initial_watermark_settings(),
             )
             if self.uses_labels:
                 _create_photo_labels(gallery, label_formset)
@@ -593,6 +595,13 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             gallery.photo_labels.all().delete()
             _create_photo_labels(gallery, label_formset)
         return gallery, None
+
+    def _initial_watermark_settings(self):
+        """A proofing draft starts from the studio's defaults as they are now;
+        later changes to the defaults never reach it."""
+        if self.gallery_type != Gallery.TYPE_PROOFING:
+            return {}
+        return watermark.settings_of(SiteConfiguration.get_solo())
 
     def _step_create(self, request):
         gallery, error = self._create_draft(request)
