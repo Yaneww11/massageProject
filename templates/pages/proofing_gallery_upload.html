@@ -61,6 +61,8 @@
           {% if upload_form.images.errors %}<div class="error-message">{{ upload_form.images.errors }}</div>{% endif %}
         </li>
 
+        {% include "partials/gallery/watermark_settings.html" %}
+
         <li class="pgu-step">
           <div class="pgu-step-head">
             <h2 class="pgu-step-title">{% trans "Етикети" %} <span class="pgu-optional">{% trans "по избор" %}</span></h2>
@@ -115,4 +117,5 @@
 </section>
 <script src="{% static 'js/chunked-gallery-upload.js' %}" defer></script>
 <script src="{% static 'js/proofing-upload-page.js' %}" defer></script>
+<script src="{% static 'js/watermark-settings.js' %}" defer></script>
 {% endblock %}

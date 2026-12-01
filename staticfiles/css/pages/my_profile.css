@@ -1522,6 +1522,290 @@
     color: var(--text-main);
 }
 
+/* ── Watermark Settings step ─────────────────────────── */
+/* The file the server burns watermarks with (WATERMARK_FONT_PATH), so the
+   preview's lettering has the same shapes and widths. */
+@font-face {
+    font-family: 'Watermark DejaVu Sans';
+    src: url('../../fonts/DejaVuSans.ttf') format('truetype');
+    font-display: block;
+}
+
+.wmk-locked {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-sunken);
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+}
+
+.wmk-locked[hidden] {
+    display: none;
+}
+
+.wmk-presets {
+    border: 0;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.wmk-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0.5rem 0.75rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-paper);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.wmk-card:hover {
+    border-color: var(--text-muted);
+}
+
+.wmk-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wmk-card:has(input:checked) {
+    border-color: var(--primary-color);
+    box-shadow: inset 0 0 0 1px var(--primary-color);
+}
+
+.wmk-card:has(input:focus-visible) {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.wmk-card canvas {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    height: auto;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--bg-sunken);
+    margin-bottom: 0.35rem;
+}
+
+.wmk-card-name {
+    font-weight: 600;
+    color: var(--text-main);
+    padding: 0 0.25rem;
+}
+
+.wmk-card-desc {
+    font-size: var(--fs-xs);
+    line-height: 1.4;
+    color: var(--text-muted);
+    padding: 0 0.25rem;
+}
+
+/* The one bold element of the step: the client's photo laid on a light table. */
+.wmk-table {
+    margin: 0 0 1.25rem;
+    padding: clamp(1rem, 4vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    background: var(--bg-sunken);
+}
+
+.wmk-print {
+    padding: clamp(6px, 1.2vw, 12px);
+    /* Fixed white on purpose: the border is photo paper, the same in either theme. */
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-0.6deg);
+    max-width: 100%;
+}
+
+.wmk-print canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.wmk-caption {
+    margin-top: 1.1rem;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: var(--fs-lg);
+    color: var(--text-main);
+}
+
+.wmk-caption small {
+    display: block;
+    font-family: var(--font-main);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.wmk-custom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.9rem;
+}
+
+.wmk-custom summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--primary-color);
+    width: fit-content;
+}
+
+.wmk-custom summary:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+.wmk-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin-top: 1.1rem;
+}
+
+.wmk-control {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.wmk-control legend,
+.wmk-legend {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.45rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.wmk-control output {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.wmk-control[data-density][disabled] {
+    opacity: 0.45;
+}
+
+.wmk-seg {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.wmk-seg label {
+    flex: 1;
+    position: relative;
+}
+
+.wmk-seg label + label {
+    border-left: 1px solid var(--border-color);
+}
+
+.wmk-seg input {
+    position: absolute;
+    opacity: 0;
+}
+
+.wmk-seg span {
+    display: block;
+    height: 100%;
+    padding: 0.5rem 0.4rem;
+    text-align: center;
+    font-size: var(--fs-sm);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.wmk-seg input:checked + span {
+    background: var(--primary-color);
+    color: var(--on-primary);
+}
+
+.wmk-seg input:focus-visible + span {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+}
+
+.wmk-seg input:disabled + span {
+    cursor: not-allowed;
+}
+
+.wmk-control input[type="range"] {
+    width: 100%;
+    accent-color: var(--primary-color);
+}
+
+.wmk-control input[type="text"] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-raised);
+    color: var(--text-main);
+    font: inherit;
+}
+
+.wmk-note {
+    margin: 0.4rem 0 0;
+    font-size: var(--fs-xs);
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.wmk-note.is-warn {
+    color: var(--error);
+}
+
+.wmk-note[hidden] {
+    display: none;
+}
+
+.wmk[data-locked] .wmk-card {
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .wmk-presets {
+        grid-template-columns: repeat(3, minmax(6.5rem, 1fr));
+        overflow-x: auto;
+    }
+    .wmk-card-desc {
+        display: none;
+    }
+    .wmk-controls {
+        grid-template-columns: 1fr;
+    }
+    .wmk-print {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wmk-card {
+        transition: none;
+    }
+}
+
 @media (max-width: 600px) {
     .pgu-step {
         padding-left: 2.75rem;

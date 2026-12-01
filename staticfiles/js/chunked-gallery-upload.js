@@ -51,10 +51,16 @@
         (files || []).forEach((file) => body.append('images', file));
 
         // The formset's management form has to ride along on `create`, which
-        // validates the same form the plain (non-JS) submit does.
+        // validates the same form the plain (non-JS) submit does. So do the
+        // Watermark Settings the draft is watermarked with; reading them via
+        // FormData sends only the checked radio and skips locked (disabled)
+        // controls, exactly as a plain submit would.
         if (fields.step === 'create') {
             form.querySelectorAll('[name^="labels-"]').forEach((input) => {
                 body.append(input.name, input.value);
+            });
+            new FormData(form).forEach((value, name) => {
+                if (name.startsWith('watermark_')) body.append(name, value);
             });
         }
 

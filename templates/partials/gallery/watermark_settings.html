@@ -1,0 +1,90 @@
+{% load i18n %}
+{% with form=watermark_form %}
+<li class="pgu-step wmk" data-wmk {% if watermark_locked %}data-locked{% endif %}
+    data-text-caption="{% trans 'Така ще я види {name}' %}"
+    data-text-size="{% trans '{width} × {height} px' %}"
+    data-text-sample="{% trans '{width} × {height} px, примерна снимка. Изберете снимки по-горе, за да видите своята.' %}"
+    data-sample-name="{% trans 'Иван Петров' %}">
+  <div class="pgu-step-head">
+    <h2 class="pgu-step-title">{% trans "Воден знак" %}</h2>
+    <p class="pgu-step-help">{% trans "Всяка снимка получава воден знак с името на клиента още при качването. Настройката важи за цялата галерия." %}</p>
+  </div>
+
+  <p class="wmk-locked" data-locked-note {% if not watermark_locked %}hidden{% endif %}>
+    <i class="fas fa-lock" aria-hidden="true"></i>
+    <span>{% trans "Снимките вече са качени, затова водният знак не може да се променя. За да го смените, изтрийте снимките и ги качете отново." %}</span>
+  </p>
+
+  {% if form.non_field_errors %}<div class="error-message">{{ form.non_field_errors }}</div>{% endif %}
+
+  {# The cards only set the controls below; they are not submitted. #}
+  <fieldset class="wmk-presets">
+    <legend class="pgu-sr-only">{% trans "Готов стил" %}</legend>
+    <label class="wmk-card"><input type="radio" name="wmk_preset" value="subtle"{% if watermark_preset == "subtle" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
+      <canvas data-preview="subtle" aria-hidden="true"></canvas>
+      <span class="wmk-card-name">{% trans "Дискретен" %}</span>
+      <span class="wmk-card-desc">{% trans "Рядък и прозрачен, снимката се вижда най-добре" %}</span></label>
+    <label class="wmk-card"><input type="radio" name="wmk_preset" value="standard"{% if watermark_preset == "standard" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
+      <canvas data-preview="standard" aria-hidden="true"></canvas>
+      <span class="wmk-card-name">{% trans "Стандартен" %}</span>
+      <span class="wmk-card-desc">{% trans "Препоръчваме го за повечето фотосесии" %}</span></label>
+    <label class="wmk-card"><input type="radio" name="wmk_preset" value="strong"{% if watermark_preset == "strong" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
+      <canvas data-preview="strong" aria-hidden="true"></canvas>
+      <span class="wmk-card-name">{% trans "Силен" %}</span>
+      <span class="wmk-card-desc">{% trans "Гъст и плътен, трудно се премахва" %}</span></label>
+  </fieldset>
+
+  <figure class="wmk-table">
+    <div class="wmk-print"><canvas data-preview="main" role="img" aria-label="{% trans 'Преглед на водния знак' %}"></canvas></div>
+    <figcaption class="wmk-caption" data-caption aria-live="polite"></figcaption>
+  </figure>
+
+  <details class="wmk-custom" {% if form.errors or not watermark_preset %}open{% endif %}>
+    <summary>{% trans "Настрой ръчно" %}</summary>
+    <div class="wmk-controls">
+      <fieldset class="wmk-control">
+        <legend>{% trans "Разположение" %}</legend>
+        <div class="wmk-seg">
+          {% for radio in form.watermark_placement %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+        </div>
+        <p class="wmk-note is-warn" data-corner-warn {% if form.watermark_placement.value != "corner" %}hidden{% endif %}>{% trans "В ъгъла знакът се изрязва лесно." %}</p>
+        {% if form.watermark_placement.errors %}<div class="error-message">{{ form.watermark_placement.errors }}</div>{% endif %}
+      </fieldset>
+      <fieldset class="wmk-control" data-density>
+        <legend>{% trans "Гъстота" %}</legend>
+        <div class="wmk-seg">
+          {% for radio in form.watermark_density %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+        </div>
+        {% if form.watermark_density.errors %}<div class="error-message">{{ form.watermark_density.errors }}</div>{% endif %}
+      </fieldset>
+      <fieldset class="wmk-control">
+        <legend>{% trans "Размер на текста" %}</legend>
+        <div class="wmk-seg">
+          {% for radio in form.watermark_text_size %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+        </div>
+        {% if form.watermark_text_size.errors %}<div class="error-message">{{ form.watermark_text_size.errors }}</div>{% endif %}
+      </fieldset>
+      <div class="wmk-control">
+        <label class="wmk-legend" for="{{ form.watermark_opacity.id_for_label }}">{% trans "Плътност" %} <output data-opacity-out>{{ form.watermark_opacity.value }}%</output></label>
+        {{ form.watermark_opacity }}
+        {% if form.watermark_opacity.errors %}<div class="error-message">{{ form.watermark_opacity.errors }}</div>{% endif %}
+      </div>
+      <fieldset class="wmk-control">
+        <legend>{% trans "Най-голям размер, който клиентът вижда" %}</legend>
+        <div class="wmk-seg">
+          {% for radio in form.watermark_max_size %}<label for="{{ radio.id_for_label }}">{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}
+        </div>
+        <p class="wmk-note">{% trans "Достатъчно, за да се прецени снимката, но твърде малко за качествен печат." %}</p>
+        {% if form.watermark_max_size.errors %}<div class="error-message">{{ form.watermark_max_size.errors }}</div>{% endif %}
+      </fieldset>
+      <div class="wmk-control">
+        <label class="wmk-legend" for="{{ form.watermark_extra_text.id_for_label }}">{% trans "Допълнителен текст" %} <span class="pgu-optional">{% trans "по избор" %}</span></label>
+        {{ form.watermark_extra_text }}
+        <p class="wmk-note">{% trans "Винаги се показват първо името на клиента и номерът на резервацията." %}</p>
+        {% if form.watermark_extra_text.errors %}<div class="error-message">{{ form.watermark_extra_text.errors }}</div>{% endif %}
+      </div>
+    </div>
+  </details>
+  {{ watermark_data|json_script:"watermark-data" }}
+</li>
+{% endwith %}
