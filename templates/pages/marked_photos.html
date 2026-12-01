@@ -25,6 +25,7 @@
       <div class="marked-photo-card">
         <img src="{% url 'marked_photo_image' reservation.pk image.pk %}" alt="{{ image.alt_text }}" class="marked-photo-thumb" loading="lazy">
         <div class="marked-photo-body">
+          <p class="marked-photo-name">{{ image.original_name }}</p>
           {% with labels=image.proof.labels.all %}
           {% if labels %}
           <div class="marked-photo-labels">

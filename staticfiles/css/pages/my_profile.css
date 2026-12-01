@@ -1563,6 +1563,14 @@
     gap: 0.5rem;
 }
 
+.marked-photo-name {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
 .marked-photo-labels {
     display: flex;
     flex-wrap: wrap;
