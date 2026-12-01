@@ -2,9 +2,20 @@
 stores instead of the original (ADR 0007).
 
 `render_proof_derivative` is the one server-side watermark renderer. The
-browser preview on the proofing upload page mirrors its geometry: font size
-from the shorter side / 40 scaled by text size, brick tiling rotated 30°
-(text running down to the right), white text with a dark outline.
+browser preview (staticfiles/js/watermark-settings.js) mirrors its geometry,
+so change both together:
+
+- font size: shorter side / 40 (at least 14) x text size scale, x CENTER_SCALE
+  or CORNER_SCALE for a single mark, rounded half up to whole pixels;
+- tiled: rows `row_step` font sizes apart on a square of side 2 x ceil(half
+  the diagonal) centred on the photo; each row starts at 0, odd rows half a
+  step to the left; repeats `text width + gap` apart; then rotated 30°
+  clockwise about the photo's centre (W // 2, H // 2);
+- centre: one mark at the photo's centre, rotated the same way;
+- corner: one mark, right edge at W - font size, middle at H - font size;
+- text is anchored at its left/centre/right edge and vertical middle
+  (Pillow anchors "lm", "mm", "rm"); white fill at opacity, dark outline of
+  max(font size // 14, 1) px at opacity x 80/110.
 """
 import math
 import os
@@ -12,20 +23,20 @@ from dataclasses import dataclass
 from io import BytesIO
 
 from PIL import Image as PILImage, ImageDraw, ImageFont, ImageOps
+from django.conf import settings
 
 from massageProject.main_app import watermark
 
 # Bundled, not a system font: shared hosting has no DejaVu and Pillow's
 # built-in fallback font has no Cyrillic, so client names rendered as boxes.
-WATERMARK_FONT_PATH = os.path.join(os.path.dirname(__file__), 'fonts', 'DejaVuSans.ttf')
+# The same file is the upload page's web font, so the browser preview draws
+# exactly the lettering burnt in here.
+WATERMARK_FONT_PATH = os.path.join(settings.BASE_DIR, 'staticfiles', 'fonts', 'DejaVuSans.ttf')
 
 THUMBNAIL_SIZE = 480
 WEBP_QUALITY = 80
 # Pillow angles are counter-clockwise, so -30 tilts the text down to the right.
 ROTATION_DEGREES = -30
-# Font size of the single centred / corner mark, relative to the tiled one.
-CENTER_SCALE = 2.6
-CORNER_SCALE = 1.1
 # The outline is a little fainter than the fill (80 vs 110 out of 255 in the
 # Standard look), so the text reads on bright and dark areas alike.
 STROKE_ALPHA_RATIO = 80 / 110
@@ -103,6 +114,11 @@ def _font(size):
         return ImageFont.load_default(size=size)
 
 
+def _round_half_up(value):
+    # Not round(): Python rounds halves to even, the browser's Math.round up.
+    return max(1, math.floor(value + 0.5))
+
+
 def _watermark_layer(size, text, settings):
     """A transparent RGBA layer of `size` holding only the watermark."""
     width, height = size
@@ -113,7 +129,7 @@ def _watermark_layer(size, text, settings):
     placement = settings['watermark_placement']
 
     if placement == watermark.PLACEMENT_CORNER:
-        font_size = base * CORNER_SCALE
+        font_size = _round_half_up(base * watermark.CORNER_SCALE)
         layer = PILImage.new('RGBA', size, (0, 0, 0, 0))
         _draw(ImageDraw.Draw(layer), (width - font_size, height - font_size), text,
               _font(font_size), fill, stroke_fill, anchor='rm')
@@ -125,15 +141,17 @@ def _watermark_layer(size, text, settings):
     layer = PILImage.new('RGBA', (radius * 2, radius * 2), (0, 0, 0, 0))
     draw = ImageDraw.Draw(layer)
     if placement == watermark.PLACEMENT_CENTER:
-        _draw(draw, (radius, radius), text, _font(base * CENTER_SCALE), fill, stroke_fill, anchor='mm')
+        font = _font(_round_half_up(base * watermark.CENTER_SCALE))
+        _draw(draw, (radius, radius), text, font, fill, stroke_fill, anchor='mm')
     else:
         # Spacing follows the text's rendered width, so a long client name
         # never overprints itself. Rows are staggered (brick pattern) so no
         # clean diagonal strip is left bare.
         gap, row_step = watermark.DENSITY_SPACING[settings['watermark_density']]
-        font = _font(base)
-        step_x = draw.textlength(text, font=font) + gap * base
-        step_y = row_step * base
+        font_size = _round_half_up(base)
+        font = _font(font_size)
+        step_x = draw.textlength(text, font=font) + gap * font_size
+        step_y = row_step * font_size
         for row in range(math.ceil(2 * radius / step_y) + 1):
             x = -step_x / 2 if row % 2 else 0
             while x < 2 * radius:

@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('main_app', '0075_watermark_settings'),
+        ('main_app', '0076_gallery_watermark_help_text'),
     ]
 
     operations = [

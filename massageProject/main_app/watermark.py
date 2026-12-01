@@ -47,6 +47,9 @@ DENSITY_SPACING = {  # (gap after each repeat, row step), in font sizes
     DENSITY_NORMAL: (3, 4),
     DENSITY_DENSE: (1.5, 2.5),
 }
+# Font size of the single centred / corner mark, relative to the tiled one.
+CENTER_SCALE = 2.6
+CORNER_SCALE = 1.1
 
 PRESET_SUBTLE = 'subtle'
 PRESET_STANDARD = 'standard'

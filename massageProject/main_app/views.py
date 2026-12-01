@@ -35,7 +35,7 @@ from massageProject.main_app.emails import send_gallery_ready_email, send_marks_
 from massageProject.main_app.ics import build_reservation_ics
 from massageProject.main_app.forms import ReservationCreateForm, ReservationEditForm, \
     ReservationDeleteForm, CommentForm, UserNameForm, ProofingGalleryUploadForm, \
-    ProofingLabelFormSet, TimeOffForm
+    ProofingLabelFormSet, TimeOffForm, WatermarkSettingsForm
 from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_required, \
     CommentsEnabledMixin, comments_enabled_required, PhotographerModeMixin
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
@@ -438,6 +438,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
     reservation_field = None
     page_title = None
     uses_labels = False
+    uses_watermark_settings = False
 
     def _load_scope(self):
         is_staff_mode, specialist = _resolve_photo_workflow_scope(self.request.user)
@@ -531,14 +532,67 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             )
         if self.uses_labels and 'label_formset' not in context:
             context['label_formset'] = ProofingLabelFormSet(prefix='labels')
+        if self.uses_watermark_settings:
+            context.update(self._watermark_context(context))
         return context
+
+    def _watermark_context(self, context):
+        """The Watermark Settings step: the form, whether it is read-only, and
+        what the browser preview needs to redraw for any session chosen."""
+        drafts = {
+            str(draft.draft_reservation_id): {
+                'settings': watermark.settings_of(draft), 'locked': draft.image_count > 0,
+            }
+            for draft in context['drafts']
+        }
+        upload_form = context['upload_form']
+        reservation_id = str(upload_form['reservation'].value() or '')
+        draft = drafts.get(reservation_id)
+        locked = bool(draft and draft['locked'])
+        watermark_form = context.get('watermark_form')
+        if watermark_form is None or locked:
+            initial = draft['settings'] if draft else self._initial_watermark_settings()
+            watermark_form = WatermarkSettingsForm(initial=initial)
+        if locked:
+            watermark_form.lock()
+
+        values = {field: watermark_form[field].value() for field in watermark.SETTING_FIELDS}
+        try:
+            opacity = int(values['watermark_opacity'])
+        except (TypeError, ValueError):
+            opacity = None
+        preset = watermark.matching_preset(
+            values['watermark_placement'], values['watermark_density'],
+            values['watermark_text_size'], opacity,
+        )
+        clients = {
+            str(r.pk): r.user.get_full_name() or r.user.phone_number or r.user.email
+            for r in upload_form.fields['reservation'].queryset
+        }
+        return {
+            'watermark_form': watermark_form,
+            'watermark_locked': locked,
+            'watermark_preset': preset,
+            'watermark_data': {
+                'presets': watermark.PRESETS,
+                'textSizeScale': watermark.TEXT_SIZE_SCALE,
+                'densitySpacing': {key: list(gaps) for key, gaps in watermark.DENSITY_SPACING.items()},
+                'centerScale': watermark.CENTER_SCALE,
+                'cornerScale': watermark.CORNER_SCALE,
+                'defaults': self._initial_watermark_settings(),
+                'drafts': drafts,
+                'clients': clients,
+            },
+        }
 
     def get(self, request, *args, **kwargs):
         self._load_scope()
         return super().get(request, *args, **kwargs)
 
-    def _invalid(self, upload_form, label_formset):
+    def _invalid(self, upload_form, label_formset, watermark_form=None):
         extra = {'label_formset': label_formset} if self.uses_labels else {}
+        if watermark_form is not None:
+            extra['watermark_form'] = watermark_form
         return self.render_to_response(self.get_context_data(upload_form=upload_form, **extra))
 
     # ── Chunked upload: create -> chunk* -> publish ──────────────────
@@ -576,14 +630,18 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             return None, self._error(_('Изберете валидна резервация.'))
 
         reservation = upload_form.cleaned_data['reservation']
-        gallery = Gallery.objects.filter(
-            gallery_type=self.gallery_type, draft_reservation=reservation,
-            published_at__isnull=True,
-        ).first()
+        gallery = self._draft_for(reservation)
+        settings_form = self._submitted_watermark_settings(request, gallery)
+        if settings_form is not None and not settings_form.is_valid():
+            return None, self._error(_('Невалидни настройки на водния знак.'))
+        if settings_form is not None and gallery is not None:
+            for field, value in settings_form.cleaned_data.items():
+                setattr(gallery, field, value)
+            gallery.save(update_fields=list(settings_form.cleaned_data))
         if gallery is None:
             gallery = Gallery.objects.create(
                 gallery_type=self.gallery_type, draft_reservation=reservation,
-                **self._initial_watermark_settings(),
+                **(settings_form.cleaned_data if settings_form is not None else {}),
             )
             if self.uses_labels:
                 _create_photo_labels(gallery, label_formset)
@@ -595,6 +653,26 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             gallery.photo_labels.all().delete()
             _create_photo_labels(gallery, label_formset)
         return gallery, None
+
+    def _draft_for(self, reservation):
+        return Gallery.objects.filter(
+            gallery_type=self.gallery_type, draft_reservation=reservation,
+            published_at__isnull=True,
+        ).first()
+
+    def _submitted_watermark_settings(self, request, gallery):
+        """The bound Watermark Settings form for a create, or None when the
+        settings are not taken from the page: a final upload, or a draft whose
+        Images were already watermarked with its stored settings. A field the
+        request leaves out keeps the draft's value, or the studio default for
+        a new draft."""
+        if not self.uses_watermark_settings:
+            return None
+        if gallery is not None and gallery.images.exists():
+            return None
+        base = watermark.settings_of(gallery) if gallery else self._initial_watermark_settings()
+        base.update({field: request.POST[field] for field in watermark.SETTING_FIELDS if field in request.POST})
+        return WatermarkSettingsForm(base)
 
     def _initial_watermark_settings(self):
         """A proofing draft starts from the studio's defaults as they are now;
@@ -724,10 +802,15 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
         label_formset = ProofingLabelFormSet(request.POST, prefix='labels') if self.uses_labels else None
         if not upload_form.is_valid() or (self.uses_labels and not label_formset.is_valid()):
             return self._invalid(upload_form, label_formset)
+        settings_form = self._submitted_watermark_settings(
+            request, self._draft_for(upload_form.cleaned_data['reservation']),
+        )
+        if settings_form is not None and not settings_form.is_valid():
+            return self._invalid(upload_form, label_formset, settings_form)
 
         gallery, error = self._create_draft(request)
         if error:
-            return self._invalid(upload_form, label_formset)
+            return self._invalid(upload_form, label_formset, settings_form)
         # _create_draft may have handed back a draft built up by earlier
         # chunked sessions, which must survive anything that goes wrong here.
         had_earlier_work = gallery.images.exists()
@@ -781,6 +864,7 @@ class ProofingGalleryUploadView(GalleryUploadBaseView):
     reservation_field = 'gallery'
     page_title = _lazy('Качване на галерия за преглед')
     uses_labels = True
+    uses_watermark_settings = True
 
     def _eligible_reservations(self):
         return Reservation.objects.filter(gallery__isnull=True, date__lte=timezone.localdate())
