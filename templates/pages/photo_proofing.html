@@ -2,7 +2,7 @@
 {% load i18n l10n %}
 
 {% block content %}
-<section class="proof-page">
+<section class="proof-page{% if site_config.block_image_saving %} is-save-blocked{% endif %}">
   {% csrf_token %}
 
   {% if is_preview %}
@@ -61,7 +61,7 @@
          role="gridcell">
       <div class="proof-tile-frame">
         <div class="proof-photo-wrap">
-          <img src="{{ photo.url }}" alt="{{ photo.alt }}" class="proof-tile-img" draggable="false" loading="lazy">
+          <img src="{{ photo.url }}" alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} loading="lazy">
           <button type="button" class="proof-compare-btn" aria-pressed="false" aria-label="{% trans 'Добави за сравнение' %}"{% if is_finalized %} disabled{% endif %}>
             <i class="far fa-clone" aria-hidden="true"></i>
             <span class="proof-compare-badge"></span>
@@ -169,7 +169,7 @@
     </div>
     <div class="proof-viewer-stage" id="proof-viewer-stage">
       <div class="proof-viewer-frame" id="proof-viewer-frame">
-        <img id="proof-viewer-img" class="proof-viewer-img" src="" alt="" draggable="false">
+        <img id="proof-viewer-img" class="proof-viewer-img" src="" alt=""{% if site_config.block_image_saving %} draggable="false"{% endif %}>
       </div>
       <button type="button" class="proof-viewer-nav proof-viewer-prev" id="proof-viewer-prev" aria-label="{% trans 'Предишна снимка' %}">&lsaquo;</button>
       <button type="button" class="proof-viewer-nav proof-viewer-next" id="proof-viewer-next" aria-label="{% trans 'Следваща снимка' %}">&rsaquo;</button>
@@ -205,7 +205,7 @@
       <button type="button" class="proof-drawer-close" id="proof-drawer-close" aria-label="{% trans 'Затвори' %}">&times;</button>
     </div>
     <div class="proof-drawer-body">
-      <img id="proof-drawer-thumb" class="proof-drawer-thumb" src="" alt="" draggable="false">
+      <img id="proof-drawer-thumb" class="proof-drawer-thumb" src="" alt=""{% if site_config.block_image_saving %} draggable="false"{% endif %}>
       <label for="proof-drawer-textarea">{% trans "Какво искате да промените или запазите на този кадър?" %}</label>
       <textarea id="proof-drawer-textarea" rows="5" placeholder="{% trans 'Напр. изрежете отдясно, по-топъл тон...' %}"></textarea>
     </div>
@@ -236,13 +236,21 @@
       .catch(() => ({ ok: false, data: { error: "{% trans 'Възникна грешка. Опитайте отново.' %}" } }));
   }
 
-  // No context menu anywhere on the proofing page ("Save image as…", "Open
-  // image in new tab"), except in the note field, where it carries
-  // spell-check and paste. A deterrent only; the real protection is the
-  // watermarked, downscaled derivative.
-  document.addEventListener('contextmenu', (e) => {
-    if (!e.target.closest('textarea')) e.preventDefault();
-  });
+  // SiteConfiguration.block_image_saving: no context menu anywhere on the
+  // proofing page ("Save image as…", "Open image in new tab"), except in the
+  // note field, where it carries spell-check and paste, and no dragging a
+  // photo out. The iOS long-press sheet is blocked in CSS (.is-save-blocked).
+  // A deterrent only; the real protection is the watermarked, downscaled
+  // derivative. Off: the browser behaves normally.
+  const blockSaving = {{ site_config.block_image_saving|yesno:"true,false" }};
+  if (blockSaving) {
+    document.addEventListener('contextmenu', (e) => {
+      if (!e.target.closest('textarea')) e.preventDefault();
+    });
+    document.addEventListener('dragstart', (e) => {
+      if (e.target instanceof HTMLImageElement) e.preventDefault();
+    });
+  }
 
   const grid = document.getElementById('proof-grid');
   if (!grid) return;
@@ -422,8 +430,6 @@
     const photoWrap = tile.querySelector('.proof-photo-wrap');
 
     photoWrap.addEventListener('click', () => openViewerOn(tile));
-    photoWrap.addEventListener('contextmenu', (e) => e.preventDefault());
-    photoWrap.querySelector('img').addEventListener('dragstart', (e) => e.preventDefault());
 
     markBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMark(tile); });
     compareBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleCompare(tile); });
@@ -447,9 +453,7 @@
       const paneImg = document.createElement('img');
       paneImg.src = img.src;
       paneImg.alt = img.alt;
-      paneImg.draggable = false;
-      pane.addEventListener('contextmenu', (e) => e.preventDefault());
-      pane.addEventListener('dragstart', (e) => e.preventDefault());
+      if (blockSaving) paneImg.draggable = false;
       const footer = document.createElement('div');
       footer.className = 'proof-compare-pane-footer';
       footer.textContent = tile.dataset.caption;
@@ -739,7 +743,6 @@
     toggleCompare(tile);
     renderViewer();
   });
-  viewerImg.addEventListener('dragstart', (e) => e.preventDefault());
 
   // ── Photo Viewer touch gestures ──
   // A horizontal swipe steps to the previous/next photo; a double-tap marks.
