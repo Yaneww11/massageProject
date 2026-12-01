@@ -7,13 +7,16 @@ from PIL import Image as PILImage, ImageOps
 from django.core.files.base import ContentFile
 from django.db import models, transaction
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
-from django.core.validators import MaxLengthValidator, RegexValidator
+from django.core.validators import (
+    MaxLengthValidator, MaxValueValidator, MinValueValidator, RegexValidator,
+)
 from django.db.models import JSONField
 from django.utils import timezone
 from django.utils.html import strip_tags
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
 
+from massageProject.main_app import watermark
 from massageProject.main_app.theme import COLOR_PRESETS
 
 class ServiceGroup(models.Model):
@@ -899,6 +902,69 @@ class Gallery(models.Model):
         null=True, blank=True, verbose_name=_('Публикувана на'),
     )
 
+    # Watermark Settings (CONTEXT.md). Copied from the studio defaults when a
+    # proofing Draft Gallery is created, then fixed once it has its first
+    # Image: the stored Images were watermarked with them (ADR 0007).
+    watermark_placement = models.CharField(
+        max_length=10, choices=watermark.PLACEMENT_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['placement'],
+        verbose_name=_('Воден знак: разположение'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: къде стои водният знак върху снимките, '
+            'които клиентът вижда при прегледа. Не може да се променя, след като в '
+            'галерията има качени снимки.'
+        ),
+    )
+    watermark_density = models.CharField(
+        max_length=10, choices=watermark.DENSITY_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['density'],
+        verbose_name=_('Воден знак: гъстота'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко често се повтаря водният знак, '
+            'когато е "По цялата снимка". Не може да се променя, след като в галерията '
+            'има качени снимки.'
+        ),
+    )
+    watermark_text_size = models.CharField(
+        max_length=10, choices=watermark.TEXT_SIZE_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['text_size'],
+        verbose_name=_('Воден знак: размер на текста'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко голям е текстът на водния знак. '
+            'Не може да се променя, след като в галерията има качени снимки.'
+        ),
+    )
+    watermark_opacity = models.PositiveSmallIntegerField(
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['opacity'],
+        validators=[
+            MinValueValidator(watermark.OPACITY_MIN), MaxValueValidator(watermark.OPACITY_MAX),
+        ],
+        verbose_name=_('Воден знак: плътност (%)'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко ясно се вижда водният знак — от '
+            '10 (едва се вижда) до 60 (силно изпъква). Не може да се променя, след като '
+            'в галерията има качени снимки.'
+        ),
+    )
+    watermark_max_size = models.PositiveSmallIntegerField(
+        choices=watermark.MAX_SIZE_CHOICES, default=watermark.DEFAULT_MAX_SIZE,
+        verbose_name=_('Най-голям размер за клиента'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: най-голямата дължина на страната (в '
+            'пиксели), с която клиентът вижда снимките при прегледа. Не може да се '
+            'променя, след като в галерията има качени снимки.'
+        ),
+    )
+    watermark_extra_text = models.CharField(
+        max_length=watermark.EXTRA_TEXT_MAX_LENGTH, blank=True,
+        verbose_name=_('Воден знак: допълнителен текст'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: кратък текст (до 40 знака), изписан '
+            'след името на клиента във водния знак. Не може да се променя, след като в '
+            'галерията има качени снимки.'
+        ),
+    )
+
     class Meta:
         ordering = ['order']
         verbose_name = _('Галерия')
@@ -915,6 +981,23 @@ class Gallery(models.Model):
                 })
         if self.gallery_type == self.TYPE_ALBUM and not self.title:
             raise ValidationError({'title': _('Заглавието е задължително за галерии от тип "Албум".')})
+        self._validate_watermark_settings_locked()
+
+    def _validate_watermark_settings_locked(self):
+        if not self.pk or not self.images.exists():
+            return
+        stored = Gallery.objects.filter(pk=self.pk).values(*watermark.SETTING_FIELDS).first()
+        if stored is None:
+            return
+        message = _(
+            'Настройките на водния знак не могат да се променят, след като в галерията има '
+            'снимки. Изтрийте снимките и ги качете отново.'
+        )
+        changed = {
+            field: message for field, value in stored.items() if getattr(self, field) != value
+        }
+        if changed:
+            raise ValidationError(changed)
 
     def __str__(self):
         if self.gallery_type == self.TYPE_HOMEPAGE and hasattr(self, 'home_page'):
@@ -1490,6 +1573,78 @@ class SiteConfiguration(models.Model):
     google_login_enabled = models.BooleanField(
         default=True, verbose_name=_('Вход с Google активен'),
         help_text=_('Когато е изключено, скрива опцията "Вход с Google" в модала за вход.'),
+    )
+
+    watermark_placement = models.CharField(
+        max_length=10, choices=watermark.PLACEMENT_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['placement'],
+        verbose_name=_('Воден знак: разположение'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: къде стои '
+            'водният знак върху снимките, които клиентът вижда при прегледа. Може да се '
+            'промени за отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_density = models.CharField(
+        max_length=10, choices=watermark.DENSITY_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['density'],
+        verbose_name=_('Воден знак: гъстота'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко често се '
+            'повтаря водният знак, когато е "По цялата снимка". Може да се промени за '
+            'отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_text_size = models.CharField(
+        max_length=10, choices=watermark.TEXT_SIZE_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['text_size'],
+        verbose_name=_('Воден знак: размер на текста'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко голям е '
+            'текстът на водния знак върху снимките, които клиентът вижда при прегледа. '
+            'Може да се промени за отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_opacity = models.PositiveSmallIntegerField(
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['opacity'],
+        validators=[
+            MinValueValidator(watermark.OPACITY_MIN), MaxValueValidator(watermark.OPACITY_MAX),
+        ],
+        verbose_name=_('Воден знак: плътност (%)'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко ясно се '
+            'вижда водният знак върху снимките при прегледа — от 10 (едва се вижда) до '
+            '60 (силно изпъква). Може да се промени за отделна галерия на страницата за '
+            'качване на снимки.'
+        ),
+    )
+    watermark_max_size = models.PositiveSmallIntegerField(
+        choices=watermark.MAX_SIZE_CHOICES, default=watermark.DEFAULT_MAX_SIZE,
+        verbose_name=_('Най-голям размер за клиента'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: най-голямата '
+            'дължина на страната (в пиксели), с която клиентът вижда снимките при '
+            'прегледа. Може да се промени за отделна галерия на страницата за качване '
+            'на снимки.'
+        ),
+    )
+    watermark_extra_text = models.CharField(
+        max_length=watermark.EXTRA_TEXT_MAX_LENGTH, blank=True,
+        verbose_name=_('Воден знак: допълнителен текст'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: кратък текст '
+            '(до 40 знака, напр. името на студиото), изписан след името на клиента във '
+            'водния знак. Може да се промени за отделна галерия на страницата за '
+            'качване на снимки. Ако е празно, се изписва само името на клиента.'
+        ),
+    )
+    block_image_saving = models.BooleanField(
+        default=True, verbose_name=_('Блокирай десен бутон и запазване'),
+        help_text=_(
+            'Когато е включено, клиентът не може да отвори менюто с десен бутон, да '
+            'издърпа или да запази с продължително натискане снимките при прегледа на '
+            'снимки. Това затруднява копирането, но не може да спре снимка на екрана.'
+        ),
     )
 
     class Meta:

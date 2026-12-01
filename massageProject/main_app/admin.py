@@ -439,6 +439,11 @@ class SiteConfigurationAdmin(ModelAdmin, TabbedTranslationAdmin):
             'specialist_singular', 'specialist_plural',
         )}),
         (_('Функционалности'), {'fields': ('booking_enabled', 'comments_enabled', 'google_login_enabled')}),
+        (_('Воден знак при преглед на снимки'), {'fields': (
+            'watermark_placement', 'watermark_density', 'watermark_text_size',
+            'watermark_opacity', 'watermark_max_size', 'watermark_extra_text',
+        )}),
+        (_('Защита на снимките'), {'fields': ('block_image_saving',)}),
         (_('Имейли'), {'fields': ('email_logo', 'email_reply_to', 'email_signature')}),
     )
 
