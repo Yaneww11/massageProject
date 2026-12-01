@@ -4,6 +4,7 @@ import os
 from io import BytesIO
 
 from PIL import Image as PILImage
+from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
@@ -135,19 +136,18 @@ class AddProofingImagesWatermarkTest(ChunkedUploadTestBase):
         self.assertTrue(_is_watermarked(image.image.path))
 
     def test_the_client_is_served_the_stored_copy_not_a_second_watermark(self):
-        from massageProject.main_app.views import _proof_image_token
         self.client.post(
             reverse('add_proofing_images', args=[self.reservation.pk]),
             {'images': [make_uploaded_jpeg('late.jpg')]},
         )
         image = self.gallery.images.get()
         self.client.force_login(self.client_user)
-        response = self.client.get(
-            reverse('photo_proofing_image', args=[_proof_image_token(image.pk, self.client_user.pk)]),
+        response = self.client.get(reverse('photo_proofing'))
+        self.assertContains(response, f'data-full="{default_storage.url(image.image.name)}"')
+        self.assertEqual(
+            _stored_files(self.tmp_media),
+            {f'{image.image.name}', f'{image.thumbnail.name}'},
         )
-        self.assertEqual(response.status_code, 302)
-        self.assertTrue(response.url.endswith(image.image.name), response.url)
-        self.assertFalse(os.path.exists(os.path.join(self.tmp_media, 'proof_derivatives')))
 
 
 class HomepageUploadUnchangedTest(ChunkedUploadTestBase):

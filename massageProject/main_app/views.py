@@ -1,4 +1,3 @@
-import hashlib
 import logging
 import os
 import zipfile
@@ -13,12 +12,9 @@ from django.utils.cache import add_never_cache_headers, patch_vary_headers
 from django.views.generic import TemplateView, ListView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
-from django.core import signing
 from django.core.exceptions import PermissionDenied
-from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
-from django.http.request import validate_host
 from django.utils import timezone
 from django.utils.translation import gettext as _, gettext_lazy as _lazy
 from datetime import datetime, timedelta, timezone as dt_timezone
@@ -41,7 +37,7 @@ from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
     Gallery, Image, ImageProof, PhotoLabel, SiteConfiguration, TimeOff
 from massageProject.main_app import watermark
-from massageProject.main_app.proof_derivative import STANDARD_SETTINGS, client_identity, render_proof_derivative
+from massageProject.main_app.proof_derivative import client_identity
 
 logger = logging.getLogger(__name__)
 
@@ -1024,15 +1020,6 @@ class MarkedPhotosView(PhotographerModeMixin, LoginRequiredMixin, TemplateView):
 
 
 @login_required
-def serve_marked_photo_image(request, reservation_id, image_id):
-    if not settings.IS_PHOTOGRAPHER_WEBSITE:
-        raise Http404
-    reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    image = get_object_or_404(_marked_images_queryset(reservation), pk=image_id)
-    return FileResponse(image.image.open('rb'))
-
-
-@login_required
 def download_marked_photo(request, reservation_id, image_id):
     if not settings.IS_PHOTOGRAPHER_WEBSITE:
         raise Http404
@@ -1344,41 +1331,6 @@ def _get_owned_proofing_image(request, image_id):
     return image, reservation
 
 
-PROOF_IMAGE_SALT = 'photo_proofing_image'
-PROOF_IMAGE_MAX_AGE = 60 * 60 * 6  # 6 hours — one browsing session's worth
-
-
-def _proof_image_token(image_id, user_id):
-    return signing.dumps({'image_id': image_id, 'user_id': user_id}, salt=PROOF_IMAGE_SALT)
-
-
-# Bump when the watermark changes: derivatives are cached by path, so a new
-# version is what makes every client get a freshly watermarked copy. Older
-# files stay in the image's folder and are evicted with it (signals.py).
-
-PROOF_DERIVATIVE_VERSION = 4
-
-
-def _proof_derivative_path(image_id, user_id):
-    digest = hashlib.sha256(f'{image_id}:{user_id}:{settings.SECRET_KEY}'.encode()).hexdigest()[:32]
-    return f'proof_derivatives/{image_id}/{digest}-v{PROOF_DERIVATIVE_VERSION}.webp'
-
-
-def _generate_proof_derivative(image, user, watermark_identifier):
-    if image.thumbnail:
-        # Watermarked at upload (ADR 0007): the stored file is already the
-        # Proof Derivative, and watermarking it again would double the text.
-        return image.image.name
-    path = _proof_derivative_path(image.pk, user.pk)
-    if default_storage.exists(path):
-        return path
-
-    with image.image.open('rb') as source:
-        derivative = render_proof_derivative(source, watermark_identifier, STANDARD_SETTINGS)
-    default_storage.save(path, ContentFile(derivative.viewer))
-    return path
-
-
 PROOF_URL_BLOCK_SECONDS = 6 * 60 * 60
 
 
@@ -1413,27 +1365,6 @@ def _signed_proof_url(path):
 
 
 _warned_unsigned_proof_urls = False
-
-
-@login_required
-def serve_proof_image(request, token):
-    try:
-        data = signing.loads(token, salt=PROOF_IMAGE_SALT, max_age=PROOF_IMAGE_MAX_AGE)
-    except signing.BadSignature:
-        raise PermissionDenied
-
-    if data['user_id'] != request.user.id:
-        raise PermissionDenied
-
-    referer = request.META.get('HTTP_REFERER')
-    if referer:
-        referer_host = referer.split('//', 1)[-1].split('/', 1)[0].split(':', 1)[0].lower()
-        if not validate_host(referer_host, settings.ALLOWED_HOSTS):
-            raise PermissionDenied
-
-    image, reservation = _get_owned_proofing_image(request, data['image_id'])
-    path = _generate_proof_derivative(image, request.user, _proof_watermark_identifier(request.user, reservation))
-    return redirect(_signed_proof_url(path))
 
 
 def _reject_if_finalized(reservation):
@@ -1567,19 +1498,6 @@ class ClientPreviewView(PhotographerModeMixin, LoginRequiredMixin, TemplateView)
         context.update(_photo_proofing_context(self.request, reservation))
         context['is_preview'] = True
         return context
-
-
-@login_required
-def serve_client_preview_image(request, reservation_id, image_id):
-    """The client's own Proof Derivative (same file, same watermark), served
-    to the specialist/staff opening Client Preview."""
-    if not settings.IS_PHOTOGRAPHER_WEBSITE:
-        raise Http404
-    reservation = _get_client_preview_reservation(request, reservation_id)
-    image = get_object_or_404(Image, pk=image_id, gallery_id=reservation.gallery_id)
-    client = reservation.user
-    path = _generate_proof_derivative(image, client, _proof_watermark_identifier(client, reservation))
-    return redirect(_signed_proof_url(path))
 
 
 @login_required

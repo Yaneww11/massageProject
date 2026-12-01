@@ -1,10 +1,8 @@
-from django.core.files.storage import default_storage
 from django.test import override_settings
 from django.urls import reverse
 
-from massageProject.main_app.models import Gallery, Image, ImageProof, Reservation
+from massageProject.main_app.models import Image, ImageProof, Reservation
 from massageProject.main_app.tests.proofing.test_marked_photos import MarkedPhotosTestBase
-from massageProject.main_app.views import _proof_derivative_path
 
 
 class ClientPreviewTestBase(MarkedPhotosTestBase):
@@ -90,33 +88,6 @@ class ClientPreviewRendersLikeClientPageTest(ClientPreviewTestBase):
         response = self.client.get(self.preview_url)
         self.assertContains(response, 'id="proof-viewer-mark" aria-pressed="false" disabled>')
         self.assertContains(response, f'class="proof-viewer-chip" data-label="{self.label.pk}" disabled>')
-
-
-class ClientPreviewImageTest(ClientPreviewTestBase):
-    def test_serves_the_clients_own_proof_derivative(self):
-        self.client.force_login(self.specialist_user)
-        response = self.client.get(
-            reverse('client_preview_image', args=[self.reservation.pk, self.unmarked_image.pk]),
-        )
-        self.assertEqual(response.status_code, 302)
-        client_path = _proof_derivative_path(self.unmarked_image.pk, self.client_user.pk)
-        self.assertTrue(default_storage.exists(client_path))
-        specialist_path = _proof_derivative_path(self.unmarked_image.pk, self.specialist_user.pk)
-        self.assertFalse(default_storage.exists(specialist_path))
-
-    def test_image_from_another_gallery_is_404(self):
-        other_gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
-        stray = Image.objects.create(gallery=other_gallery, order=0, image='gallery/photos/stray.webp')
-        self.client.force_login(self.specialist_user)
-        response = self.client.get(reverse('client_preview_image', args=[self.reservation.pk, stray.pk]))
-        self.assertEqual(response.status_code, 404)
-
-    def test_other_specialist_is_forbidden(self):
-        self.client.force_login(self.other_specialist_user)
-        response = self.client.get(
-            reverse('client_preview_image', args=[self.reservation.pk, self.marked_image.pk]),
-        )
-        self.assertEqual(response.status_code, 403)
 
 
 class ClientPreviewCannotChangeProofsTest(ClientPreviewTestBase):

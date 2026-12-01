@@ -9,7 +9,6 @@ from django.core.management import call_command
 
 from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -130,13 +129,6 @@ class PurgeUnmarkedProofsTest(BucketLayoutBase):
         self.reservation.purge_finalized_proofs()
         self.assertFalse(default_storage.exists(unmarked_name))
         self.assertTrue(default_storage.exists(marked_name))
-
-    def test_purge_evicts_the_kept_photos_proof_derivatives(self):
-        derivative = f'proof_derivatives/{self.marked.pk}/abc.jpg'
-        default_storage.save(derivative, SimpleUploadedFile('d.jpg', b'x'))
-        self.reservation.purge_finalized_proofs()
-        self.assertFalse(default_storage.exists(derivative))
-        self.assertTrue(default_storage.exists(self.marked.image.name))
 
     def test_purge_is_idempotent(self):
         self.reservation.purge_finalized_proofs()

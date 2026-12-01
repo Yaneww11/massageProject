@@ -190,39 +190,9 @@ class MarksFinalizedEmailTest(MarkedPhotosTestBase):
 
 
 class MarkedPhotoImageTest(MarkedPhotosTestBase):
-    """The Marked Photos grid and the download paths all stream the stored
-    original; no second copy of the photo is kept anywhere."""
+    """The download paths stream the stored file at full size."""
 
     MAX_DIMENSION = 400
-
-    def _thumb_response(self):
-        self.client.force_login(self.specialist_user)
-        return self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.marked_image.pk])
-        )
-
-    def test_grid_serves_the_stored_original_without_saving_a_copy(self):
-        from django.core.files.storage import default_storage
-
-        response = self._thumb_response()
-        self.assertEqual(response.status_code, 200)
-        with self.marked_image.image.open('rb') as source:
-            self.assertEqual(b''.join(response.streaming_content), source.read())
-        self.assertFalse(default_storage.exists(f'marked_thumbnails/{self.marked_image.pk}.webp'))
-
-    def test_ownership_is_still_enforced_on_the_thumbnail(self):
-        self.client.force_login(self.other_specialist_user)
-        response = self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.marked_image.pk])
-        )
-        self.assertEqual(response.status_code, 403)
-
-    def test_unmarked_image_has_no_thumbnail(self):
-        self.client.force_login(self.specialist_user)
-        response = self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.unmarked_image.pk])
-        )
-        self.assertEqual(response.status_code, 404)
 
     def test_individual_download_still_returns_the_full_size_original(self):
         self.client.force_login(self.specialist_user)

@@ -616,25 +616,17 @@ class Reservation(models.Model):
 
     def purge_finalized_proofs(self):
         """Drop the frames the client did not keep, so the reservation's bucket
-        folder is left holding only their choice, and evict the watermarked
-        proof derivatives of the ones they kept — once review is finalised
-        nobody views them. Deleting the unmarked rows is what clears their
-        storage: the pre_delete receivers in signals.py remove each original
-        and its cached derivatives. Idempotent — a second run finds nothing
-        left to delete. Returns the number of rows removed.
+        folder is left holding only their choice. Deleting the unmarked rows is
+        what clears their storage: the pre_delete receivers in signals.py remove
+        each stored file. Idempotent — a second run finds nothing left to
+        delete. Returns the number of rows removed.
 
         Note this is one-way: unlock_proofing() still reopens the review, but
-        only over the photos that survived (their derivatives are regenerated
-        on first view).
+        only over the photos that survived.
         """
-        from massageProject.main_app.signals import _delete_image_derivatives
-
         unmarked = self._unmarked_proofs()
         _total, per_model = unmarked.delete()
         deleted = per_model.get(Image._meta.label, 0)
-        if self.gallery_id:
-            for image in Image.objects.filter(gallery_id=self.gallery_id).only('pk'):
-                _delete_image_derivatives(image)
         purged_at = timezone.now()
         Reservation.all_objects.filter(pk=self.pk).update(proofs_purged_at=purged_at)
         self.proofs_purged_at = purged_at

@@ -281,175 +281,16 @@ class ProofingEndpointsTest(ProofingModelsBase):
         self.assertTrue(Reservation.objects.get(pk=self.reservation.pk).is_proofing_finalized)
 
 
-import shutil
-import tempfile
-import time
-from io import BytesIO
 from unittest import mock
 
-from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
-from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import override_settings
-from PIL import Image as PILImage
+from django.test import SimpleTestCase
 
 
-def _make_test_jpeg_bytes():
-    buffer = BytesIO()
-    PILImage.new('RGB', (400, 300), color=(120, 160, 200)).save(buffer, format='JPEG')
-    buffer.seek(0)
-    return buffer.read()
-
-
-class ProofImageServingViewTest(ProofingModelsBase):
-    def setUp(self):
-        super().setUp()
-        self.tmp_media = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.tmp_media, ignore_errors=True)
-        self.storage_override = override_settings(STORAGES={
-            'default': {
-                'BACKEND': 'django.core.files.storage.FileSystemStorage',
-                'OPTIONS': {'location': self.tmp_media, 'base_url': '/media/'},
-            },
-            'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
-        })
-        self.storage_override.enable()
-        self.addCleanup(self.storage_override.disable)
-        self.image.image.save('real.jpg', SimpleUploadedFile('real.jpg', _make_test_jpeg_bytes()), save=True)
-        self.client = Client()
-        self.client.force_login(self.user)
-
-    def _token(self, image_id=None, user_id=None):
-        from massageProject.main_app.views import _proof_image_token
-        return _proof_image_token(image_id or self.image.pk, user_id or self.user.pk)
-
-    def test_valid_token_redirects_to_derivative(self):
-        from massageProject.main_app.views import _proof_derivative_path
-        response = self.client.get(reverse('photo_proofing_image', args=[self._token()]))
-        self.assertEqual(response.status_code, 302)
-        self.assertTrue(default_storage.exists(_proof_derivative_path(self.image.pk, self.user.pk)))
-
-    def test_derivative_is_only_generated_once(self):
-        from massageProject.main_app.views import _proof_derivative_path
-        url = reverse('photo_proofing_image', args=[self._token()])
-        self.client.get(url)
-        path = _proof_derivative_path(self.image.pk, self.user.pk)
-        first_mtime = default_storage.get_modified_time(path)
-        self.client.get(url)
-        second_mtime = default_storage.get_modified_time(path)
-        self.assertEqual(first_mtime, second_mtime)
-
-    def test_derivative_is_stored_under_the_versioned_path(self):
-        from massageProject.main_app.views import PROOF_DERIVATIVE_VERSION
-        response = self.client.get(reverse('photo_proofing_image', args=[self._token()]))
-        _, files = default_storage.listdir(f'proof_derivatives/{self.image.pk}')
-        self.assertEqual(len(files), 1)
-        self.assertRegex(files[0], rf'^[0-9a-f]{{32}}-v{PROOF_DERIVATIVE_VERSION}\.webp$')
-        self.assertTrue(response.url.endswith(files[0]))
-
-    def test_pre_version_derivative_is_not_served(self):
-        from massageProject.main_app.views import PROOF_DERIVATIVE_VERSION, _proof_derivative_path
-        current = _proof_derivative_path(self.image.pk, self.user.pk)
-        stale = current.replace(f'-v{PROOF_DERIVATIVE_VERSION}', '')
-        default_storage.save(stale, ContentFile(b'old watermark'))
-        response = self.client.get(reverse('photo_proofing_image', args=[self._token()]))
-        self.assertTrue(default_storage.exists(current))
-        self.assertTrue(response.url.endswith(current))
-
-    def test_long_client_identifier_yields_a_full_size_webp(self):
-        self.user.first_name = 'Александра-Мария' * 3
-        self.user.last_name = 'Константинова-Христова' * 2
-        self.user.save()
-        self.client.get(reverse('photo_proofing_image', args=[self._token()]))
-        _, files = default_storage.listdir(f'proof_derivatives/{self.image.pk}')
-        with default_storage.open(f'proof_derivatives/{self.image.pk}/{files[0]}', 'rb') as derivative:
-            served = PILImage.open(derivative)
-            served.load()
-        self.assertEqual(served.format, 'WEBP')
-        self.assertEqual(served.size, (400, 300))
-
+class WatermarkFontSizeTest(SimpleTestCase):
     def test_landscape_and_portrait_get_the_same_watermark_size(self):
         from massageProject.main_app.proof_derivative import watermark_font_size as _watermark_font_size
         self.assertEqual(_watermark_font_size(1600, 1067), _watermark_font_size(1067, 1600))
         self.assertEqual(_watermark_font_size(1600, 1067), 26)
-
-    def test_expired_token_is_rejected(self):
-        from massageProject.main_app.views import PROOF_IMAGE_MAX_AGE
-        token = self._token()
-        future = time.time() + PROOF_IMAGE_MAX_AGE + 1
-        with mock.patch('time.time', return_value=future):
-            response = self.client.get(reverse('photo_proofing_image', args=[token]))
-        self.assertEqual(response.status_code, 403)
-
-    def test_tampered_token_is_rejected(self):
-        response = self.client.get(reverse('photo_proofing_image', args=[self._token() + 'x']))
-        self.assertEqual(response.status_code, 403)
-
-    def test_token_for_a_different_user_is_rejected(self):
-        token = self._token(user_id=self._make_other_user().pk)
-        response = self.client.get(reverse('photo_proofing_image', args=[token]))
-        self.assertEqual(response.status_code, 403)
-
-    def test_token_for_image_owned_by_another_user_is_rejected(self):
-        other_user = self._make_other_user()
-        other_gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
-        other_image = Image.objects.create(
-            gallery=other_gallery, order=0, alt_text='Other photo', image='gallery/other.jpg',
-        )
-        Reservation.objects.create(
-            user=other_user, service=self.service, specialist=self.specialist,
-            date=self.future_monday, time=time_cls(11, 0), gallery=other_gallery,
-        )
-        # Token is validly signed for self.user (the logged-in requester), but points at an
-        # image that belongs to a different user's reservation.
-        token = self._token(image_id=other_image.pk, user_id=self.user.pk)
-        response = self.client.get(reverse('photo_proofing_image', args=[token]))
-        self.assertEqual(response.status_code, 404)
-
-    def _make_other_user(self):
-        return CustomUser.objects.create_user(
-            phone_number='0888111114', email='third@example.com', password='pass12345',
-        )
-
-    def test_cross_origin_referer_is_rejected(self):
-        response = self.client.get(
-            reverse('photo_proofing_image', args=[self._token()]),
-            HTTP_REFERER='https://evil-example.com/steal',
-        )
-        self.assertEqual(response.status_code, 403)
-
-    def test_missing_referer_is_allowed(self):
-        response = self.client.get(reverse('photo_proofing_image', args=[self._token()]))
-        self.assertEqual(response.status_code, 302)
-
-    def test_matching_referer_is_allowed(self):
-        response = self.client.get(
-            reverse('photo_proofing_image', args=[self._token()]),
-            HTTP_REFERER='http://testserver/profile/photos/',
-        )
-        self.assertEqual(response.status_code, 302)
-
-
-class DerivativeCacheInvalidationTest(ProofingModelsBase):
-    def setUp(self):
-        super().setUp()
-        self.tmp_media = tempfile.mkdtemp()
-        self.addCleanup(shutil.rmtree, self.tmp_media, ignore_errors=True)
-        self.storage_override = override_settings(STORAGES={
-            'default': {
-                'BACKEND': 'django.core.files.storage.FileSystemStorage',
-                'OPTIONS': {'location': self.tmp_media, 'base_url': '/media/'},
-            },
-            'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
-        })
-        self.storage_override.enable()
-        self.addCleanup(self.storage_override.disable)
-
-    def test_replacing_image_file_clears_its_cached_derivatives(self):
-        stale_path = f'proof_derivatives/{self.image.pk}/{self.user.pk}.jpg'
-        default_storage.save(stale_path, ContentFile(b'stale-bytes'))
-        self.image.image.save('new.jpg', SimpleUploadedFile('new.jpg', _make_test_jpeg_bytes()), save=True)
-        self.assertFalse(default_storage.exists(stale_path))
 
 
 class ProofSignedUrlTest(TestCase):
@@ -466,7 +307,7 @@ class ProofSignedUrlTest(TestCase):
 
         with mock.patch('massageProject.main_app.views.default_storage', backend):
             with self.assertNoLogs('massageProject.main_app.views', level='WARNING'):
-                _signed_proof_url('proof_derivatives/1/abc.jpg')
+                _signed_proof_url('galleries/proofing/1/abc.webp')
 
     def test_falls_back_to_plain_url_for_backends_without_parameters(self):
         """Local dev runs FileSystemStorage, whose url() takes no parameters."""
@@ -479,10 +320,10 @@ class ProofSignedUrlTest(TestCase):
         with mock.patch('massageProject.main_app.views.default_storage', PlainStorage()), \
                 mock.patch('massageProject.main_app.views._warned_unsigned_proof_urls', False):
             with self.assertLogs('massageProject.main_app.views', level='WARNING') as logs:
-                url = _signed_proof_url('proof_derivatives/1/abc.jpg')
+                url = _signed_proof_url('galleries/proofing/1/abc.webp')
                 # A page signs every photo on it; warn once, not per photo.
-                _signed_proof_url('proof_derivatives/1/def.jpg')
-        self.assertEqual(url, '/media/proof_derivatives/1/abc.jpg')
+                _signed_proof_url('galleries/proofing/1/def.webp')
+        self.assertEqual(url, '/media/galleries/proofing/1/abc.webp')
         self.assertEqual(len(logs.records), 1)
 
 

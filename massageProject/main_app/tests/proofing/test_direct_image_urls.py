@@ -103,17 +103,11 @@ class ProofPageImageUrlsTest(ClientPreviewTestBase):
         self.client.force_login(self.specialist_user)
         preview = self.client.get(self.preview_url)
         self.assertEqual(preview.context['photos'], clients)
-        self.assertNotContains(
-            preview, reverse('client_preview_image', args=[self.reservation.pk, self.marked_image.pk]),
-        )
 
     def test_marked_photos_grid_shows_the_stored_thumbnail(self):
         self.client.force_login(self.specialist_user)
         response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
         self.assertContains(response, f'src="{default_storage.url(self.marked_image.thumbnail.name)}"')
-        self.assertNotContains(
-            response, f'src="{reverse("marked_photo_image", args=[self.reservation.pk, self.marked_image.pk])}"',
-        )
 
 
 class ProofPagesWithTiedOrderTest(ProofingModelsBase):
