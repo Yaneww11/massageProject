@@ -1,0 +1,151 @@
+"""Proof Derivatives (CONTEXT.md): the watermarked copies a Proofing Gallery
+stores instead of the original (ADR 0007).
+
+`render_proof_derivative` is the one server-side watermark renderer. The
+browser preview on the proofing upload page mirrors its geometry: font size
+from the shorter side / 40 scaled by text size, brick tiling rotated 30°
+(text running down to the right), white text with a dark outline.
+"""
+import math
+import os
+from dataclasses import dataclass
+from io import BytesIO
+
+from PIL import Image as PILImage, ImageDraw, ImageFont, ImageOps
+
+from massageProject.main_app import watermark
+
+# Bundled, not a system font: shared hosting has no DejaVu and Pillow's
+# built-in fallback font has no Cyrillic, so client names rendered as boxes.
+WATERMARK_FONT_PATH = os.path.join(os.path.dirname(__file__), 'fonts', 'DejaVuSans.ttf')
+
+THUMBNAIL_SIZE = 480
+WEBP_QUALITY = 80
+# Pillow angles are counter-clockwise, so -30 tilts the text down to the right.
+ROTATION_DEGREES = -30
+# Font size of the single centred / corner mark, relative to the tiled one.
+CENTER_SCALE = 2.6
+CORNER_SCALE = 1.1
+# The outline is a little fainter than the fill (80 vs 110 out of 255 in the
+# Standard look), so the text reads on bright and dark areas alike.
+STROKE_ALPHA_RATIO = 80 / 110
+
+
+# The Standard preset at the old fixed 1600 px: the look every proof had
+# before Watermark Settings existed.
+STANDARD_SETTINGS = {
+    **{f'watermark_{key}': value for key, value in watermark.PRESETS[watermark.PRESET_STANDARD].items()},
+    'watermark_max_size': watermark.DEFAULT_MAX_SIZE,
+    'watermark_extra_text': '',
+}
+
+
+@dataclass(frozen=True)
+class ProofDerivative:
+    viewer: bytes      # WebP for the Photo Viewer, fit to the largest client size
+    thumbnail: bytes   # WebP for the grid, THUMBNAIL_SIZE on the longer side
+    size: tuple        # (width, height) of `viewer`
+
+
+def client_identity(client, reservation):
+    """The part of the watermark that names who the proofs were made for."""
+    return f'{client.get_full_name() or client.phone_number or client.email} · #{reservation.pk}'
+
+
+def watermark_font_size(width, height):
+    """Sized off the shorter side, so a landscape frame gets the same text as
+    a portrait one. Sizing off the width made landscape text ~1.5x larger,
+    big enough to cover faces."""
+    return max(min(width, height) // 40, 14)
+
+
+def render_proof_derivative(source, identity, settings):
+    """Resize, watermark and encode one photo.
+
+    `source` is anything Pillow can open (a path or a binary file object).
+    `identity` is the client's identity (see `client_identity`).
+    `settings` maps the Watermark Settings fields (`watermark.SETTING_FIELDS`)
+    to values, as `watermark.settings_of(gallery)` returns them.
+
+    Raises Pillow's errors (OSError, `PIL.UnidentifiedImageError`,
+    `PIL.Image.DecompressionBombError`, ...) for a file it cannot decode.
+    """
+    max_size = settings['watermark_max_size']
+    with PILImage.open(source) as opened:
+        # JPEG only: decode at a reduced scale when the photo is at least
+        # twice the target size, which makes a 24 MP frame several times faster.
+        opened.draft('RGB', (max_size, max_size))
+        image = ImageOps.exif_transpose(opened).convert('RGB')
+    image.thumbnail((max_size, max_size), PILImage.Resampling.LANCZOS)
+
+    text = identity
+    if settings['watermark_extra_text']:
+        text = f"{identity} · {settings['watermark_extra_text']}"
+    viewer = PILImage.alpha_composite(
+        image.convert('RGBA'), _watermark_layer(image.size, text, settings),
+    ).convert('RGB')
+
+    thumbnail = viewer.copy()
+    thumbnail.thumbnail((THUMBNAIL_SIZE, THUMBNAIL_SIZE), PILImage.Resampling.LANCZOS)
+    return ProofDerivative(viewer=_webp(viewer), thumbnail=_webp(thumbnail), size=viewer.size)
+
+
+def _webp(image):
+    buffer = BytesIO()
+    image.save(buffer, format='WEBP', quality=WEBP_QUALITY)
+    return buffer.getvalue()
+
+
+def _font(size):
+    try:
+        return ImageFont.truetype(WATERMARK_FONT_PATH, size=size)
+    except OSError:
+        return ImageFont.load_default(size=size)
+
+
+def _watermark_layer(size, text, settings):
+    """A transparent RGBA layer of `size` holding only the watermark."""
+    width, height = size
+    base = watermark_font_size(width, height) * watermark.TEXT_SIZE_SCALE[settings['watermark_text_size']]
+    alpha = round(255 * settings['watermark_opacity'] / 100)
+    fill = (255, 255, 255, alpha)
+    stroke_fill = (0, 0, 0, round(alpha * STROKE_ALPHA_RATIO))
+    placement = settings['watermark_placement']
+
+    if placement == watermark.PLACEMENT_CORNER:
+        font_size = base * CORNER_SCALE
+        layer = PILImage.new('RGBA', size, (0, 0, 0, 0))
+        _draw(ImageDraw.Draw(layer), (width - font_size, height - font_size), text,
+              _font(font_size), fill, stroke_fill, anchor='rm')
+        return layer
+
+    # Drawn upright on a square around the photo's centre, then rotated and
+    # cropped back, so the rotated text still reaches every corner.
+    radius = math.ceil(math.hypot(width, height) / 2)
+    layer = PILImage.new('RGBA', (radius * 2, radius * 2), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    if placement == watermark.PLACEMENT_CENTER:
+        _draw(draw, (radius, radius), text, _font(base * CENTER_SCALE), fill, stroke_fill, anchor='mm')
+    else:
+        # Spacing follows the text's rendered width, so a long client name
+        # never overprints itself. Rows are staggered (brick pattern) so no
+        # clean diagonal strip is left bare.
+        gap, row_step = watermark.DENSITY_SPACING[settings['watermark_density']]
+        font = _font(base)
+        step_x = draw.textlength(text, font=font) + gap * base
+        step_y = row_step * base
+        for row in range(math.ceil(2 * radius / step_y) + 1):
+            x = -step_x / 2 if row % 2 else 0
+            while x < 2 * radius:
+                _draw(draw, (x, row * step_y), text, font, fill, stroke_fill, anchor='lm')
+                x += step_x
+    layer = layer.rotate(ROTATION_DEGREES, resample=PILImage.Resampling.BICUBIC)
+    left, top = radius - width // 2, radius - height // 2
+    return layer.crop((left, top, left + width, top + height))
+
+
+def _draw(draw, xy, text, font, fill, stroke_fill, anchor):
+    draw.text(
+        xy, text, font=font, fill=fill, anchor=anchor,
+        stroke_width=max(int(font.size // 14), 1), stroke_fill=stroke_fill,
+    )

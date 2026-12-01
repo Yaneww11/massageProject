@@ -369,7 +369,7 @@ class ProofImageServingViewTest(ProofingModelsBase):
         self.assertEqual(served.size, (400, 300))
 
     def test_landscape_and_portrait_get_the_same_watermark_size(self):
-        from massageProject.main_app.views import _watermark_font_size
+        from massageProject.main_app.proof_derivative import watermark_font_size as _watermark_font_size
         self.assertEqual(_watermark_font_size(1600, 1067), _watermark_font_size(1067, 1600))
         self.assertEqual(_watermark_font_size(1600, 1067), 26)
 

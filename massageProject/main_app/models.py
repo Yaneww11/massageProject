@@ -17,6 +17,7 @@ from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
 
 from massageProject.main_app import watermark
+from massageProject.main_app.proof_derivative import client_identity, render_proof_derivative
 from massageProject.main_app.theme import COLOR_PRESETS
 
 class ServiceGroup(models.Model):
@@ -1048,6 +1049,13 @@ def gallery_image_upload_to(instance, filename):
     return f'reservations/{reservation_id}/{subfolder}/{filename}'
 
 
+def proof_thumbnail_upload_to(instance, filename):
+    """A Proof Derivative's grid thumbnail sits in `thumbs/` beside the
+    viewer copy, under the same base name."""
+    folder = os.path.dirname(gallery_image_upload_to(instance, filename))
+    return f'{folder}/thumbs/{filename}'
+
+
 class Image(WebPImageFieldsMixin, models.Model):
     CROP_TOP = 'top'
     CROP_CENTER = 'center'
@@ -1088,6 +1096,10 @@ class Image(WebPImageFieldsMixin, models.Model):
         max_length=255, blank=True,
         help_text=_('Използва се като алтернативен текст (alt) за тази снимка.'),
     )
+    # Proofing Galleries only: the watermarked grid thumbnail stored next to
+    # the watermarked viewer copy in `image` (ADR 0007). Empty elsewhere, and
+    # on proofing Images uploaded before watermarking moved to upload time.
+    thumbnail = models.ImageField(upload_to=proof_thumbnail_upload_to, blank=True, editable=False)
     # Dimensions of the stored WebP file, filled by convert_image_field_to_webp().
     width = models.PositiveIntegerField(null=True, blank=True, editable=False)
     height = models.PositiveIntegerField(null=True, blank=True, editable=False)
@@ -1133,10 +1145,41 @@ class Image(WebPImageFieldsMixin, models.Model):
         return stem + os.path.splitext(self.image.name)[1]
 
     def convert_image_field_to_webp(self, field_name):
+        if self.gallery.gallery_type == Gallery.TYPE_PROOFING:
+            size = self._replace_with_proof_derivative()
+        else:
+            size = super().convert_image_field_to_webp(field_name)
         # Set explicitly rather than via ImageField(width_field=...): that binding
         # reads the file on every load of a row whose dimensions are still NULL.
-        self.width, self.height = size = super().convert_image_field_to_webp(field_name)
+        self.width, self.height = size
         return size
+
+    def _replace_with_proof_derivative(self):
+        """Swap the fresh upload for its watermarked viewer copy and thumbnail,
+        so the original is never written to storage (ADR 0007). A file Pillow
+        cannot decode raises ValidationError, failing just this Image."""
+        reservation = (
+            Reservation.all_objects.select_related('user')
+            .filter(pk=self.gallery.reservation_id).first()
+        )
+        if reservation is None:
+            raise ValidationError({'image': _(
+                'Галерията за преглед на снимки няма резервация, затова снимките не '
+                'могат да получат воден знак.'
+            )})
+        self.image.seek(0)
+        try:
+            derivative = render_proof_derivative(
+                self.image, client_identity(reservation.user, reservation),
+                watermark.settings_of(self.gallery),
+            )
+        except (OSError, SyntaxError, ValueError, PILImage.DecompressionBombError):
+            # OSError covers UnidentifiedImageError and truncated data.
+            raise ValidationError({'image': _('Снимката не може да бъде прочетена.')})
+        name = os.path.splitext(os.path.basename(self.image.name))[0] + '.webp'
+        self.image = ContentFile(derivative.viewer, name=name)
+        self.thumbnail = ContentFile(derivative.thumbnail, name=name)
+        return derivative.size
 
     def clean(self):
         super().clean()

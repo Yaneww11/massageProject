@@ -1186,6 +1186,18 @@ msgstr ""
 "The photo is too small (%(width)dx%(height)d px). The minimum size is "
 "%(min)dpx on the shorter side."
 
+#: massageProject/main_app/models.py
+msgid ""
+"Галерията за преглед на снимки няма резервация, затова снимките не могат "
+"да получат воден знак."
+msgstr ""
+"The proofing gallery has no reservation, so its photos cannot be "
+"watermarked."
+
+#: massageProject/main_app/models.py
+msgid "Снимката не може да бъде прочетена."
+msgstr "The photo could not be read."
+
 #: massageProject/main_app/models.py:1145
 msgid ""
 "Името на етикета, който клиентът вижда и може да прикачи към снимки при "

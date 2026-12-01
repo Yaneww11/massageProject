@@ -9,6 +9,7 @@ from PIL import Image as PILImage
 from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
 from django.core import mail
+from django.core.files.storage import default_storage
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -74,11 +75,17 @@ class MarkedPhotosTestBase(TestCase):
         past_monday = candidate
 
         self.gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
+        # Stored as files that were uploaded before watermarking moved to
+        # upload time (ADR 0007), so these cover the on-demand proof path.
         self.marked_image = Image.objects.create(
-            gallery=self.gallery, order=0, image=make_uploaded_jpeg('marked.jpg', color='red'),
+            gallery=self.gallery, order=0, image=default_storage.save(
+                'gallery/photos/marked.jpg', make_uploaded_jpeg('marked.jpg', color='red'),
+            ),
         )
         self.unmarked_image = Image.objects.create(
-            gallery=self.gallery, order=1, image=make_uploaded_jpeg('unmarked.jpg', color='blue'),
+            gallery=self.gallery, order=1, image=default_storage.save(
+                'gallery/photos/unmarked.jpg', make_uploaded_jpeg('unmarked.jpg', color='blue'),
+            ),
         )
         self.label = PhotoLabel.objects.create(gallery=self.gallery, name='За печат', order=0)
         proof = ImageProof.objects.create(image=self.marked_image, is_marked=True, comment='crop tighter')

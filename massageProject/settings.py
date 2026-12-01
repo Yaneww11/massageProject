@@ -236,6 +236,9 @@ if USE_GCS_STORAGE:
             "OPTIONS": {
                 "bucket_name": GS_BUCKET_NAME,
                 "credentials": GS_CREDENTIALS,
+                # Suffix a clashing name instead of overwriting: two proofing
+                # uploads named DSC_2007.jpg must stay two files (ADR 0007).
+                "file_overwrite": False,
             },
         },
         "staticfiles": {

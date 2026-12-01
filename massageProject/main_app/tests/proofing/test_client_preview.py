@@ -3,7 +3,6 @@ from django.test import override_settings
 from django.urls import reverse
 
 from massageProject.main_app.models import Gallery, Image, ImageProof, Reservation
-from massageProject.main_app.tests.helpers import make_uploaded_jpeg
 from massageProject.main_app.tests.proofing.test_marked_photos import MarkedPhotosTestBase
 from massageProject.main_app.views import _proof_derivative_path
 
@@ -111,7 +110,7 @@ class ClientPreviewImageTest(ClientPreviewTestBase):
 
     def test_image_from_another_gallery_is_404(self):
         other_gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
-        stray = Image.objects.create(gallery=other_gallery, order=0, image=make_uploaded_jpeg('stray.jpg'))
+        stray = Image.objects.create(gallery=other_gallery, order=0, image='gallery/photos/stray.webp')
         self.client.force_login(self.specialist_user)
         response = self.client.get(reverse('client_preview_image', args=[self.reservation.pk, stray.pk]))
         self.assertEqual(response.status_code, 404)

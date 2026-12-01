@@ -28,7 +28,6 @@ from django.db.models.functions import Concat
 from django.contrib import messages
 from django.core.cache import cache
 from django.http import HttpResponse, FileResponse, JsonResponse, Http404
-from PIL import Image as PILImage, ImageDraw, ImageFont
 
 from massageProject.main_app.context_processors import get_homepage
 from massageProject.main_app.signals import delete_file_from_gcs
@@ -42,6 +41,7 @@ from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
     Gallery, Image, ImageProof, PhotoLabel, SiteConfiguration, TimeOff
 from massageProject.main_app import watermark
+from massageProject.main_app.proof_derivative import STANDARD_SETTINGS, client_identity, render_proof_derivative
 
 logger = logging.getLogger(__name__)
 
@@ -881,8 +881,9 @@ def add_proofing_images(request, reservation_id):
             # back but stored files don't, so remove whatever was written.
             logger.exception('Adding images to the gallery of reservation %s failed', reservation.pk)
             for image in images:
-                if image.image and image.image._committed:
-                    delete_file_from_gcs(image.image.name)
+                for field_file in (image.image, image.thumbnail):
+                    if field_file and field_file._committed:
+                        delete_file_from_gcs(field_file.name)
             error = _('Нито една снимка не беше добавена. Възникна грешка при обработката на снимките.')
 
     if error is None:
@@ -1270,64 +1271,23 @@ def _proof_image_token(image_id, user_id):
 PROOF_DERIVATIVE_VERSION = 4
 
 
-# Bundled, not a system font: shared hosting has no DejaVu and Pillow's
-# built-in fallback font has no Cyrillic, so client names rendered as boxes.
-WATERMARK_FONT_PATH = os.path.join(os.path.dirname(__file__), 'fonts', 'DejaVuSans.ttf')
-
-
 def _proof_derivative_path(image_id, user_id):
     digest = hashlib.sha256(f'{image_id}:{user_id}:{settings.SECRET_KEY}'.encode()).hexdigest()[:32]
     return f'proof_derivatives/{image_id}/{digest}-v{PROOF_DERIVATIVE_VERSION}.webp'
 
 
-def _watermark_font_size(width, height):
-    """Sized off the shorter side, so a landscape frame gets the same text as
-    a portrait one. Sizing off the width made landscape text ~1.5x larger,
-    big enough to cover faces."""
-    return max(min(width, height) // 40, 14)
-
-
 def _generate_proof_derivative(image, user, watermark_identifier):
+    if image.thumbnail:
+        # Watermarked at upload (ADR 0007): the stored file is already the
+        # Proof Derivative, and watermarking it again would double the text.
+        return image.image.name
     path = _proof_derivative_path(image.pk, user.pk)
     if default_storage.exists(path):
         return path
 
     with image.image.open('rb') as source:
-        original = PILImage.open(source).convert('RGB')
-        original.load()
-
-    original.thumbnail((1600, 1600), PILImage.LANCZOS)
-    width, height = original.size
-
-    layer = PILImage.new('RGBA', (width * 2, height * 2), (0, 0, 0, 0))
-    font_size = _watermark_font_size(width, height)
-    try:
-        font = ImageFont.truetype(WATERMARK_FONT_PATH, size=font_size)
-    except OSError:
-        font = ImageFont.load_default(size=font_size)
-    draw = ImageDraw.Draw(layer)
-    # Spacing follows the identifier's rendered width, so a long client name
-    # never overprints itself and the tracking code stays legible. Rows are
-    # staggered (brick pattern) so no clean diagonal strip is left bare.
-    stroke = max(font_size // 14, 1)
-    step_x = int(draw.textlength(watermark_identifier, font=font)) + font_size * 3
-    step_y = font_size * 4
-    for row, y in enumerate(range(0, layer.height, step_y)):
-        offset = step_x // 2 if row % 2 else 0
-        for x in range(-offset, layer.width, step_x):
-            # White text with a dark outline reads on bright and dark areas alike.
-            draw.text(
-                (x, y), watermark_identifier, font=font, fill=(255, 255, 255, 110),
-                stroke_width=stroke, stroke_fill=(0, 0, 0, 80),
-            )
-    layer = layer.rotate(-30, expand=False, resample=PILImage.BICUBIC)
-    layer = layer.crop((width // 2, height // 2, width // 2 + width, height // 2 + height))
-
-    watermarked = PILImage.alpha_composite(original.convert('RGBA'), layer).convert('RGB')
-    buffer = BytesIO()
-    watermarked.save(buffer, format='WEBP', quality=80)
-    buffer.seek(0)
-    default_storage.save(path, ContentFile(buffer.read()))
+        derivative = render_proof_derivative(source, watermark_identifier, STANDARD_SETTINGS)
+    default_storage.save(path, ContentFile(derivative.viewer))
     return path
 
 
@@ -1381,7 +1341,7 @@ PROOF_FILTERS = ('all', 'marked', 'finalized')
 
 
 def _proof_watermark_identifier(client, reservation):
-    return f'{client.get_full_name() or client.phone_number or client.email} · #{reservation.pk}'
+    return client_identity(client, reservation)
 
 
 def _photo_proofing_context(request, reservation, image_url):
