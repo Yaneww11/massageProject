@@ -4,6 +4,7 @@
 {% block content %}
 <section class="proof-page{% if site_config.block_image_saving %} is-save-blocked{% endif %}">
   {% csrf_token %}
+  {% include "partials/proof_image_reload.html" %}
 
   {% if is_preview %}
   <div class="proof-preview-bar" role="status">
@@ -56,12 +57,13 @@
          data-photo-id="{{ photo.id }}"
          data-caption="{% trans 'Кадър' %} {{ photo.number }}"
          data-comment="{{ photo.comment }}"
+         data-full="{{ photo.viewer_url }}"
          {% if photo.aspect_ratio %}style="--proof-ar: {{ photo.aspect_ratio|unlocalize }}"{% endif %}
          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
          role="gridcell">
       <div class="proof-tile-frame">
         <div class="proof-photo-wrap">
-          <img src="{{ photo.url }}" alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} loading="lazy">
+          <img src="{{ photo.thumbnail_url }}" alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} data-proof-image loading="lazy">
           <button type="button" class="proof-compare-btn" aria-pressed="false" aria-label="{% trans 'Добави за сравнение' %}"{% if is_finalized %} disabled{% endif %}>
             <i class="far fa-clone" aria-hidden="true"></i>
             <span class="proof-compare-badge"></span>
@@ -169,7 +171,7 @@
     </div>
     <div class="proof-viewer-stage" id="proof-viewer-stage">
       <div class="proof-viewer-frame" id="proof-viewer-frame">
-        <img id="proof-viewer-img" class="proof-viewer-img" src="" alt=""{% if site_config.block_image_saving %} draggable="false"{% endif %}>
+        <img id="proof-viewer-img" class="proof-viewer-img" src="" alt=""{% if site_config.block_image_saving %} draggable="false"{% endif %} data-proof-image>
       </div>
       <button type="button" class="proof-viewer-nav proof-viewer-prev" id="proof-viewer-prev" aria-label="{% trans 'Предишна снимка' %}">&lsaquo;</button>
       <button type="button" class="proof-viewer-nav proof-viewer-next" id="proof-viewer-next" aria-label="{% trans 'Следваща снимка' %}">&rsaquo;</button>
@@ -451,7 +453,7 @@
       const pane = document.createElement('div');
       pane.className = 'proof-compare-pane';
       const paneImg = document.createElement('img');
-      paneImg.src = img.src;
+      paneImg.src = tile.dataset.full;
       paneImg.alt = img.alt;
       if (blockSaving) paneImg.draggable = false;
       const footer = document.createElement('div');
@@ -630,12 +632,28 @@
     return tile.querySelector(`.proof-label-chip[data-label="${viewerChip.dataset.label}"]`);
   }
 
+  // Fetch the two photos on each side of the current one, so stepping
+  // shows them at once. Their URLs are stable, so the browser cache serves
+  // them (and anything already seen) without downloading again.
+  const VIEWER_PRELOAD = 2;
+  const preloaded = new Set();
+  function preloadViewerNeighbours() {
+    for (let d = -VIEWER_PRELOAD; d <= VIEWER_PRELOAD; d += 1) {
+      const tile = viewerList[viewerIndex + d];
+      if (!d || !tile || preloaded.has(tile.dataset.full)) continue;
+      preloaded.add(tile.dataset.full);
+      new Image().src = tile.dataset.full;
+    }
+  }
+
   function renderViewer() {
     const tile = viewerTile();
     if (!tile || viewer.hidden) return;
     const img = tile.querySelector('.proof-tile-img');
-    if (viewerImg.src !== img.src) viewerImg.src = img.src;
+    // The viewer copy, not the grid thumbnail.
+    if (viewerImg.getAttribute('src') !== tile.dataset.full) viewerImg.src = tile.dataset.full;
     viewerImg.alt = img.alt;
+    preloadViewerNeighbours();
     viewerNum.textContent = tile.dataset.caption;
     viewerPos.textContent = `${viewerIndex + 1} / ${viewerList.length}`;
     const marked = isMarked(tile);

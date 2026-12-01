@@ -456,21 +456,8 @@ class ProofSignedUrlTest(TestCase):
     """The GCS backend's signature is url(name, parameters=None) and forwards
     `parameters` to blob.generate_signed_url(), so an expiring URL is requested
     with parameters={'expiration': ...} — not the expire= kwarg that used to be
-    passed here, which raised TypeError on every single request."""
-
-    def test_signed_url_requests_a_fifteen_minute_expiration(self):
-        from massageProject.main_app.views import PROOF_URL_TTL, _signed_proof_url
-
-        backend = mock.Mock()
-        backend.url.return_value = 'https://signed.example/x.jpg'
-        with mock.patch('massageProject.main_app.views.default_storage', backend):
-            url = _signed_proof_url('proof_derivatives/1/abc.jpg')
-
-        self.assertEqual(url, 'https://signed.example/x.jpg')
-        backend.url.assert_called_once_with(
-            'proof_derivatives/1/abc.jpg', parameters={'expiration': PROOF_URL_TTL},
-        )
-        self.assertEqual(PROOF_URL_TTL, timedelta(minutes=15))
+    passed here, which raised TypeError on every single request. The expiry
+    itself is covered against the real backend in test_direct_image_urls."""
 
     def test_no_warning_logged_when_backend_supports_expiring_urls(self):
         backend = mock.Mock()
@@ -489,10 +476,14 @@ class ProofSignedUrlTest(TestCase):
             def url(self, name):
                 return '/media/' + name
 
-        with mock.patch('massageProject.main_app.views.default_storage', PlainStorage()):
-            with self.assertLogs('massageProject.main_app.views', level='WARNING'):
+        with mock.patch('massageProject.main_app.views.default_storage', PlainStorage()), \
+                mock.patch('massageProject.main_app.views._warned_unsigned_proof_urls', False):
+            with self.assertLogs('massageProject.main_app.views', level='WARNING') as logs:
                 url = _signed_proof_url('proof_derivatives/1/abc.jpg')
+                # A page signs every photo on it; warn once, not per photo.
+                _signed_proof_url('proof_derivatives/1/def.jpg')
         self.assertEqual(url, '/media/proof_derivatives/1/abc.jpg')
+        self.assertEqual(len(logs.records), 1)
 
 
 class ProofingPaginationTest(ProofingModelsBase):

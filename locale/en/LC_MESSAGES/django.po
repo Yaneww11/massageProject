@@ -1109,6 +1109,17 @@ msgstr ""
 msgid "Използва се като алтернативен текст (alt) за тази снимка."
 msgstr "Used as the alt text for this photo."
 
+#: massageProject/main_app/models.py:1110
+msgid ""
+"Само за галерии за преглед на снимки: умалено копие с воден знак, което се "
+"показва в мрежата от снимки на страницата за преглед на снимки на клиента, в "
+"„Преглед като клиент“ и на страницата „Маркирани снимки“. Създава се "
+"автоматично при качване."
+msgstr ""
+"Proofing galleries only: a small watermarked copy shown in the photo grid on "
+"the client's photo review page, in Client Preview, and on the Marked Photos "
+"page. Created automatically on upload."
+
 #: massageProject/main_app/models.py:1097
 msgid "Име на файла при качване"
 msgstr "Uploaded file name"

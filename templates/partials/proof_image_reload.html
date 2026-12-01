@@ -1,0 +1,25 @@
+{% comment %}
+Proof images load from signed storage URLs that expire (ADR 0006). One that
+fails to load on a page left open too long most likely has an expired link,
+so reload the page once for fresh links. The time of the last reload is kept
+for the tab, so a file that is really missing can't reload the page in a loop.
+Include before the images it watches; mark them with data-proof-image.
+{% endcomment %}
+<script>
+(function () {
+  const KEY = 'proofImageReloadAt';
+  const MIN_GAP_MS = 5 * 60 * 1000;
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    // An <img src=""> placeholder also fires error; it is not a broken link.
+    if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-proof-image') || !img.getAttribute('src')) return;
+    try {
+      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < MIN_GAP_MS) return;
+      sessionStorage.setItem(KEY, String(Date.now()));
+    } catch (err) {
+      return;  // No storage, no way to tell a loop from a first try: stay put.
+    }
+    window.location.reload();
+  }, true);
+})();
+</script>

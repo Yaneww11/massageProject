@@ -21,7 +21,7 @@ from django.core.paginator import Paginator
 from django.http.request import validate_host
 from django.utils import timezone
 from django.utils.translation import gettext as _, gettext_lazy as _lazy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Max, Q, Value
 from django.db.models.functions import Concat
@@ -1015,7 +1015,11 @@ class MarkedPhotosView(PhotographerModeMixin, LoginRequiredMixin, TemplateView):
         reservation = _get_owned_reservation_for_photo_workflow(self.request, self.kwargs['reservation_id'])
         context['title'] = _('Маркирани снимки')
         context['reservation'] = reservation
-        context['marked_images'] = list(_marked_images_queryset(reservation))
+        marked_images = list(_marked_images_queryset(reservation))
+        for image in marked_images:
+            # Straight from storage, not through Django (ADR 0006).
+            image.thumbnail_url = _signed_proof_url(image.thumbnail.name)
+        context['marked_images'] = marked_images
         return context
 
 
@@ -1375,22 +1379,40 @@ def _generate_proof_derivative(image, user, watermark_identifier):
     return path
 
 
-PROOF_URL_TTL = timedelta(minutes=15)
+PROOF_URL_BLOCK_SECONDS = 6 * 60 * 60
+
+
+def _proof_url_expiry():
+    """The end of the 6-hour block after the current one: every URL signed
+    within a block shares it, and each lives at least 6 hours."""
+    now = int(timezone.now().timestamp())
+    block_start = now - now % PROOF_URL_BLOCK_SECONDS
+    return datetime.fromtimestamp(block_start + 2 * PROOF_URL_BLOCK_SECONDS, tz=dt_timezone.utc)
 
 
 def _signed_proof_url(path):
-    """Signed URL for a watermarked client proof, expiring in 15 minutes.
+    """Signed URL for a stored proof file, the same for the same file all
+    through a 6-hour block so the browser cache works (ADR 0006).
 
-    Scoped to the proofing path on purpose: raising the backend-wide
-    GS_EXPIRATION would also reshape the public marketing image URLs.
+    V2 signing on purpose: a V4 URL carries its signing time (X-Goog-Date),
+    so it changes every second whatever the expiry. Scoped to proofing:
+    changing the backend-wide GS_EXPIRATION would also reshape the public
+    marketing image URLs.
     """
     try:
-        return default_storage.url(path, parameters={'expiration': PROOF_URL_TTL})
+        return default_storage.url(path, parameters={'expiration': _proof_url_expiry(), 'version': 'v2'})
     except TypeError:
         # The active storage backend (e.g. local FileSystemStorage in dev) doesn't
-        # support signed/expiring URLs — fall back to its plain url().
-        logger.warning('Storage backend does not support expiring URLs; serving a non-expiring URL for %s', path)
+        # support signed/expiring URLs — fall back to its plain url(). Warned
+        # once per process: a page signs every photo on it.
+        global _warned_unsigned_proof_urls
+        if not _warned_unsigned_proof_urls:
+            _warned_unsigned_proof_urls = True
+            logger.warning('Storage backend does not support expiring URLs; serving non-expiring proof URLs')
         return default_storage.url(path)
+
+
+_warned_unsigned_proof_urls = False
 
 
 @login_required
@@ -1428,18 +1450,19 @@ def _proof_watermark_identifier(client, reservation):
     return client_identity(client, reservation)
 
 
-def _photo_proofing_context(request, reservation, image_url):
+def _photo_proofing_context(request, reservation):
     """The Photo Proofing page's context for `reservation`, shared by the
     client's own page and the Client Preview so the two render identically.
-    `image_url(image_id)` gives each photo's URL; watermarks always carry the
-    reservation's client."""
+    Photos link straight to their stored, watermarked files (ADR 0006/0007),
+    so the browser never asks Django for an image."""
     client = reservation.user
     is_finalized = reservation.is_proofing_finalized
     current_filter = request.GET.get('filter', 'all')
     if current_filter not in PROOF_FILTERS:
         current_filter = 'all'
 
-    images = reservation.gallery.images.all()
+    # `id` breaks ties in `order`, so a photo can't repeat or vanish between pages.
+    images = reservation.gallery.images.order_by('order', 'id')
     total_photos = images.count()
     marked_total = ImageProof.objects.filter(
         image__gallery=reservation.gallery, is_marked=True,
@@ -1467,7 +1490,7 @@ def _photo_proofing_context(request, reservation, image_url):
     frame_numbers = {
         pk: index
         for index, pk in enumerate(
-            reservation.gallery.images.values_list('pk', flat=True), start=1,
+            reservation.gallery.images.order_by('order', 'id').values_list('pk', flat=True), start=1,
         )
     }
     photos = []
@@ -1476,7 +1499,8 @@ def _photo_proofing_context(request, reservation, image_url):
         photos.append({
             'id': img.pk,
             'number': frame_numbers.get(img.pk),
-            'url': image_url(img.pk),
+            'thumbnail_url': _signed_proof_url(img.thumbnail.name),
+            'viewer_url': _signed_proof_url(img.image.name),
             'alt': img.alt_text,
             # Drives the uncropped tile; None (dimensions not yet recorded)
             # makes the tile fall back to a 4:5 crop.
@@ -1518,11 +1542,7 @@ class PhotoProofingGallery(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        user_pk = self.request.user.pk
-        context.update(_photo_proofing_context(
-            self.request, self.reservation,
-            lambda image_id: reverse('photo_proofing_image', args=[_proof_image_token(image_id, user_pk)]),
-        ))
+        context.update(_photo_proofing_context(self.request, self.reservation))
         return context
 
 
@@ -1544,10 +1564,7 @@ class ClientPreviewView(PhotographerModeMixin, LoginRequiredMixin, TemplateView)
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         reservation = _get_client_preview_reservation(self.request, self.kwargs['reservation_id'])
-        context.update(_photo_proofing_context(
-            self.request, reservation,
-            lambda image_id: reverse('client_preview_image', args=[reservation.pk, image_id]),
-        ))
+        context.update(_photo_proofing_context(self.request, reservation))
         context['is_preview'] = True
         return context
 

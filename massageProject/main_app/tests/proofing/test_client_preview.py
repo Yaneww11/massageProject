@@ -33,10 +33,6 @@ class ClientPreviewAccessTest(ClientPreviewTestBase):
         photos = {p['id']: p for p in response.context['photos']}
         self.assertTrue(photos[self.marked_image.pk]['is_marked'])
         self.assertEqual(photos[self.marked_image.pk]['label_keys'], [self.label.pk])
-        self.assertEqual(
-            photos[self.marked_image.pk]['url'],
-            reverse('client_preview_image', args=[self.reservation.pk, self.marked_image.pk]),
-        )
 
     def test_watermark_carries_the_clients_identity(self):
         self.client.force_login(self.specialist_user)

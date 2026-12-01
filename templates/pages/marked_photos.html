@@ -20,10 +20,11 @@
     </div>
 
     {% if marked_images %}
+    {% include "partials/proof_image_reload.html" %}
     <div class="marked-photos-grid">
       {% for image in marked_images %}
       <div class="marked-photo-card">
-        <img src="{% url 'marked_photo_image' reservation.pk image.pk %}" alt="{{ image.alt_text }}" class="marked-photo-thumb" loading="lazy">
+        <img src="{{ image.thumbnail_url }}" alt="{{ image.alt_text }}" class="marked-photo-thumb" data-proof-image loading="lazy">
         <div class="marked-photo-body">
           <p class="marked-photo-name">{{ image.original_name }}</p>
           {% with labels=image.proof.labels.all %}

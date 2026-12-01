@@ -1105,7 +1105,15 @@ class Image(WebPImageFieldsMixin, models.Model):
     # Proofing Galleries only: the watermarked grid thumbnail stored next to
     # the watermarked viewer copy in `image` (ADR 0007). Empty elsewhere, and
     # on proofing Images uploaded before watermarking moved to upload time.
-    thumbnail = models.ImageField(upload_to=proof_thumbnail_upload_to, blank=True, editable=False)
+    thumbnail = models.ImageField(
+        upload_to=proof_thumbnail_upload_to, blank=True, editable=False,
+        help_text=_(
+            'Само за галерии за преглед на снимки: умалено копие с воден знак, което се '
+            'показва в мрежата от снимки на страницата за преглед на снимки на клиента, в '
+            '„Преглед като клиент“ и на страницата „Маркирани снимки“. Създава се '
+            'автоматично при качване.'
+        ),
+    )
     # Dimensions of the stored WebP file, filled by convert_image_field_to_webp().
     width = models.PositiveIntegerField(null=True, blank=True, editable=False)
     height = models.PositiveIntegerField(null=True, blank=True, editable=False)
