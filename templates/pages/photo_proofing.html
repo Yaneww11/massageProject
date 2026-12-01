@@ -57,13 +57,13 @@
          data-photo-id="{{ photo.id }}"
          data-caption="{% trans 'Кадър' %} {{ photo.number }}"
          data-comment="{{ photo.comment }}"
-         data-full="{{ photo.viewer_url }}"
+         data-full="{{ photo.viewer_url|default:'' }}"
          {% if photo.aspect_ratio %}style="--proof-ar: {{ photo.aspect_ratio|unlocalize }}"{% endif %}
          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
          role="gridcell">
       <div class="proof-tile-frame">
         <div class="proof-photo-wrap">
-          <img src="{{ photo.thumbnail_url }}" alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} data-proof-image loading="lazy">
+          <img {% if photo.thumbnail_url %}src="{{ photo.thumbnail_url }}" {% endif %}alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} data-proof-image loading="lazy">
           <button type="button" class="proof-compare-btn" aria-pressed="false" aria-label="{% trans 'Добави за сравнение' %}"{% if is_finalized %} disabled{% endif %}>
             <i class="far fa-clone" aria-hidden="true"></i>
             <span class="proof-compare-badge"></span>

@@ -1024,8 +1024,14 @@ def download_marked_photo(request, reservation_id, image_id):
     if not settings.IS_PHOTOGRAPHER_WEBSITE:
         raise Http404
     reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    image = get_object_or_404(_marked_images_queryset(reservation), pk=image_id)
+    image = get_object_or_404(_downloadable_marked_images(reservation), pk=image_id)
     return FileResponse(image.image.open('rb'), as_attachment=True, filename=image.download_name)
+
+
+def _downloadable_marked_images(reservation):
+    """Marked Images safe to hand out: one without a thumbnail still holds
+    the unwatermarked original (ADR 0007)."""
+    return _marked_images_queryset(reservation).exclude(thumbnail='')
 
 
 def _zip_images_response(images, filename):
@@ -1054,7 +1060,7 @@ def download_marked_photos_zip(request, reservation_id):
     if not settings.IS_PHOTOGRAPHER_WEBSITE:
         raise Http404
     reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    images = _marked_images_queryset(reservation)
+    images = _downloadable_marked_images(reservation)
     return _zip_images_response(images, f'marked-photos-reservation-{reservation.pk}.zip')
 
 
@@ -1350,7 +1356,12 @@ def _signed_proof_url(path):
     so it changes every second whatever the expiry. Scoped to proofing:
     changing the backend-wide GS_EXPIRATION would also reshape the public
     marketing image URLs.
+
+    None for an empty path: signing it would sign the bucket root, and a
+    signed GET on the bucket lists its objects.
     """
+    if not path:
+        return None
     try:
         return default_storage.url(path, parameters={'expiration': _proof_url_expiry(), 'version': 'v2'})
     except TypeError:
@@ -1431,7 +1442,9 @@ def _photo_proofing_context(request, reservation):
             'id': img.pk,
             'number': frame_numbers.get(img.pk),
             'thumbnail_url': _signed_proof_url(img.thumbnail.name),
-            'viewer_url': _signed_proof_url(img.image.name),
+            # Without a thumbnail the stored file predates watermarking at
+            # upload (ADR 0007): it is the unwatermarked original.
+            'viewer_url': _signed_proof_url(img.image.name) if img.thumbnail else None,
             'alt': img.alt_text,
             # Drives the uncropped tile; None (dimensions not yet recorded)
             # makes the tile fall back to a 4:5 crop.
