@@ -226,6 +226,10 @@ if USE_GCS_STORAGE:
     GS_CREDENTIALS = service_account.Credentials.from_service_account_info(
         json.loads(env('GS_CREDENTIALS_JSON'))
     )
+    # Run google-auth's regional access boundary lookup in the request thread instead of a
+    # background thread: under CGI hosting (ADR 0006) those threads hit the account's limit
+    # and fail with "can't start new thread". Private API; google-auth is pinned for it.
+    GS_CREDENTIALS._set_blocking_regional_access_boundary_lookup()
     STORAGES = {
         "default": {
             "BACKEND": "storages.backends.gcloud.GoogleCloudStorage",

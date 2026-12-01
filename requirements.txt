@@ -15,6 +15,8 @@ django-storages==1.14.6
 django-unfold==0.97.0
 google-api-core==2.31.0
 google-api-python-client==2.198.0
+# Pinned: settings.py calls the private Credentials._set_blocking_regional_access_boundary_lookup()
+# (present in 2.55.2) to avoid background threads under CGI hosting; see docs/adr/0006. Re-check before upgrading.
 google-auth==2.55.2
 google-auth-httplib2==0.4.0
 google-auth-oauthlib==1.4.0
