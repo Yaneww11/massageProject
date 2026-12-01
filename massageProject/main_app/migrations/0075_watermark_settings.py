@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('main_app', '0073_reservation_gallery_set_null'),
+        ('main_app', '0074_image_source_name_help_text'),
     ]
 
     operations = [

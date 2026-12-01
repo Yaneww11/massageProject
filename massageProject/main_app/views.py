@@ -949,8 +949,7 @@ def download_marked_photo(request, reservation_id, image_id):
         raise Http404
     reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
     image = get_object_or_404(_marked_images_queryset(reservation), pk=image_id)
-    filename = os.path.basename(image.image.name)
-    return FileResponse(image.image.open('rb'), as_attachment=True, filename=filename)
+    return FileResponse(image.image.open('rb'), as_attachment=True, filename=image.download_name)
 
 
 def _zip_images_response(images, filename):
@@ -958,9 +957,12 @@ def _zip_images_response(images, filename):
     with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_STORED) as archive:
         used_names = set()
         for image in images:
-            name = os.path.basename(image.image.name)
-            if name in used_names:
-                name = f'{image.pk}-{name}'
+            name = image.download_name
+            stem, ext = os.path.splitext(name)
+            suffix = 2
+            while name in used_names:
+                name = f'{stem}-{suffix}{ext}'
+                suffix += 1
             used_names.add(name)
             with image.image.open('rb') as source:
                 archive.writestr(name, source.read())

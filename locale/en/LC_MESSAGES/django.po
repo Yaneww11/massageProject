@@ -1147,7 +1147,17 @@ msgstr "Used as the alt text for this photo."
 msgid "Име на файла при качване"
 msgstr "Uploaded file name"
 
-#: massageProject/main_app/models.py:1098
+#: massageProject/main_app/models.py:1017
+msgid ""
+"Показва се под всяка снимка на страницата „Маркирани снимки“ и се използва "
+"като име на файла при изтегляне (единично и в ZIP), за да намерите снимката "
+"на своя компютър."
+msgstr ""
+"Shown under each photo on the \"Marked photos\" page and used as the file "
+"name when downloading (single and in the ZIP), so you can find the photo on "
+"your computer."
+
+#: massageProject/main_app/models.py:1015
 msgid "Размер при качване"
 msgstr "Uploaded file size"
 

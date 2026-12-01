@@ -1094,7 +1094,14 @@ class Image(WebPImageFieldsMixin, models.Model):
     # convert_image_field_to_webp() rewrites `image.name` to .webp and the
     # stored size becomes the WebP size, so a resumed upload has nothing left
     # to recognise an already-uploaded file by unless it is captured here.
-    source_name = models.CharField(max_length=255, blank=True, verbose_name=_('Име на файла при качване'))
+    source_name = models.CharField(
+        max_length=255, blank=True, verbose_name=_('Име на файла при качване'),
+        help_text=_(
+            'Показва се под всяка снимка на страницата „Маркирани снимки“ и се използва '
+            'като име на файла при изтегляне (единично и в ZIP), за да намерите снимката '
+            'на своя компютър.'
+        ),
+    )
     source_size = models.PositiveBigIntegerField(null=True, blank=True, verbose_name=_('Размер при качване'))
     order = models.PositiveIntegerField(
         default=0, verbose_name=_('Ред'),
@@ -1111,6 +1118,19 @@ class Image(WebPImageFieldsMixin, models.Model):
 
     def __str__(self):
         return self.alt_text or f"Снимка {self.order}"
+
+    @property
+    def original_name(self):
+        """The file name the photographer uploaded; images uploaded before
+        `source_name` existed fall back to the stored file name."""
+        return self.source_name or os.path.basename(self.image.name)
+
+    @property
+    def download_name(self):
+        """`original_name` with the stored file's extension, since the stored
+        file (e.g. a WebP) is what gets downloaded."""
+        stem = os.path.splitext(self.original_name)[0]
+        return stem + os.path.splitext(self.image.name)[1]
 
     def convert_image_field_to_webp(self, field_name):
         # Set explicitly rather than via ImageField(width_field=...): that binding
