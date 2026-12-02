@@ -20,7 +20,8 @@ jobs:
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       SECRET_KEY: ci-not-secret
-      DEBUG: "False"
+      # Tests assume dev settings: DEBUG=False turns on SECURE_SSL_REDIRECT, so every request 301s.
+      DEBUG: "True"
       DATABASE_URL: postgres://ci:ci@localhost:5432/ci
       USE_GCS_STORAGE: "False"
       IS_PHOTOGRAPHER_WEBSITE: "True"
