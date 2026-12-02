@@ -38,6 +38,15 @@ class UnconvertedOriginalsTest(ClientPreviewTestBase):
         self.client.force_login(self.specialist_user)
         self.assertLinksNoOriginal(self.client.get(self.preview_url))
 
+    def test_client_page_cannot_add_an_unconverted_image_to_compare(self):
+        # It has no viewer copy, so a Compare pane would show nothing.
+        self.client.force_login(self.client_user)
+        response = self.client.get(reverse('photo_proofing'))
+        self.assertContains(
+            response, 'class="proof-compare-btn" aria-pressed="false" aria-label="Добави за сравнение" disabled>',
+            count=2,
+        )
+
     def test_marked_photos_keeps_the_tile_but_links_no_original(self):
         self.client.force_login(self.specialist_user)
         response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))

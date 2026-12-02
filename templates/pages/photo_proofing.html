@@ -64,7 +64,7 @@
       <div class="proof-tile-frame">
         <div class="proof-photo-wrap">
           <img {% if photo.thumbnail_url %}src="{{ photo.thumbnail_url }}" {% endif %}alt="{{ photo.alt }}" class="proof-tile-img"{% if site_config.block_image_saving %} draggable="false"{% endif %} data-proof-image loading="lazy">
-          <button type="button" class="proof-compare-btn" aria-pressed="false" aria-label="{% trans 'Добави за сравнение' %}"{% if is_finalized %} disabled{% endif %}>
+          <button type="button" class="proof-compare-btn" aria-pressed="false" aria-label="{% trans 'Добави за сравнение' %}"{% if is_finalized or not photo.viewer_url %} disabled{% endif %}>
             <i class="far fa-clone" aria-hidden="true"></i>
             <span class="proof-compare-badge"></span>
           </button>
@@ -377,8 +377,12 @@
     });
   }
 
+  // An Image still awaiting conversion has no viewer copy (empty data-full):
+  // it shows in the grid but never in the Photo Viewer or a Compare pane.
+  function hasViewerCopy(tile) { return Boolean(tile.dataset.full); }
+
   function toggleCompare(tile) {
-    if (finalized) return;
+    if (finalized || !hasViewerCopy(tile)) return;
     const id = tile.dataset.photoId;
     const idx = compareSet.indexOf(id);
     const btn = tile.querySelector('.proof-compare-btn');
@@ -640,7 +644,7 @@
   function preloadViewerNeighbours() {
     for (let d = -VIEWER_PRELOAD; d <= VIEWER_PRELOAD; d += 1) {
       const tile = viewerList[viewerIndex + d];
-      if (!d || !tile || preloaded.has(tile.dataset.full)) continue;
+      if (!d || !tile || !hasViewerCopy(tile) || preloaded.has(tile.dataset.full)) continue;
       preloaded.add(tile.dataset.full);
       new Image().src = tile.dataset.full;
     }
@@ -682,7 +686,7 @@
   }
 
   function openViewer(index) {
-    viewerList = visibleTiles();
+    viewerList = visibleTiles().filter(hasViewerCopy);
     if (!viewerList.length) return;
     viewerIndex = Math.max(0, Math.min(index, viewerList.length - 1));
     viewer.hidden = false;
@@ -692,7 +696,8 @@
   }
 
   function openViewerOn(tile) {
-    openViewer(visibleTiles().indexOf(tile));
+    if (!hasViewerCopy(tile)) return;
+    openViewer(visibleTiles().filter(hasViewerCopy).indexOf(tile));
     viewerOrigin = tile;
   }
 
