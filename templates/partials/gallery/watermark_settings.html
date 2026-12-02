@@ -20,18 +20,12 @@
   {# The cards only set the controls below; they are not submitted. #}
   <fieldset class="wmk-presets">
     <legend class="pgu-sr-only">{% trans "Готов стил" %}</legend>
-    <label class="wmk-card"><input type="radio" name="wmk_preset" value="subtle"{% if watermark_preset == "subtle" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
-      <canvas data-preview="subtle" aria-hidden="true"></canvas>
-      <span class="wmk-card-name">{% trans "Дискретен" %}</span>
-      <span class="wmk-card-desc">{% trans "Рядък и прозрачен, снимката се вижда най-добре" %}</span></label>
-    <label class="wmk-card"><input type="radio" name="wmk_preset" value="standard"{% if watermark_preset == "standard" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
-      <canvas data-preview="standard" aria-hidden="true"></canvas>
-      <span class="wmk-card-name">{% trans "Стандартен" %}</span>
-      <span class="wmk-card-desc">{% trans "Препоръчваме го за повечето фотосесии" %}</span></label>
-    <label class="wmk-card"><input type="radio" name="wmk_preset" value="strong"{% if watermark_preset == "strong" %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
-      <canvas data-preview="strong" aria-hidden="true"></canvas>
-      <span class="wmk-card-name">{% trans "Силен" %}</span>
-      <span class="wmk-card-desc">{% trans "Гъст и плътен, трудно се премахва" %}</span></label>
+    {% for key, name, desc in watermark_preset_cards %}
+    <label class="wmk-card"><input type="radio" name="wmk_preset" value="{{ key }}"{% if watermark_preset == key %} checked{% endif %}{% if watermark_locked %} disabled{% endif %}>
+      <canvas data-preview="{{ key }}" aria-hidden="true"></canvas>
+      <span class="wmk-card-name">{{ name }}</span>
+      <span class="wmk-card-desc">{{ desc }}</span></label>
+    {% endfor %}
   </fieldset>
 
   <figure class="wmk-table">

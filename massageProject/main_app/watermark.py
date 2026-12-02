@@ -70,6 +70,12 @@ PRESETS = {
         'text_size': TEXT_SIZE_LARGE, 'opacity': 55,
     },
 }
+# The upload page's preset cards, in order: (preset, name, description).
+PRESET_CARDS = [
+    (PRESET_SUBTLE, _('Дискретен'), _('Рядък и прозрачен, снимката се вижда най-добре')),
+    (PRESET_STANDARD, _('Стандартен'), _('Препоръчваме го за повечето фотосесии')),
+    (PRESET_STRONG, _('Силен'), _('Гъст и плътен, трудно се премахва')),
+]
 DEFAULT_PRESET = PRESET_STANDARD
 DEFAULT_MAX_SIZE = 1600
 

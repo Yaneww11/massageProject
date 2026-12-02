@@ -102,6 +102,13 @@ class UploadPageShowsSettingsTest(ChunkedUploadTestBase):
         self.assertContains(response, 'value="subtle" checked')
         self.assertFalse(response.context['watermark_locked'])
 
+    def test_each_preset_gets_a_named_card(self):
+        response = self.client.get(self.url)
+        for key, name in [('subtle', 'Дискретен'), ('standard', 'Стандартен'), ('strong', 'Силен')]:
+            self.assertContains(response, f'name="wmk_preset" value="{key}"')
+            self.assertContains(response, f'<canvas data-preview="{key}"')
+            self.assertContains(response, f'<span class="wmk-card-name">{name}</span>')
+
     def test_preview_gets_presets_and_factors_from_the_server_source(self):
         data = self.page_data(self.client.get(self.url))
         self.assertEqual(data['presets']['strong']['opacity'], 55)

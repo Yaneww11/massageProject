@@ -566,6 +566,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             'watermark_form': watermark_form,
             'watermark_locked': locked,
             'watermark_preset': preset,
+            'watermark_preset_cards': watermark.PRESET_CARDS,
             'watermark_data': {
                 'presets': watermark.PRESETS,
                 'textSizeScale': watermark.TEXT_SIZE_SCALE,
