@@ -1,6 +1,7 @@
 from django.test import TestCase, Client
 from django.urls import reverse
-from django.core.files.uploadedfile import SimpleUploadedFile
+
+from massageProject.main_app.tests.helpers import make_uploaded_jpeg
 from massageProject.main_app.models import Comment, Specialist, BusinessInfo
 from massageProject.accounts.models import CustomUser
 
@@ -15,7 +16,7 @@ class CommentLogicTest(TestCase):
             last_name='Doe'
         )
         # AboutPage needs a Specialist and BusinessInfo to render
-        dummy_image = SimpleUploadedFile(name='test_image.jpg', content=b'', content_type='image/jpeg')
+        dummy_image = make_uploaded_jpeg('test_image.jpg')
         Specialist.objects.create(name="Test Specialist", image=dummy_image)
         BusinessInfo.objects.create(description="Test Studio")
 
