@@ -9,10 +9,14 @@ itself stays, wherever issue 03 moved it.
 
 **Blocked by:** 02 and 04.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] `grep -r proof_derivatives massageProject` finds nothing outside migrations and the
       issue 04 command
 - [ ] Purging finalized proofs still deletes unmarked Images and their files
 - [ ] Tests for removed views are removed; nothing else loses coverage
 - [ ] `python manage.py test` is green
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (152d813, 9646e69); review follow-ups in 9466fe6..1877b97.

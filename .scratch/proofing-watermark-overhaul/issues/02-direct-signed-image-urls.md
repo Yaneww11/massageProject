@@ -19,10 +19,14 @@ target already is. The referer check in `serve_proof_image` goes away.
 **Blocked by:** 03 and 04. Rendering direct URLs before every Image has its stored
 watermarked files would point existing galleries at files that don't exist.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Opening a 60-image page makes no per-image Django requests
 - [ ] Stepping back and forth in the Photo Viewer re-downloads nothing already seen
 - [ ] No duplicates or gaps across pages when `order` ties
 - [ ] Client Preview still shows exactly what the client sees
 - [ ] `python manage.py test` is green
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (f9e5763); review follow-ups in 9466fe6..1877b97.

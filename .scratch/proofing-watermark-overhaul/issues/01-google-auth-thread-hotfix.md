@@ -16,7 +16,7 @@ one-request-per-image pattern for good.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Settings call the blocking-lookup switch only when `USE_GCS_STORAGE` is on
 - [ ] `google-auth` is pinned with a comment explaining why
@@ -26,3 +26,7 @@ one-request-per-image pattern for good.
 
 **Not verifiable locally:** the thread limit only exists on SiteGround. After deploy, open a
 60-image Marked Photos page and check Sentry for no new `can't start new thread` events.
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (9090155); review follow-ups in 9466fe6..1877b97.

@@ -19,7 +19,7 @@ up (the proofing upload page, the client's photo review), per `CLAUDE.md`.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Migration adds the fields with defaults matching today's watermark
 - [ ] A new proofing Draft Gallery starts with the studio's current defaults
@@ -29,3 +29,7 @@ up (the proofing upload page, the client's photo review), per `CLAUDE.md`.
 - [ ] Admin shows the studio defaults in their own fieldset with help text
 - [ ] New strings are in both translation catalogs and compiled per `CLAUDE.md`
 - [ ] `python manage.py test` is green
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (5c0a5d0); review follow-ups in 9466fe6..1877b97.

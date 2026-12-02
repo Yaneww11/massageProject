@@ -13,7 +13,7 @@ ImageProof marks, PhotoLabels and comments are never touched.
 
 **Blocked by:** 03.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] `--dry-run` lists what would change and writes nothing
 - [ ] An original is deleted only after both new files are saved and `Image` is updated
@@ -27,3 +27,7 @@ ImageProof marks, PhotoLabels and comments are never touched.
 Deleting originals is irreversible. Before running on production, confirm the photographer
 has the local originals for every gallery being converted, or copy `reservations/` to a
 backup path first.
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (7b3c0f0); review follow-ups in 9466fe6..1877b97.

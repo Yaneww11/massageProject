@@ -22,7 +22,7 @@ The client is known at upload time: a Draft Gallery has `draft_reservation`, and
 
 **Blocked by:** 05.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] After a proofing upload, the bucket holds exactly two files per Image, both
       watermarked; nothing unwatermarked is written under `reservations/`
@@ -37,3 +37,7 @@ The client is known at upload time: a Draft Gallery has `draft_reservation`, and
 **Not verified locally:** request time on SiteGround CGI. Time one 6-image chunk of real
 24 MP photos after deploy; if it nears the host limit, lower `GALLERY_UPLOAD_CHUNK_SIZE`
 (a setting, no code change).
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (f582ccc); review follow-ups in 9466fe6..1877b97.

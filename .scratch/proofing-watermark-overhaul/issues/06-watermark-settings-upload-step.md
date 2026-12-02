@@ -30,7 +30,7 @@ name, and the "Настрой ръчно" controls. The design stays; the code i
 
 **Blocked by:** 05. Only useful once 03 is in, but can be built in parallel with it.
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] No `?prototype` parameter and no `_PROTOTYPE_` file remains
 - [ ] Choosing photos makes no request to the server until upload starts
@@ -54,3 +54,7 @@ photographer sees the watermark on their own photo.
 (`templates/partials/gallery/_PROTOTYPE_watermark_settings.html`, opened with
 `/profile/gallery-upload/?prototype=watermark`, `&locked=1` for the locked state). Use it as
 the design reference; do not merge that branch.
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (f0f73e6); review follow-ups in 9466fe6..1877b97.

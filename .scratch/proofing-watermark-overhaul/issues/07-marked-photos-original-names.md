@@ -10,10 +10,14 @@ Independent of the storage change: `source_name` is already saved on every uploa
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Every marked photo shows its original name, selectable as text
 - [ ] Downloaded single files and zip entries carry that name
 - [ ] Two picks both named `DSC_2007.jpg` both end up in the zip
 - [ ] New strings are in both translation catalogs and compiled per `CLAUDE.md`
 - [ ] `python manage.py test` is green
+
+## Comments
+
+- 2026-12-02: Resolved on `feature/proofing-watermark-overhaul` (759dc68); review follow-ups in 9466fe6..1877b97.
