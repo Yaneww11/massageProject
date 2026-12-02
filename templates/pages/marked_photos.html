@@ -37,9 +37,11 @@
           {% if image.proof.comment %}
           <p class="marked-photo-comment">{{ image.proof.comment }}</p>
           {% endif %}
+          {% if image.thumbnail %}{# Without one the file is the unwatermarked original (ADR 0007). #}
           <a href="{% url 'marked_photo_download' reservation.pk image.pk %}" class="btn-outline-sm">
             <i class="fas fa-download"></i> {% trans "Изтегли" %}
           </a>
+          {% endif %}
         </div>
       </div>
       {% endfor %}

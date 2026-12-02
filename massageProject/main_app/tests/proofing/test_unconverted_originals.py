@@ -44,6 +44,13 @@ class UnconvertedOriginalsTest(ClientPreviewTestBase):
         self.assertLinksNoOriginal(response)
         self.assertEqual(list(response.context['marked_images']), [self.marked_image])
 
+    def test_marked_photos_offers_no_download_for_an_original(self):
+        self.client.force_login(self.specialist_user)
+        response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
+        self.assertNotContains(
+            response, reverse('marked_photo_download', args=[self.reservation.pk, self.marked_image.pk]),
+        )
+
     def test_single_download_refuses_an_original(self):
         self.client.force_login(self.specialist_user)
         response = self.client.get(
