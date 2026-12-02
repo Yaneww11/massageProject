@@ -999,7 +999,7 @@ def _marked_images_queryset(reservation):
         return Image.objects.none()
     return (
         Image.objects.filter(gallery=reservation.gallery, proof__is_marked=True)
-        .select_related('proof').prefetch_related('proof__labels').order_by('order')
+        .select_related('proof').prefetch_related('proof__labels').order_by('order', 'id')
     )
 
 

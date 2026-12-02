@@ -267,3 +267,22 @@ class MarkedPhotoOriginalNameTest(MarkedPhotosTestBase):
         response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
         self.assertContains(response, stored)
         self.assertEqual(self._zip_names(), [stored])
+
+
+class MarkedPhotosOrderTest(MarkedPhotosTestBase):
+    """Images with the same order keep their upload order, as on the proofing pages."""
+
+    def test_tied_orders_fall_back_to_upload_order(self):
+        Image.objects.filter(pk=self.unmarked_image.pk).update(order=0)
+        ImageProof.objects.create(image=self.unmarked_image, is_marked=True)
+        # Moving the earlier Image out of the gallery and back gives it the
+        # newest row, so without a tiebreak Postgres returns it second.
+        elsewhere = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
+        Image.objects.filter(pk=self.marked_image.pk).update(gallery=elsewhere)
+        Image.objects.filter(pk=self.marked_image.pk).update(gallery=self.gallery, order=0)
+        self.client.force_login(self.specialist_user)
+        response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
+        self.assertEqual(
+            [image.pk for image in response.context['marked_images']],
+            [self.marked_image.pk, self.unmarked_image.pk],
+        )
