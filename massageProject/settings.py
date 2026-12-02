@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
+import hashlib
 import json
 import os
 import sys
@@ -169,6 +170,15 @@ WSGI_APPLICATION = 'massageProject.wsgi.application'
 
 DATABASES = {
     'default': env.db(),
+}
+
+# Each checkout (main repo, every git worktree) gets its own test database, so
+# concurrent test runs never block each other. TEST_DB_NAME overrides it.
+DATABASES['default']['TEST'] = {
+    'NAME': env(
+        'TEST_DB_NAME',
+        default=f"test_{DATABASES['default']['NAME']}_{hashlib.sha1(str(BASE_DIR).encode()).hexdigest()[:8]}",
+    ),
 }
 
 
