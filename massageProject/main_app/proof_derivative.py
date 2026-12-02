@@ -44,8 +44,12 @@ STROKE_ALPHA_RATIO = 80 / 110
 
 # The Standard preset at the old fixed 1600 px: the look every proof had
 # before Watermark Settings existed.
+_STANDARD = watermark.PRESETS[watermark.PRESET_STANDARD]
 STANDARD_SETTINGS = {
-    **{f'watermark_{key}': value for key, value in watermark.PRESETS[watermark.PRESET_STANDARD].items()},
+    'watermark_placement': _STANDARD['placement'],
+    'watermark_density': _STANDARD['density'],
+    'watermark_text_size': _STANDARD['text_size'],
+    'watermark_opacity': _STANDARD['opacity'],
     'watermark_max_size': watermark.DEFAULT_MAX_SIZE,
     'watermark_extra_text': '',
 }

@@ -80,11 +80,17 @@ SETTING_FIELDS = (
 )
 
 
-def matching_preset(placement, density, text_size, opacity):
-    """The preset these values equal, or None when they are custom."""
-    values = {'placement': placement, 'density': density, 'text_size': text_size, 'opacity': opacity}
+def matching_preset(wm_settings):
+    """The preset whose look these Watermark Settings (shaped as `settings_of`
+    returns them) have, or None when they are custom."""
+    look = {
+        'placement': wm_settings['watermark_placement'],
+        'density': wm_settings['watermark_density'],
+        'text_size': wm_settings['watermark_text_size'],
+        'opacity': wm_settings['watermark_opacity'],
+    }
     for key, preset in PRESETS.items():
-        if preset == values:
+        if preset == look:
             return key
     return None
 

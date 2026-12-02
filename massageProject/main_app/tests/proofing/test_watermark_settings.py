@@ -96,17 +96,35 @@ class GallerySettingsLockTest(TestCase):
             self.gallery.full_clean()
 
 
+def _look(placement, density, text_size, opacity, max_size=1600, extra_text=''):
+    """Watermark Settings shaped like `watermark.settings_of()` returns them."""
+    return {
+        'watermark_placement': placement, 'watermark_density': density,
+        'watermark_text_size': text_size, 'watermark_opacity': opacity,
+        'watermark_max_size': max_size, 'watermark_extra_text': extra_text,
+    }
+
+
 class PresetsTest(TestCase):
     def test_standard_preset_is_todays_look(self):
-        self.assertEqual(watermark.matching_preset('tiled', 'normal', 'medium', 43), 'standard')
+        self.assertEqual(watermark.matching_preset(_look('tiled', 'normal', 'medium', 43)), 'standard')
 
     def test_subtle_and_strong_presets(self):
-        self.assertEqual(watermark.matching_preset('tiled', 'sparse', 'small', 25), 'subtle')
-        self.assertEqual(watermark.matching_preset('tiled', 'dense', 'large', 55), 'strong')
+        self.assertEqual(watermark.matching_preset(_look('tiled', 'sparse', 'small', 25)), 'subtle')
+        self.assertEqual(watermark.matching_preset(_look('tiled', 'dense', 'large', 55)), 'strong')
 
     def test_anything_else_is_custom(self):
-        self.assertIsNone(watermark.matching_preset('tiled', 'normal', 'medium', 44))
-        self.assertIsNone(watermark.matching_preset('corner', 'normal', 'medium', 43))
+        self.assertIsNone(watermark.matching_preset(_look('tiled', 'normal', 'medium', 44)))
+        self.assertIsNone(watermark.matching_preset(_look('corner', 'normal', 'medium', 43)))
+
+    def test_size_and_extra_text_never_make_a_look_custom(self):
+        self.assertEqual(
+            watermark.matching_preset(_look('tiled', 'normal', 'medium', 43, max_size=2048, extra_text='x')),
+            'standard',
+        )
+
+    def test_a_site_configuration_matches_its_preset(self):
+        self.assertEqual(watermark.matching_preset(watermark.settings_of(SiteConfiguration.get_solo())), 'standard')
 
 
 class StudioDefaultsAdminTest(TestCase):

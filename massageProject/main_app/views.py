@@ -557,10 +557,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             opacity = int(values['watermark_opacity'])
         except (TypeError, ValueError):
             opacity = None
-        preset = watermark.matching_preset(
-            values['watermark_placement'], values['watermark_density'],
-            values['watermark_text_size'], opacity,
-        )
+        preset = watermark.matching_preset({**values, 'watermark_opacity': opacity})
         clients = {
             str(r.pk): client_display_name(r.user)
             for r in upload_form.fields['reservation'].queryset
