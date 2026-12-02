@@ -58,9 +58,14 @@ class ProofDerivative:
     size: tuple        # (width, height) of `viewer`
 
 
+def client_display_name(user):
+    """How a client is named on a watermark: full name, else phone, else email."""
+    return user.get_full_name() or user.phone_number or user.email
+
+
 def client_identity(client, reservation):
     """The part of the watermark that names who the proofs were made for."""
-    return f'{client.get_full_name() or client.phone_number or client.email} · #{reservation.pk}'
+    return f'{client_display_name(client)} · #{reservation.pk}'
 
 
 def watermark_font_size(width, height):
@@ -70,18 +75,18 @@ def watermark_font_size(width, height):
     return max(min(width, height) // 40, 14)
 
 
-def render_proof_derivative(source, identity, settings):
+def render_proof_derivative(source, identity, wm_settings):
     """Resize, watermark and encode one photo.
 
     `source` is anything Pillow can open (a path or a binary file object).
     `identity` is the client's identity (see `client_identity`).
-    `settings` maps the Watermark Settings fields (`watermark.SETTING_FIELDS`)
+    `wm_settings` maps the Watermark Settings fields (`watermark.SETTING_FIELDS`)
     to values, as `watermark.settings_of(gallery)` returns them.
 
     Raises Pillow's errors (OSError, `PIL.UnidentifiedImageError`,
     `PIL.Image.DecompressionBombError`, ...) for a file it cannot decode.
     """
-    max_size = settings['watermark_max_size']
+    max_size = wm_settings['watermark_max_size']
     with PILImage.open(source) as opened:
         # JPEG only: decode at a reduced scale when the photo is at least
         # twice the target size, which makes a 24 MP frame several times faster.
@@ -90,10 +95,10 @@ def render_proof_derivative(source, identity, settings):
     image.thumbnail((max_size, max_size), PILImage.Resampling.LANCZOS)
 
     text = identity
-    if settings['watermark_extra_text']:
-        text = f"{identity} · {settings['watermark_extra_text']}"
+    if wm_settings['watermark_extra_text']:
+        text = f"{identity} · {wm_settings['watermark_extra_text']}"
     viewer = PILImage.alpha_composite(
-        image.convert('RGBA'), _watermark_layer(image.size, text, settings),
+        image.convert('RGBA'), _watermark_layer(image.size, text, wm_settings),
     ).convert('RGB')
 
     thumbnail = viewer.copy()
@@ -119,14 +124,14 @@ def _round_half_up(value):
     return max(1, math.floor(value + 0.5))
 
 
-def _watermark_layer(size, text, settings):
+def _watermark_layer(size, text, wm_settings):
     """A transparent RGBA layer of `size` holding only the watermark."""
     width, height = size
-    base = watermark_font_size(width, height) * watermark.TEXT_SIZE_SCALE[settings['watermark_text_size']]
-    alpha = round(255 * settings['watermark_opacity'] / 100)
+    base = watermark_font_size(width, height) * watermark.TEXT_SIZE_SCALE[wm_settings['watermark_text_size']]
+    alpha = round(255 * wm_settings['watermark_opacity'] / 100)
     fill = (255, 255, 255, alpha)
     stroke_fill = (0, 0, 0, round(alpha * STROKE_ALPHA_RATIO))
-    placement = settings['watermark_placement']
+    placement = wm_settings['watermark_placement']
 
     if placement == watermark.PLACEMENT_CORNER:
         font_size = _round_half_up(base * watermark.CORNER_SCALE)
@@ -147,7 +152,7 @@ def _watermark_layer(size, text, settings):
         # Spacing follows the text's rendered width, so a long client name
         # never overprints itself. Rows are staggered (brick pattern) so no
         # clean diagonal strip is left bare.
-        gap, row_step = watermark.DENSITY_SPACING[settings['watermark_density']]
+        gap, row_step = watermark.DENSITY_SPACING[wm_settings['watermark_density']]
         font_size = _round_half_up(base)
         font = _font(font_size)
         step_x = draw.textlength(text, font=font) + gap * font_size

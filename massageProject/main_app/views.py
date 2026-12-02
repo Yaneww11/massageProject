@@ -37,7 +37,7 @@ from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
     Gallery, Image, ImageProof, PhotoLabel, SiteConfiguration, TimeOff
 from massageProject.main_app import watermark
-from massageProject.main_app.proof_derivative import client_identity
+from massageProject.main_app.proof_derivative import client_display_name, client_identity
 
 logger = logging.getLogger(__name__)
 
@@ -562,7 +562,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             values['watermark_text_size'], opacity,
         )
         clients = {
-            str(r.pk): r.user.get_full_name() or r.user.phone_number or r.user.email
+            str(r.pk): client_display_name(r.user)
             for r in upload_form.fields['reservation'].queryset
         }
         return {
