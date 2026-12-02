@@ -11,7 +11,7 @@ from django.urls import reverse
 from massageProject.main_app.models import Image
 from massageProject.main_app.tests.proofing.test_client_preview import ClientPreviewTestBase
 from massageProject.main_app.tests.proofing.test_direct_image_urls import _fake_gcs_storage
-from massageProject.main_app.views import _signed_proof_url
+from massageProject.main_app.views import _proof_image_urls, _signed_proof_url
 
 
 class UnconvertedOriginalsTest(ClientPreviewTestBase):
@@ -82,3 +82,50 @@ class SignedProofUrlOfNothingTest(SimpleTestCase):
         with mock.patch('massageProject.main_app.views.default_storage', _fake_gcs_storage()):
             self.assertIsNone(_signed_proof_url(''))
             self.assertIsNone(_signed_proof_url(None))
+
+
+class ProofImageUrlsTest(SimpleTestCase):
+    """_proof_image_urls is the gate between a proofing Image and a signed URL."""
+
+    def test_an_unconverted_image_gets_no_urls(self):
+        image = Image(image='reservations/1/proofing/original.webp', thumbnail='')
+        self.assertEqual(_proof_image_urls(image), {'thumbnail': None, 'viewer': None})
+
+    def test_a_converted_image_gets_both_urls(self):
+        from unittest import mock
+        image = Image(
+            image='reservations/1/proofing/a.webp', thumbnail='reservations/1/proofing/thumbs/a.webp',
+        )
+        with mock.patch('massageProject.main_app.views.default_storage', _fake_gcs_storage()):
+            urls = _proof_image_urls(image)
+        self.assertIn('thumbs/a.webp', urls['thumbnail'])
+        self.assertIn('proofing/a.webp', urls['viewer'])
+
+
+class ProofSigningHasOneGateTest(SimpleTestCase):
+    """Guardrail for ADR 0007: only _proof_image_urls may call _signed_proof_url,
+    so no page can sign a proofing Image's unwatermarked original."""
+
+    def test_signed_proof_url_is_only_called_from_proof_image_urls(self):
+        import ast
+        from pathlib import Path
+
+        app_dir = Path(__file__).resolve().parents[2]
+        offenders = []
+        for path in app_dir.rglob('*.py'):
+            if 'tests' in path.relative_to(app_dir).parts:
+                continue
+            tree = ast.parse(path.read_text(), filename=str(path))
+            for func in ast.walk(tree):
+                if not isinstance(func, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                if func.name == '_proof_image_urls':
+                    continue
+                for node in ast.walk(func):
+                    if isinstance(node, ast.Name) and node.id == '_signed_proof_url' and func.name != '_signed_proof_url':
+                        offenders.append(f'{path.relative_to(app_dir)}:{node.lineno} in {func.name}()')
+        self.assertEqual(
+            offenders, [],
+            'Sign proof files through _proof_image_urls(image), which refuses unconverted originals:\n'
+            + '\n'.join(offenders),
+        )

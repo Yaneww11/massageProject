@@ -1012,7 +1012,7 @@ class MarkedPhotosView(PhotographerModeMixin, LoginRequiredMixin, TemplateView):
         marked_images = list(_marked_images_queryset(reservation))
         for image in marked_images:
             # Straight from storage, not through Django (ADR 0006).
-            image.thumbnail_url = _signed_proof_url(image.thumbnail.name)
+            image.thumbnail_url = _proof_image_urls(image)['thumbnail']
         context['marked_images'] = marked_images
         return context
 
@@ -1346,6 +1346,21 @@ def _proof_url_expiry():
     return datetime.fromtimestamp(block_start + 2 * PROOF_URL_BLOCK_SECONDS, tz=dt_timezone.utc)
 
 
+def _proof_image_urls(image):
+    """Signed thumbnail and viewer URLs for a proofing Image: the only way a
+    page gets a proof file's URL.
+
+    An Image without a thumbnail predates watermarking at upload, so its
+    stored file is the unwatermarked original (ADR 0007): both URLs are None.
+    """
+    if not image.thumbnail:
+        return {'thumbnail': None, 'viewer': None}
+    return {
+        'thumbnail': _signed_proof_url(image.thumbnail.name),
+        'viewer': _signed_proof_url(image.image.name),
+    }
+
+
 def _signed_proof_url(path):
     """Signed URL for a stored proof file, the same for the same file all
     through a 6-hour block so the browser cache works (ADR 0006).
@@ -1436,13 +1451,12 @@ def _photo_proofing_context(request, reservation):
     photos = []
     for img in page_obj.object_list:
         proof = proofs.get(img.pk)
+        urls = _proof_image_urls(img)
         photos.append({
             'id': img.pk,
             'number': frame_numbers.get(img.pk),
-            'thumbnail_url': _signed_proof_url(img.thumbnail.name),
-            # Without a thumbnail the stored file predates watermarking at
-            # upload (ADR 0007): it is the unwatermarked original.
-            'viewer_url': _signed_proof_url(img.image.name) if img.thumbnail else None,
+            'thumbnail_url': urls['thumbnail'],
+            'viewer_url': urls['viewer'],
             'alt': img.alt_text,
             # Drives the uncropped tile; None (dimensions not yet recorded)
             # makes the tile fall back to a 4:5 crop.
