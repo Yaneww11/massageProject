@@ -1,20 +1,22 @@
 {% comment %}
 Proof images load from signed storage URLs that expire (ADR 0006). One that
 fails to load on a page left open too long most likely has an expired link,
-so reload the page once for fresh links. The time of the last reload is kept
-for the tab, so a file that is really missing can't reload the page in a loop.
+so reload the page once for fresh links. The time of that reload is kept per
+page for the tab: a fresh link lives at least 6 hours (PROOF_URL_BLOCK_SECONDS
+in views.py), so a failure sooner after it means the file is really missing,
+and the page stays put instead of reloading in a loop.
 Include before the images it watches; mark them with data-proof-image.
 {% endcomment %}
 <script>
 (function () {
-  const KEY = 'proofImageReloadAt';
-  const MIN_GAP_MS = 5 * 60 * 1000;
+  const KEY = `proofImageReloadAt:${window.location.pathname}${window.location.search}`;
+  const LINK_LIFETIME_MS = 6 * 60 * 60 * 1000;
   document.addEventListener('error', (e) => {
     const img = e.target;
     // An <img src=""> placeholder also fires error; it is not a broken link.
     if (!(img instanceof HTMLImageElement) || !img.hasAttribute('data-proof-image') || !img.getAttribute('src')) return;
     try {
-      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < MIN_GAP_MS) return;
+      if (Date.now() - (Number(sessionStorage.getItem(KEY)) || 0) < LINK_LIFETIME_MS) return;
       sessionStorage.setItem(KEY, String(Date.now()));
     } catch (err) {
       return;  // No storage, no way to tell a loop from a first try: stay put.
