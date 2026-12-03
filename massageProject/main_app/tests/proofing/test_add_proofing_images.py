@@ -201,7 +201,8 @@ class AddProofingImagesTest(TestCase):
                 self.assertLogs('massageProject.main_app.views', level='ERROR'):
             response = self._post([make_uploaded_jpeg('a.jpg'), make_uploaded_jpeg('b.jpg')])
         self.assertEqual(response.status_code, 302)
-        delete.assert_called_once()
+        # The first image's viewer copy and thumbnail.
+        self.assertEqual(delete.call_count, 2)
         self.assertEqual(self.gallery.images.count(), 1)
 
     def test_table_hint_shows_the_server_limit(self):

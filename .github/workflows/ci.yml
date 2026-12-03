@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      SECRET_KEY: ci-not-secret
+      # Tests assume dev settings: DEBUG=False turns on SECURE_SSL_REDIRECT, so every request 301s.
+      DEBUG: "True"
+      DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+      USE_GCS_STORAGE: "False"
+      IS_PHOTOGRAPHER_WEBSITE: "True"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y gettext
+      - run: pip install -r requirements.txt
+      - name: Migrations match the models
+        run: python manage.py makemigrations --check --dry-run
+      - name: Translation catalogs compile
+        run: python manage.py compilemessages -l bg -l en
+      - name: Tests
+        run: python manage.py test --noinput --parallel

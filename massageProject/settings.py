@@ -9,6 +9,7 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
+import hashlib
 import json
 import os
 import sys
@@ -171,6 +172,15 @@ DATABASES = {
     'default': env.db(),
 }
 
+# Each checkout (main repo, every git worktree) gets its own test database, so
+# concurrent test runs never block each other. TEST_DB_NAME overrides it.
+DATABASES['default']['TEST'] = {
+    'NAME': env(
+        'TEST_DB_NAME',
+        default=f"test_{DATABASES['default']['NAME']}_{hashlib.sha1(str(BASE_DIR).encode()).hexdigest()[:8]}",
+    ),
+}
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -226,12 +236,19 @@ if USE_GCS_STORAGE:
     GS_CREDENTIALS = service_account.Credentials.from_service_account_info(
         json.loads(env('GS_CREDENTIALS_JSON'))
     )
+    # Run google-auth's regional access boundary lookup in the request thread instead of a
+    # background thread: under CGI hosting (ADR 0006) those threads hit the account's limit
+    # and fail with "can't start new thread". Private API; google-auth is pinned for it.
+    GS_CREDENTIALS._set_blocking_regional_access_boundary_lookup()
     STORAGES = {
         "default": {
             "BACKEND": "storages.backends.gcloud.GoogleCloudStorage",
             "OPTIONS": {
                 "bucket_name": GS_BUCKET_NAME,
                 "credentials": GS_CREDENTIALS,
+                # Suffix a clashing name instead of overwriting: two proofing
+                # uploads named DSC_2007.jpg must stay two files (ADR 0007).
+                "file_overwrite": False,
             },
         },
         "staticfiles": {

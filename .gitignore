@@ -5,7 +5,7 @@ __pycache__/
 # Virtual environment
 .venv/
 env/
-venv/
+venv
 .env
 
 # Database files
@@ -27,7 +27,6 @@ static_collected/
 
 .idea/
 GEMINI.md
-CLAUDE.md
 
 media/
 design/

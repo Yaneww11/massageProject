@@ -1,3 +1,4 @@
+import os
 import shutil
 import tempfile
 import zipfile
@@ -8,6 +9,8 @@ from PIL import Image as PILImage
 from django.contrib.auth.models import Permission
 from django.contrib.contenttypes.models import ContentType
 from django.core import mail
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -73,11 +76,19 @@ class MarkedPhotosTestBase(TestCase):
         past_monday = candidate
 
         self.gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
+        # Assigned by name, so the upload hook leaves them alone; the
+        # thumbnail marks them as watermarked at upload (ADR 0007).
         self.marked_image = Image.objects.create(
-            gallery=self.gallery, order=0, image=make_uploaded_jpeg('marked.jpg', color='red'),
+            gallery=self.gallery, order=0, image=default_storage.save(
+                'gallery/photos/marked.jpg', make_uploaded_jpeg('marked.jpg', color='red'),
+            ),
+            thumbnail=default_storage.save('gallery/photos/thumbs/marked.webp', ContentFile(b'thumb')),
         )
         self.unmarked_image = Image.objects.create(
-            gallery=self.gallery, order=1, image=make_uploaded_jpeg('unmarked.jpg', color='blue'),
+            gallery=self.gallery, order=1, image=default_storage.save(
+                'gallery/photos/unmarked.jpg', make_uploaded_jpeg('unmarked.jpg', color='blue'),
+            ),
+            thumbnail=default_storage.save('gallery/photos/thumbs/unmarked.webp', ContentFile(b'thumb')),
         )
         self.label = PhotoLabel.objects.create(gallery=self.gallery, name='За печат', order=0)
         proof = ImageProof.objects.create(image=self.marked_image, is_marked=True, comment='crop tighter')
@@ -182,39 +193,9 @@ class MarksFinalizedEmailTest(MarkedPhotosTestBase):
 
 
 class MarkedPhotoImageTest(MarkedPhotosTestBase):
-    """The Marked Photos grid and the download paths all stream the stored
-    original; no second copy of the photo is kept anywhere."""
+    """The download paths stream the stored file at full size."""
 
     MAX_DIMENSION = 400
-
-    def _thumb_response(self):
-        self.client.force_login(self.specialist_user)
-        return self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.marked_image.pk])
-        )
-
-    def test_grid_serves_the_stored_original_without_saving_a_copy(self):
-        from django.core.files.storage import default_storage
-
-        response = self._thumb_response()
-        self.assertEqual(response.status_code, 200)
-        with self.marked_image.image.open('rb') as source:
-            self.assertEqual(b''.join(response.streaming_content), source.read())
-        self.assertFalse(default_storage.exists(f'marked_thumbnails/{self.marked_image.pk}.webp'))
-
-    def test_ownership_is_still_enforced_on_the_thumbnail(self):
-        self.client.force_login(self.other_specialist_user)
-        response = self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.marked_image.pk])
-        )
-        self.assertEqual(response.status_code, 403)
-
-    def test_unmarked_image_has_no_thumbnail(self):
-        self.client.force_login(self.specialist_user)
-        response = self.client.get(
-            reverse('marked_photo_image', args=[self.reservation.pk, self.unmarked_image.pk])
-        )
-        self.assertEqual(response.status_code, 404)
 
     def test_individual_download_still_returns_the_full_size_original(self):
         self.client.force_login(self.specialist_user)
@@ -236,3 +217,72 @@ class MarkedPhotoImageTest(MarkedPhotosTestBase):
         self.client.force_login(self.specialist_user)
         response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
         self.assertContains(response, 'loading="lazy"')
+
+
+class MarkedPhotoOriginalNameTest(MarkedPhotosTestBase):
+    """The photographer finds each pick on their own computer by the name the
+    file had when it was uploaded, not by the stored (WebP) name."""
+
+    def setUp(self):
+        super().setUp()
+        self.marked_image.source_name = 'DSC_2007.jpg'
+        self.marked_image.save(update_fields=['source_name'])
+        self.client.force_login(self.specialist_user)
+
+    def test_page_shows_the_original_file_name(self):
+        response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
+        self.assertContains(response, 'DSC_2007.jpg')
+
+    def test_single_download_uses_original_name_with_stored_extension(self):
+        self.marked_image.image.name = 'reservations/1/proofing/abc123.webp'
+        self.marked_image.save(update_fields=['image'])
+        # The stored file must exist for the download to stream it.
+        from django.core.files.storage import default_storage
+        from django.core.files.base import ContentFile
+        default_storage.save(self.marked_image.image.name, ContentFile(b'webp-bytes'))
+        response = self.client.get(
+            reverse('marked_photo_download', args=[self.reservation.pk, self.marked_image.pk])
+        )
+        self.assertIn('filename="DSC_2007.webp"', response['Content-Disposition'])
+
+    def _zip_names(self):
+        response = self.client.get(reverse('marked_photos_zip', args=[self.reservation.pk]))
+        return sorted(zipfile.ZipFile(BytesIO(response.content)).namelist())
+
+    def test_zip_entries_carry_the_original_name(self):
+        stored_ext = os.path.splitext(self.marked_image.image.name)[1]
+        self.assertEqual(self._zip_names(), [f'DSC_2007{stored_ext}'])
+
+    def test_two_picks_with_the_same_original_name_both_end_up_in_the_zip(self):
+        self.unmarked_image.source_name = 'DSC_2007.jpg'
+        self.unmarked_image.save(update_fields=['source_name'])
+        ImageProof.objects.create(image=self.unmarked_image, is_marked=True)
+        stored_ext = os.path.splitext(self.marked_image.image.name)[1]
+        self.assertEqual(self._zip_names(), [f'DSC_2007-2{stored_ext}', f'DSC_2007{stored_ext}'])
+
+    def test_images_uploaded_before_source_name_fall_back_to_the_stored_name(self):
+        self.marked_image.source_name = ''
+        self.marked_image.save(update_fields=['source_name'])
+        stored = os.path.basename(self.marked_image.image.name)
+        response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
+        self.assertContains(response, stored)
+        self.assertEqual(self._zip_names(), [stored])
+
+
+class MarkedPhotosOrderTest(MarkedPhotosTestBase):
+    """Images with the same order keep their upload order, as on the proofing pages."""
+
+    def test_tied_orders_fall_back_to_upload_order(self):
+        Image.objects.filter(pk=self.unmarked_image.pk).update(order=0)
+        ImageProof.objects.create(image=self.unmarked_image, is_marked=True)
+        # Moving the earlier Image out of the gallery and back gives it the
+        # newest row, so without a tiebreak Postgres returns it second.
+        elsewhere = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
+        Image.objects.filter(pk=self.marked_image.pk).update(gallery=elsewhere)
+        Image.objects.filter(pk=self.marked_image.pk).update(gallery=self.gallery, order=0)
+        self.client.force_login(self.specialist_user)
+        response = self.client.get(reverse('marked_photos', args=[self.reservation.pk]))
+        self.assertEqual(
+            [image.pk for image in response.context['marked_images']],
+            [self.marked_image.pk, self.unmarked_image.pk],
+        )

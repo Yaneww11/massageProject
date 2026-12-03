@@ -1,4 +1,4 @@
-from datetime import time as time_cls, timedelta
+from datetime import datetime, time as time_cls, timedelta
 
 from django.contrib import admin as django_admin
 from django.contrib.auth.models import Permission
@@ -254,7 +254,8 @@ class ClientProfileDeliveredLineTest(FinalsStateBase):
 
     def _mark_delivered(self):
         Reservation.all_objects.filter(pk=self.reservation.pk).update(
-            finals_delivered_at=timezone.now().replace(year=2026, month=3, day=14),
+            # Noon local time: the rendered date is the same in UTC and Europe/Sofia.
+            finals_delivered_at=timezone.make_aware(datetime(2026, 3, 14, 12, 0)),
         )
 
     def test_delivered_line_is_shown_with_the_date(self):

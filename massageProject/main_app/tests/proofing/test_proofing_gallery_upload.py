@@ -109,8 +109,9 @@ class ProofingGalleryUploadViewTest(TestCase):
         self.assertRedirects(response, reverse('profile_page'))
         self.reservation.refresh_from_db()
         image = self.reservation.gallery.images.get()
-        # The longer side is capped at 2560px: 3000x2000 becomes 2560x1707.
-        self.assertEqual((image.width, image.height), (2560, 1707))
+        # The longer side is capped at the gallery's largest client size
+        # (studio default 1600px): 3000x2000 becomes 1600x1067.
+        self.assertEqual((image.width, image.height), (1600, 1067))
 
     def test_specialist_cannot_upload_to_another_specialists_reservation(self):
         self.client.force_login(self.specialist_user)

@@ -2,22 +2,24 @@
 {% load i18n static %}
 
 {% block content %}
-<section class="profile-page">
-  <div class="profile-container">
-    <div class="section-header-row">
-      <div>
-        <span class="profile-eyebrow">{% trans "ГАЛЕРИЯ ЗА ПРЕГЛЕД" %}</span>
-        <h1 class="section-title">{% trans "Качване на галерия за преглед" %}</h1>
-        <p class="section-subtitle">{% trans "Изберете резервация, качете снимките и настройте етикетите за преглед." %}</p>
-      </div>
-    </div>
+<section class="profile-page pgu-page">
+  <div class="pgu-container">
+    <header class="pgu-header">
+      <h1 class="pgu-title">{% trans "Качване на галерия за преглед" %}</h1>
+      <p class="pgu-lede">{% trans "Качете снимките от фотосесията. Клиентът получава имейл едва когато всички снимки са качени, и тогава избира любимите си." %}</p>
+    </header>
 
     {% include "partials/gallery/draft_list.html" %}
 
-    <form method="post" enctype="multipart/form-data" class="gallery-upload-form"
+    <form method="post" enctype="multipart/form-data" class="pgu-form"
           id="chunked-gallery-upload-form"
           data-chunk-size="{{ chunk_size }}"
-          data-done-url="{% url 'profile_page' %}">
+          data-done-url="{% url 'profile_page' %}"
+          data-text-no-client="{% trans 'Изберете фотосесия' %}"
+          data-text-no-photos="{% trans 'Няма избрани снимки' %}"
+          data-text-one-photo="{% trans '1 снимка, {size}' %}"
+          data-text-many-photos="{% trans '{count} снимки, {size}' %}"
+          data-text-labels="{% trans 'Етикети: {labels}' %}">
       {% csrf_token %}
 
       {% if upload_form.non_field_errors %}
@@ -26,48 +28,94 @@
       </div>
       {% endif %}
 
-      <div class="form-group">
-        <label class="form-label" for="{{ upload_form.reservation.id_for_label }}">{% trans "Резервация" %}</label>
-        {{ upload_form.reservation }}
-        {% if upload_form.reservation.errors %}<div class="error-message">{{ upload_form.reservation.errors }}</div>{% endif %}
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="{{ upload_form.images.id_for_label }}">{% trans "Снимки" %}</label>
-        {{ upload_form.images }}
-        {% if upload_form.images.errors %}<div class="error-message">{{ upload_form.images.errors }}</div>{% endif %}
-      </div>
-
-      <div class="form-group">
-        <span class="profile-eyebrow">{% trans "ЕТИКЕТИ ЗА ПРЕГЛЕД" %}</span>
-        <p class="section-subtitle">{% trans "По избор: задайте етикети (напр. „за печат“), с които клиентът може да маркира снимки." %}</p>
-        {{ label_formset.management_form }}
-        {% if label_formset.non_form_errors %}
-        <div class="alert alert-danger">
-          {% for error in label_formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}
-        </div>
-        {% endif %}
-        <div class="label-formset-rows">
-          {% for label_form in label_formset %}
-          <div class="label-formset-row">
-            <div class="form-group">
-              <label class="form-label">{% trans "Име на етикет" %}</label>
-              {{ label_form.name }}
-              {% if label_form.name.errors %}<div class="error-message">{{ label_form.name.errors }}</div>{% endif %}
-            </div>
-            {% if label_form.non_field_errors %}<div class="error-message">{{ label_form.non_field_errors }}</div>{% endif %}
+      <ol class="pgu-steps">
+        <li class="pgu-step">
+          <div class="pgu-step-head">
+            <label class="pgu-step-title" for="{{ upload_form.reservation.id_for_label }}">{% trans "Фотосесия" %}</label>
+            <p class="pgu-step-help">{% trans "Показват се само минали сесии, които още нямат галерия." %}</p>
           </div>
-          {% endfor %}
+          <div class="form-group pgu-field">
+            {{ upload_form.reservation }}
+            {% if upload_form.reservation.errors %}<div class="error-message">{{ upload_form.reservation.errors }}</div>{% endif %}
+          </div>
+        </li>
+
+        <li class="pgu-step">
+          <div class="pgu-step-head">
+            <h2 class="pgu-step-title">{% trans "Снимки" %}</h2>
+            <p class="pgu-step-help">{% blocktrans %}Снимките се качват на групи по {{ chunk_size }} и стават видими за клиента едва след като качването приключи.{% endblocktrans %}</p>
+          </div>
+          <div class="pgu-drop" data-dropzone>
+            {{ upload_form.images }}
+            <div class="pgu-drop-empty">
+              <span class="pgu-drop-icon" aria-hidden="true"><i class="fas fa-images"></i></span>
+              <span class="pgu-drop-main">{% trans "Пуснете снимките тук" %}</span>
+              <span class="pgu-drop-sub">{% trans "или щракнете, за да ги изберете от компютъра" %}</span>
+            </div>
+            <div class="pgu-drop-filled" hidden>
+              <div class="pgu-drop-strip" data-strip></div>
+              <p class="pgu-drop-count" data-count aria-live="polite"></p>
+              <span class="pgu-drop-sub">{% trans "Щракнете или пуснете други снимки, за да смените избора." %}</span>
+            </div>
+          </div>
+          {% if upload_form.images.errors %}<div class="error-message">{{ upload_form.images.errors }}</div>{% endif %}
+        </li>
+
+        {% include "partials/gallery/watermark_settings.html" %}
+
+        <li class="pgu-step">
+          <div class="pgu-step-head">
+            <h2 class="pgu-step-title">{% trans "Етикети" %} <span class="pgu-optional">{% trans "по избор" %}</span></h2>
+            <p class="pgu-step-help">{% trans "Категории, с които клиентът подрежда избраните снимки, например „за печат“ или „за албум“." %}</p>
+          </div>
+          {{ label_formset.management_form }}
+          {% if label_formset.non_form_errors %}
+          <div class="alert alert-danger">
+            {% for error in label_formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+          {% endif %}
+          <div class="label-formset-rows" data-label-rows>
+            {% for label_form in label_formset %}
+            <div class="label-formset-row">
+              <div class="pgu-label-input">
+                <label class="pgu-sr-only" for="{{ label_form.name.id_for_label }}">{% trans "Име на етикет" %}</label>
+                {{ label_form.name }}
+                <button type="button" class="pgu-icon-btn" data-remove-label title="{% trans 'Премахни етикета' %}" aria-label="{% trans 'Премахни етикета' %}"><i class="fas fa-times" aria-hidden="true"></i></button>
+              </div>
+              {% if label_form.name.errors %}<div class="error-message">{{ label_form.name.errors }}</div>{% endif %}
+              {% if label_form.non_field_errors %}<div class="error-message">{{ label_form.non_field_errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <template id="label-row-template">
+            <div class="label-formset-row">
+              <div class="pgu-label-input">
+                <label class="pgu-sr-only" for="{{ label_formset.empty_form.name.id_for_label }}">{% trans "Име на етикет" %}</label>
+                {{ label_formset.empty_form.name }}
+                <button type="button" class="pgu-icon-btn" data-remove-label title="{% trans 'Премахни етикета' %}" aria-label="{% trans 'Премахни етикета' %}"><i class="fas fa-times" aria-hidden="true"></i></button>
+              </div>
+            </div>
+          </template>
+          <button type="button" class="pgu-add-label" data-add-label hidden><i class="fas fa-plus" aria-hidden="true"></i> {% trans "Добави етикет" %}</button>
+        </li>
+      </ol>
+
+      <div class="pgu-actionbar">
+        <div class="pgu-actionbar-inner">
+          <div class="pgu-summary" data-summary aria-live="polite">
+            <span class="pgu-summary-main" data-summary-client>{% trans "Изберете фотосесия" %}</span>
+            <span class="pgu-summary-sub" data-summary-photos>{% trans "Няма избрани снимки" %}</span>
+          </div>
+          <button type="submit" class="btn-primary-profile pgu-submit" id="chunked-upload-submit">
+            <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i> {% trans "Качи и уведоми клиента" %}
+          </button>
         </div>
+        {% include "partials/gallery/chunked_upload_ui.html" %}
       </div>
-
-      <p class="form-hint">{% blocktrans %}Снимките се качват на групи по {{ chunk_size }} и стават видими за клиента едва след като качването приключи.{% endblocktrans %}</p>
-
-      {% include "partials/gallery/chunked_upload_ui.html" %}
-
-      <button type="submit" class="btn-primary-profile" id="chunked-upload-submit">{% trans "Качете галерията" %}</button>
     </form>
   </div>
 </section>
 <script src="{% static 'js/chunked-gallery-upload.js' %}" defer></script>
+<script src="{% static 'js/proofing-upload-page.js' %}" defer></script>
+<script src="{% static 'js/watermark-settings.js' %}" defer></script>
 {% endblock %}

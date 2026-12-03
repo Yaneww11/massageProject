@@ -6,46 +6,9 @@ from django.dispatch import receiver
 from django.contrib.auth import get_user_model
 import sentry_sdk
 
-from massageProject.main_app.models import Gallery, Image, Reservation
+from massageProject.main_app.models import Gallery, Reservation
 
 logger = logging.getLogger(__name__)
-
-
-def _delete_image_derivatives(image):
-    """Every cached derivative of one Image: the per-user watermarked proofs.
-    They are keyed by row id, so they survive a replaced or deleted photo
-    unless evicted here."""
-    prefix = f'proof_derivatives/{image.pk}/'
-    try:
-        _, filenames = default_storage.listdir(prefix)
-    except (FileNotFoundError, NotADirectoryError):
-        filenames = []
-    for filename in filenames:
-        default_storage.delete(prefix + filename)
-
-
-@receiver(pre_save, sender=Image)
-def clear_proof_derivatives_on_image_change(sender, instance, **kwargs):
-    """Derivatives are cached against the row, so replacing the original file
-    must clear them or the stale ones keep being served."""
-    if not instance.pk:
-        return
-    try:
-        old_instance = Image.objects.get(pk=instance.pk)
-    except Image.DoesNotExist:
-        return
-    old_name = old_instance.image.name if old_instance.image else None
-    new_name = instance.image.name if instance.image else None
-    if old_name == new_name:
-        return
-    _delete_image_derivatives(instance)
-
-
-@receiver(pre_delete, sender=Image)
-def clear_proof_derivatives_on_image_delete(sender, instance, **kwargs):
-    """Otherwise the derivatives are orphaned in the bucket forever — nothing
-    else references them once the row is gone."""
-    _delete_image_derivatives(instance)
 
 
 @receiver(post_delete, sender=Reservation)

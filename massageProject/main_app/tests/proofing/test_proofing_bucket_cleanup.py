@@ -7,8 +7,8 @@ from unittest.mock import patch
 
 from django.core.management import call_command
 
+from django.core.exceptions import ValidationError
 from django.core.files.storage import default_storage
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -98,10 +98,13 @@ class UploadPathTest(BucketLayoutBase):
         image = self._add_image(album)
         self.assertTrue(image.image.name.startswith('gallery/photos/'), image.image.name)
 
-    def test_proofing_gallery_without_any_reservation_keeps_the_shared_folder(self):
+    def test_proofing_gallery_without_any_reservation_refuses_uploads(self):
+        # No client to name in the watermark, and an unwatermarked copy must
+        # never be stored (ADR 0007).
         orphan = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
-        image = self._add_image(orphan)
-        self.assertTrue(image.image.name.startswith('gallery/photos/'), image.image.name)
+        with self.assertRaises(ValidationError):
+            self._add_image(orphan)
+        self.assertFalse(orphan.images.exists())
 
 
 class PurgeUnmarkedProofsTest(BucketLayoutBase):
@@ -126,13 +129,6 @@ class PurgeUnmarkedProofsTest(BucketLayoutBase):
         self.reservation.purge_finalized_proofs()
         self.assertFalse(default_storage.exists(unmarked_name))
         self.assertTrue(default_storage.exists(marked_name))
-
-    def test_purge_evicts_the_kept_photos_proof_derivatives(self):
-        derivative = f'proof_derivatives/{self.marked.pk}/abc.jpg'
-        default_storage.save(derivative, SimpleUploadedFile('d.jpg', b'x'))
-        self.reservation.purge_finalized_proofs()
-        self.assertFalse(default_storage.exists(derivative))
-        self.assertTrue(default_storage.exists(self.marked.image.name))
 
     def test_purge_is_idempotent(self):
         self.reservation.purge_finalized_proofs()
@@ -162,12 +158,9 @@ class PurgeUnmarkedProofsTest(BucketLayoutBase):
         """The purge runs from cron precisely because this number is ~4 and a
         gallery holds up to 400 photos. A regression here — an exists() guard
         creeping back in, say — silently doubles a run that is already minutes
-        long against a real bucket, so it is asserted rather than assumed."""
-        for image in self.proofing_gallery.images.all():
-            default_storage.save(
-                f'proof_derivatives/{image.pk}/abc.jpg', SimpleUploadedFile('d.jpg', b'x'),
-            )
-
+        long against a real bucket, so it is asserted rather than assumed.
+        These Images were watermarked at upload (ADR 0007), so each is a
+        viewer copy plus a thumbnail and has no cached derivatives."""
         backend = type(default_storage._wrapped)
         watched = ('listdir', 'delete', 'exists')
         calls = Counter()
@@ -258,11 +251,11 @@ class PurgeCommandTest(BucketLayoutBase):
     def test_one_failing_reservation_does_not_abort_the_run(self):
         self.reservation.finalize_proofing()
         other_gallery = Gallery.objects.create(gallery_type=Gallery.TYPE_PROOFING)
-        other_unmarked = self._add_image(other_gallery, name='other.jpg')
         other = Reservation.objects.create(
             user=self.user, service=self.service, specialist=self.specialist,
             date=self.reservation.date, time=time_cls(14, 0), gallery=other_gallery,
         )
+        other_unmarked = self._add_image(other_gallery, name='other.jpg')
         other.finalize_proofing()
         real_purge = Reservation.purge_finalized_proofs
         broken_pk = self.reservation.pk

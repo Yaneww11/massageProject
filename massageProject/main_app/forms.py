@@ -7,7 +7,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from massageProject.main_app.mixins import DisableFieldMixin
-from massageProject.main_app.models import Reservation, Comment, Specialist, TimeOff
+from massageProject.main_app import watermark
+from massageProject.main_app.models import Gallery, Reservation, Comment, Specialist, TimeOff
 
 
 class MultipleFileInput(forms.ClearableFileInput):
@@ -194,4 +195,34 @@ class ProofingLabelForm(forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-textarea'}),
     )
 
-ProofingLabelFormSet = forms.formset_factory(ProofingLabelForm, extra=3)
+ProofingLabelFormSet = forms.formset_factory(ProofingLabelForm, extra=1)
+
+
+class WatermarkSettingsForm(forms.Form):
+    """The Watermark Settings step of the proofing upload page. Fields,
+    choices and ranges come from the Gallery model, so the page validates
+    exactly what the gallery accepts."""
+    RADIO_FIELDS = (
+        'watermark_placement', 'watermark_density', 'watermark_text_size', 'watermark_max_size',
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in watermark.SETTING_FIELDS:
+            self.fields[name] = Gallery._meta.get_field(name).formfield()
+        for name in self.RADIO_FIELDS:
+            self.fields[name].widget = forms.RadioSelect(choices=self.fields[name].choices)
+        # Model validators only run in Model.full_clean(), so the range is
+        # restated here for the form.
+        self.fields['watermark_opacity'] = Gallery._meta.get_field('watermark_opacity').formfield(
+            min_value=watermark.OPACITY_MIN, max_value=watermark.OPACITY_MAX,
+            widget=forms.NumberInput(attrs={'type': 'range', 'step': 1}),
+        )
+        self.fields['watermark_extra_text'].widget.attrs.update({
+            'placeholder': _('Например името на студиото'),
+        })
+
+    def lock(self):
+        """Read-only: the gallery already holds Images watermarked with these."""
+        for field in self.fields.values():
+            field.disabled = True

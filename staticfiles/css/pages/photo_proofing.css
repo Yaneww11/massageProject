@@ -4,7 +4,20 @@
     background: var(--bg-light);
     min-height: 60vh;
     padding-bottom: 110px;
-    /* No iOS long-press "Save to Photos" sheet on any image of this page. */
+}
+
+/* SiteConfiguration.block_image_saving: no iOS long-press "Save to Photos"
+   sheet, no dragging a photo out, and right-click lands on the photo's frame
+   rather than the image ("Save image as…"). Off: the browser behaves
+   normally. Clicks and touches still reach the frame, the viewer stage and
+   their listeners. */
+.proof-page.is-save-blocked {
+    -webkit-touch-callout: none;
+}
+
+.proof-page.is-save-blocked img {
+    pointer-events: none;
+    -webkit-user-drag: none;
     -webkit-touch-callout: none;
 }
 
@@ -249,8 +262,6 @@
     object-fit: cover;
     display: block;
     user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
 }
 
 /* Grease-pencil circle around the frame number, drawn on when marked */
@@ -703,9 +714,7 @@
     border-radius: var(--radius-md);
     background: var(--bg-raised);
     display: block;
-    pointer-events: none;
     user-select: none;
-    -webkit-user-drag: none;
 }
 
 /* A single pick gets the full width, shown whole rather than cropped. */
@@ -806,9 +815,7 @@
     aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
-    pointer-events: none;
     user-select: none;
-    -webkit-user-drag: none;
 }
 
 .proof-compare-pane-footer {
@@ -947,7 +954,6 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--radius-md);
-    pointer-events: none;
     user-select: none;
 }
 
@@ -1110,7 +1116,6 @@ body.proof-viewer-open { overflow: hidden; }
     justify-content: center;
     user-select: none;
     -webkit-user-select: none;
-    -webkit-touch-callout: none;
 }
 
 .proof-viewer-img {
@@ -1120,11 +1125,8 @@ body.proof-viewer-open { overflow: hidden; }
     width: auto;
     height: auto;
     object-fit: contain;
-    pointer-events: none;
     user-select: none;
     -webkit-user-select: none;
-    -webkit-user-drag: none;
-    -webkit-touch-callout: none;
 }
 
 .proof-viewer.is-marked .proof-viewer-img {

@@ -7,13 +7,17 @@ from PIL import Image as PILImage, ImageOps
 from django.core.files.base import ContentFile
 from django.db import models, transaction
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
-from django.core.validators import MaxLengthValidator, RegexValidator
+from django.core.validators import (
+    MaxLengthValidator, MaxValueValidator, MinValueValidator, RegexValidator,
+)
 from django.db.models import JSONField
 from django.utils import timezone
 from django.utils.html import strip_tags
 from django.utils.translation import gettext_lazy as _
 from datetime import datetime, timedelta
 
+from massageProject.main_app import watermark
+from massageProject.main_app.proof_derivative import client_identity, render_proof_derivative
 from massageProject.main_app.theme import COLOR_PRESETS
 
 class ServiceGroup(models.Model):
@@ -612,25 +616,17 @@ class Reservation(models.Model):
 
     def purge_finalized_proofs(self):
         """Drop the frames the client did not keep, so the reservation's bucket
-        folder is left holding only their choice, and evict the watermarked
-        proof derivatives of the ones they kept — once review is finalised
-        nobody views them. Deleting the unmarked rows is what clears their
-        storage: the pre_delete receivers in signals.py remove each original
-        and its cached derivatives. Idempotent — a second run finds nothing
-        left to delete. Returns the number of rows removed.
+        folder is left holding only their choice. Deleting the unmarked rows is
+        what clears their storage: the pre_delete receivers in signals.py remove
+        each stored file. Idempotent — a second run finds nothing left to
+        delete. Returns the number of rows removed.
 
         Note this is one-way: unlock_proofing() still reopens the review, but
-        only over the photos that survived (their derivatives are regenerated
-        on first view).
+        only over the photos that survived.
         """
-        from massageProject.main_app.signals import _delete_image_derivatives
-
         unmarked = self._unmarked_proofs()
         _total, per_model = unmarked.delete()
         deleted = per_model.get(Image._meta.label, 0)
-        if self.gallery_id:
-            for image in Image.objects.filter(gallery_id=self.gallery_id).only('pk'):
-                _delete_image_derivatives(image)
         purged_at = timezone.now()
         Reservation.all_objects.filter(pk=self.pk).update(proofs_purged_at=purged_at)
         self.proofs_purged_at = purged_at
@@ -899,6 +895,75 @@ class Gallery(models.Model):
         null=True, blank=True, verbose_name=_('Публикувана на'),
     )
 
+    # Watermark Settings (CONTEXT.md). Copied from the studio defaults when a
+    # proofing Draft Gallery is created, then fixed once it has its first
+    # Image: the stored Images were watermarked with them (ADR 0007).
+    watermark_placement = models.CharField(
+        max_length=10, choices=watermark.PLACEMENT_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['placement'],
+        verbose_name=_('Воден знак: разположение'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: къде стои водният знак върху снимките, '
+            'които клиентът вижда при прегледа. Не може да се променя, след като в '
+            'галерията има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+    watermark_density = models.CharField(
+        max_length=10, choices=watermark.DENSITY_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['density'],
+        verbose_name=_('Воден знак: гъстота'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко често се повтаря водният знак, '
+            'когато е "По цялата снимка". Не може да се променя, след като в галерията '
+            'има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+    watermark_text_size = models.CharField(
+        max_length=10, choices=watermark.TEXT_SIZE_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['text_size'],
+        verbose_name=_('Воден знак: размер на текста'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко голям е текстът на водния знак. '
+            'Не може да се променя, след като в галерията има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+    watermark_opacity = models.PositiveSmallIntegerField(
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['opacity'],
+        validators=[
+            MinValueValidator(watermark.OPACITY_MIN), MaxValueValidator(watermark.OPACITY_MAX),
+        ],
+        verbose_name=_('Воден знак: плътност (%)'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: колко ясно се вижда водният знак — от '
+            '10 (едва се вижда) до 60 (силно изпъква). Не може да се променя, след като '
+            'в галерията има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+    watermark_max_size = models.PositiveSmallIntegerField(
+        choices=watermark.MAX_SIZE_CHOICES, default=watermark.DEFAULT_MAX_SIZE,
+        verbose_name=_('Най-голям размер за клиента'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: най-голямата дължина на страната (в '
+            'пиксели), с която клиентът вижда снимките при прегледа. Не може да се '
+            'променя, след като в галерията има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+    watermark_extra_text = models.CharField(
+        max_length=watermark.EXTRA_TEXT_MAX_LENGTH, blank=True,
+        verbose_name=_('Воден знак: допълнителен текст'),
+        help_text=_(
+            'Само за галерии за преглед на снимки: кратък текст (до 40 знака), изписан '
+            'след името на клиента във водния знак. Не може да се променя, след като в '
+            'галерията има качени снимки.'
+            ' Избира се в стъпка „Воден знак“ на страницата за качване на галерия за преглед.'
+        ),
+    )
+
     class Meta:
         ordering = ['order']
         verbose_name = _('Галерия')
@@ -915,6 +980,23 @@ class Gallery(models.Model):
                 })
         if self.gallery_type == self.TYPE_ALBUM and not self.title:
             raise ValidationError({'title': _('Заглавието е задължително за галерии от тип "Албум".')})
+        self._validate_watermark_settings_locked()
+
+    def _validate_watermark_settings_locked(self):
+        if not self.pk or not self.images.exists():
+            return
+        stored = Gallery.objects.filter(pk=self.pk).values(*watermark.SETTING_FIELDS).first()
+        if stored is None:
+            return
+        message = _(
+            'Настройките на водния знак не могат да се променят, след като в галерията има '
+            'снимки. Изтрийте снимките и ги качете отново.'
+        )
+        changed = {
+            field: message for field, value in stored.items() if getattr(self, field) != value
+        }
+        if changed:
+            raise ValidationError(changed)
 
     def __str__(self):
         if self.gallery_type == self.TYPE_HOMEPAGE and hasattr(self, 'home_page'):
@@ -965,6 +1047,13 @@ def gallery_image_upload_to(instance, filename):
     return f'reservations/{reservation_id}/{subfolder}/{filename}'
 
 
+def proof_thumbnail_upload_to(instance, filename):
+    """A Proof Derivative's grid thumbnail sits in `thumbs/` beside the
+    viewer copy, under the same base name."""
+    folder = os.path.dirname(gallery_image_upload_to(instance, filename))
+    return f'{folder}/thumbs/{filename}'
+
+
 class Image(WebPImageFieldsMixin, models.Model):
     CROP_TOP = 'top'
     CROP_CENTER = 'center'
@@ -1005,13 +1094,32 @@ class Image(WebPImageFieldsMixin, models.Model):
         max_length=255, blank=True,
         help_text=_('Използва се като алтернативен текст (alt) за тази снимка.'),
     )
+    # Proofing Galleries only: the watermarked grid thumbnail stored next to
+    # the watermarked viewer copy in `image` (ADR 0007). Empty elsewhere, and
+    # on proofing Images uploaded before watermarking moved to upload time.
+    thumbnail = models.ImageField(
+        upload_to=proof_thumbnail_upload_to, blank=True, editable=False,
+        help_text=_(
+            'Само за галерии за преглед на снимки: умалено копие с воден знак, което се '
+            'показва в мрежата от снимки на страницата за преглед на снимки на клиента, в '
+            '„Преглед като клиент“ и на страницата „Маркирани снимки“. Създава се '
+            'автоматично при качване.'
+        ),
+    )
     # Dimensions of the stored WebP file, filled by convert_image_field_to_webp().
     width = models.PositiveIntegerField(null=True, blank=True, editable=False)
     height = models.PositiveIntegerField(null=True, blank=True, editable=False)
     # convert_image_field_to_webp() rewrites `image.name` to .webp and the
     # stored size becomes the WebP size, so a resumed upload has nothing left
     # to recognise an already-uploaded file by unless it is captured here.
-    source_name = models.CharField(max_length=255, blank=True, verbose_name=_('Име на файла при качване'))
+    source_name = models.CharField(
+        max_length=255, blank=True, verbose_name=_('Име на файла при качване'),
+        help_text=_(
+            'Показва се под всяка снимка на страницата „Маркирани снимки“ и се използва '
+            'като име на файла при изтегляне (единично и в ZIP), за да намерите снимката '
+            'на своя компютър.'
+        ),
+    )
     source_size = models.PositiveBigIntegerField(null=True, blank=True, verbose_name=_('Размер при качване'))
     order = models.PositiveIntegerField(
         default=0, verbose_name=_('Ред'),
@@ -1029,11 +1137,55 @@ class Image(WebPImageFieldsMixin, models.Model):
     def __str__(self):
         return self.alt_text or f"Снимка {self.order}"
 
+    @property
+    def original_name(self):
+        """The file name the photographer uploaded; images uploaded before
+        `source_name` existed fall back to the stored file name."""
+        return self.source_name or os.path.basename(self.image.name)
+
+    @property
+    def download_name(self):
+        """`original_name` with the stored file's extension, since the stored
+        file (e.g. a WebP) is what gets downloaded."""
+        stem = os.path.splitext(self.original_name)[0]
+        return stem + os.path.splitext(self.image.name)[1]
+
     def convert_image_field_to_webp(self, field_name):
+        if self.gallery.gallery_type == Gallery.TYPE_PROOFING:
+            size = self._replace_with_proof_derivative()
+        else:
+            size = super().convert_image_field_to_webp(field_name)
         # Set explicitly rather than via ImageField(width_field=...): that binding
         # reads the file on every load of a row whose dimensions are still NULL.
-        self.width, self.height = size = super().convert_image_field_to_webp(field_name)
+        self.width, self.height = size
         return size
+
+    def _replace_with_proof_derivative(self):
+        """Swap the fresh upload for its watermarked viewer copy and thumbnail,
+        so the original is never written to storage (ADR 0007). A file Pillow
+        cannot decode raises ValidationError, failing just this Image."""
+        reservation = (
+            Reservation.all_objects.select_related('user')
+            .filter(pk=self.gallery.reservation_id).first()
+        )
+        if reservation is None:
+            raise ValidationError({'image': _(
+                'Галерията за преглед на снимки няма резервация, затова снимките не '
+                'могат да получат воден знак.'
+            )})
+        self.image.seek(0)
+        try:
+            derivative = render_proof_derivative(
+                self.image, client_identity(reservation.user, reservation),
+                watermark.settings_of(self.gallery),
+            )
+        except (OSError, SyntaxError, ValueError, PILImage.DecompressionBombError):
+            # OSError covers UnidentifiedImageError and truncated data.
+            raise ValidationError({'image': _('Снимката не може да бъде прочетена.')})
+        name = os.path.splitext(os.path.basename(self.image.name))[0] + '.webp'
+        self.image = ContentFile(derivative.viewer, name=name)
+        self.thumbnail = ContentFile(derivative.thumbnail, name=name)
+        return derivative.size
 
     def clean(self):
         super().clean()
@@ -1470,6 +1622,78 @@ class SiteConfiguration(models.Model):
     google_login_enabled = models.BooleanField(
         default=True, verbose_name=_('Вход с Google активен'),
         help_text=_('Когато е изключено, скрива опцията "Вход с Google" в модала за вход.'),
+    )
+
+    watermark_placement = models.CharField(
+        max_length=10, choices=watermark.PLACEMENT_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['placement'],
+        verbose_name=_('Воден знак: разположение'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: къде стои '
+            'водният знак върху снимките, които клиентът вижда при прегледа. Може да се '
+            'промени за отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_density = models.CharField(
+        max_length=10, choices=watermark.DENSITY_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['density'],
+        verbose_name=_('Воден знак: гъстота'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко често се '
+            'повтаря водният знак, когато е "По цялата снимка". Може да се промени за '
+            'отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_text_size = models.CharField(
+        max_length=10, choices=watermark.TEXT_SIZE_CHOICES,
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['text_size'],
+        verbose_name=_('Воден знак: размер на текста'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко голям е '
+            'текстът на водния знак върху снимките, които клиентът вижда при прегледа. '
+            'Може да се промени за отделна галерия на страницата за качване на снимки.'
+        ),
+    )
+    watermark_opacity = models.PositiveSmallIntegerField(
+        default=watermark.PRESETS[watermark.DEFAULT_PRESET]['opacity'],
+        validators=[
+            MinValueValidator(watermark.OPACITY_MIN), MaxValueValidator(watermark.OPACITY_MAX),
+        ],
+        verbose_name=_('Воден знак: плътност (%)'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: колко ясно се '
+            'вижда водният знак върху снимките при прегледа — от 10 (едва се вижда) до '
+            '60 (силно изпъква). Може да се промени за отделна галерия на страницата за '
+            'качване на снимки.'
+        ),
+    )
+    watermark_max_size = models.PositiveSmallIntegerField(
+        choices=watermark.MAX_SIZE_CHOICES, default=watermark.DEFAULT_MAX_SIZE,
+        verbose_name=_('Най-голям размер за клиента'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: най-голямата '
+            'дължина на страната (в пиксели), с която клиентът вижда снимките при '
+            'прегледа. Може да се промени за отделна галерия на страницата за качване '
+            'на снимки.'
+        ),
+    )
+    watermark_extra_text = models.CharField(
+        max_length=watermark.EXTRA_TEXT_MAX_LENGTH, blank=True,
+        verbose_name=_('Воден знак: допълнителен текст'),
+        help_text=_(
+            'Начална стойност за всяка нова галерия за преглед на снимки: кратък текст '
+            '(до 40 знака, напр. името на студиото), изписан след името на клиента във '
+            'водния знак. Може да се промени за отделна галерия на страницата за '
+            'качване на снимки. Ако е празно, се изписва само името на клиента.'
+        ),
+    )
+    block_image_saving = models.BooleanField(
+        default=True, verbose_name=_('Блокирай десен бутон и запазване'),
+        help_text=_(
+            'Когато е включено, клиентът не може да отвори менюто с десен бутон, да '
+            'издърпа или да запази с продължително натискане снимките при прегледа на '
+            'снимки. Това затруднява копирането, но не може да спре снимка на екрана.'
+        ),
     )
 
     class Meta:

@@ -1,0 +1,16 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "typeCheckingMode": "off",
+  "reportMissingImports": "error",
+  "reportUndefinedVariable": "error",
+  "exclude": [
+    "venv",
+    ".claude",
+    ".worktrees",
+    "**/__pycache__",
+    "**/migrations",
+    "static_collected",
+    "media"
+  ]
+}

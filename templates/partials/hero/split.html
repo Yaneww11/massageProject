@@ -29,7 +29,13 @@
             </div>
         </div>
         <div class="hp-hero-media">
+            {% with first_image=gallery_images.0 %}
+            {% if first_image %}
             <img src="{{ first_image.image.url }}" alt="{% if page %}{{ page.brand_name_plain }}{% else %}{% trans "Нашето студио" %}{% endif %}" style="object-position: center {{ first_image.crop_position }};">
+            {% else %}
+            <img src="{% static 'images/home_background.jpg' %}" alt="{% if page %}{{ page.brand_name_plain }}{% else %}{% trans "Нашето студио" %}{% endif %}">
+            {% endif %}
+            {% endwith %}
         </div>
     </div>
 </section>

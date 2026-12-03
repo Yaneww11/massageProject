@@ -1,6 +1,7 @@
 from django.test import TestCase, override_settings
-from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+
+from massageProject.main_app.tests.helpers import make_uploaded_jpeg
 from massageProject.main_app.models import BusinessInfo
 
 
@@ -26,7 +27,7 @@ class BusinessInfoJsonFieldsTest(TestCase):
 
 class AboutPageContextTest(TestCase):
     def setUp(self):
-        dummy_image = SimpleUploadedFile(name='studio.jpg', content=b'', content_type='image/jpeg')
+        dummy_image = make_uploaded_jpeg('studio.jpg')
         BusinessInfo.objects.create(description="Reneta's studio.", main_image=dummy_image)
 
     def test_about_page_has_no_specialist_context(self):
@@ -41,26 +42,22 @@ class AboutPageContextTest(TestCase):
 
 
 class HeaderNavTest(TestCase):
-    def test_nav_has_six_links_in_order(self):
-        response = self.client.get(reverse('index'))
-        content = response.content.decode()
-        # Use reverse to get the correct URL with language prefix
-        about_url = reverse('about_page')
-        reviews_url = reverse('about_page') + '#reviews'
-        about_pos = content.find(f'href="{about_url}"')
-        reviews_pos = content.find(f'href="{reviews_url}"')
-        self.assertGreater(about_pos, 0)
-        self.assertGreater(reviews_pos, about_pos)
+    """Reviews live on the home page; the header links to its #reviews anchor."""
 
-    def test_about_page_has_reviews_anchor(self):
-        BusinessInfo.objects.create(description="Studio")
-        response = self.client.get(reverse('about_page'))
+    def test_nav_reviews_link_points_at_home_anchor(self):
+        response = self.client.get(reverse('index'))
+        self.assertContains(response, f'href="{reverse("index")}#reviews"')
+
+    def test_home_page_has_reviews_anchor(self):
+        response = self.client.get(reverse('index'))
         self.assertContains(response, 'id="reviews"')
 
 
+# The site owner rewrites page text through the bg catalog; render the template's own strings.
+@override_settings(LOCALE_PATHS=[])
 class AboutPageHeroInfoTest(TestCase):
     def setUp(self):
-        dummy_image = SimpleUploadedFile(name='studio.jpg', content=b'', content_type='image/jpeg')
+        dummy_image = make_uploaded_jpeg('studio.jpg')
         self.info = BusinessInfo.objects.create(
             description="Реновирано студио с лично отношение.",
             main_image=dummy_image,

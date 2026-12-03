@@ -1,4 +1,3 @@
-import hashlib
 import logging
 import os
 import zipfile
@@ -13,22 +12,18 @@ from django.utils.cache import add_never_cache_headers, patch_vary_headers
 from django.views.generic import TemplateView, ListView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
-from django.core import signing
 from django.core.exceptions import PermissionDenied
-from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.paginator import Paginator
-from django.http.request import validate_host
 from django.utils import timezone
 from django.utils.translation import gettext as _, gettext_lazy as _lazy
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Max, Q, Value
 from django.db.models.functions import Concat
 from django.contrib import messages
 from django.core.cache import cache
 from django.http import HttpResponse, FileResponse, JsonResponse, Http404
-from PIL import Image as PILImage, ImageDraw, ImageFont
 
 from massageProject.main_app.context_processors import get_homepage
 from massageProject.main_app.signals import delete_file_from_gcs
@@ -36,11 +31,13 @@ from massageProject.main_app.emails import send_gallery_ready_email, send_marks_
 from massageProject.main_app.ics import build_reservation_ics
 from massageProject.main_app.forms import ReservationCreateForm, ReservationEditForm, \
     ReservationDeleteForm, CommentForm, UserNameForm, ProofingGalleryUploadForm, \
-    ProofingLabelFormSet, TimeOffForm
+    ProofingLabelFormSet, TimeOffForm, WatermarkSettingsForm
 from massageProject.main_app.mixins import BookingEnabledMixin, booking_enabled_required, \
     CommentsEnabledMixin, comments_enabled_required, PhotographerModeMixin
 from massageProject.main_app.models import Service, Specialist, Reservation, Comment, WorkingHours, ServiceGroup, \
-    Gallery, Image, ImageProof, PhotoLabel, TimeOff
+    Gallery, Image, ImageProof, PhotoLabel, SiteConfiguration, TimeOff
+from massageProject.main_app import watermark
+from massageProject.main_app.proof_derivative import client_display_name, client_identity
 
 logger = logging.getLogger(__name__)
 
@@ -437,6 +434,7 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
     reservation_field = None
     page_title = None
     uses_labels = False
+    uses_watermark_settings = False
 
     def _load_scope(self):
         is_staff_mode, specialist = _resolve_photo_workflow_scope(self.request.user)
@@ -530,14 +528,65 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             )
         if self.uses_labels and 'label_formset' not in context:
             context['label_formset'] = ProofingLabelFormSet(prefix='labels')
+        if self.uses_watermark_settings:
+            context.update(self._watermark_context(context))
         return context
+
+    def _watermark_context(self, context):
+        """The Watermark Settings step: the form, whether it is read-only, and
+        what the browser preview needs to redraw for any session chosen."""
+        drafts = {
+            str(draft.draft_reservation_id): {
+                'settings': watermark.settings_of(draft), 'locked': draft.image_count > 0,
+            }
+            for draft in context['drafts']
+        }
+        upload_form = context['upload_form']
+        reservation_id = str(upload_form['reservation'].value() or '')
+        draft = drafts.get(reservation_id)
+        locked = bool(draft and draft['locked'])
+        watermark_form = context.get('watermark_form')
+        if watermark_form is None or locked:
+            initial = draft['settings'] if draft else self._initial_watermark_settings()
+            watermark_form = WatermarkSettingsForm(initial=initial)
+        if locked:
+            watermark_form.lock()
+
+        values = {field: watermark_form[field].value() for field in watermark.SETTING_FIELDS}
+        try:
+            opacity = int(values['watermark_opacity'])
+        except (TypeError, ValueError):
+            opacity = None
+        preset = watermark.matching_preset({**values, 'watermark_opacity': opacity})
+        clients = {
+            str(r.pk): client_display_name(r.user)
+            for r in upload_form.fields['reservation'].queryset
+        }
+        return {
+            'watermark_form': watermark_form,
+            'watermark_locked': locked,
+            'watermark_preset': preset,
+            'watermark_preset_cards': watermark.PRESET_CARDS,
+            'watermark_data': {
+                'presets': watermark.PRESETS,
+                'textSizeScale': watermark.TEXT_SIZE_SCALE,
+                'densitySpacing': {key: list(gaps) for key, gaps in watermark.DENSITY_SPACING.items()},
+                'centerScale': watermark.CENTER_SCALE,
+                'cornerScale': watermark.CORNER_SCALE,
+                'defaults': self._initial_watermark_settings(),
+                'drafts': drafts,
+                'clients': clients,
+            },
+        }
 
     def get(self, request, *args, **kwargs):
         self._load_scope()
         return super().get(request, *args, **kwargs)
 
-    def _invalid(self, upload_form, label_formset):
+    def _invalid(self, upload_form, label_formset, watermark_form=None):
         extra = {'label_formset': label_formset} if self.uses_labels else {}
+        if watermark_form is not None:
+            extra['watermark_form'] = watermark_form
         return self.render_to_response(self.get_context_data(upload_form=upload_form, **extra))
 
     # ── Chunked upload: create -> chunk* -> publish ──────────────────
@@ -575,13 +624,18 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             return None, self._error(_('Изберете валидна резервация.'))
 
         reservation = upload_form.cleaned_data['reservation']
-        gallery = Gallery.objects.filter(
-            gallery_type=self.gallery_type, draft_reservation=reservation,
-            published_at__isnull=True,
-        ).first()
+        gallery = self._draft_for(reservation)
+        settings_form = self._submitted_watermark_settings(request, gallery)
+        if settings_form is not None and not settings_form.is_valid():
+            return None, self._error(_('Невалидни настройки на водния знак.'))
+        if settings_form is not None and gallery is not None:
+            for field, value in settings_form.cleaned_data.items():
+                setattr(gallery, field, value)
+            gallery.save(update_fields=list(settings_form.cleaned_data))
         if gallery is None:
             gallery = Gallery.objects.create(
                 gallery_type=self.gallery_type, draft_reservation=reservation,
+                **(settings_form.cleaned_data if settings_form is not None else {}),
             )
             if self.uses_labels:
                 _create_photo_labels(gallery, label_formset)
@@ -593,6 +647,33 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
             gallery.photo_labels.all().delete()
             _create_photo_labels(gallery, label_formset)
         return gallery, None
+
+    def _draft_for(self, reservation):
+        return Gallery.objects.filter(
+            gallery_type=self.gallery_type, draft_reservation=reservation,
+            published_at__isnull=True,
+        ).first()
+
+    def _submitted_watermark_settings(self, request, gallery):
+        """The bound Watermark Settings form for a create, or None when the
+        settings are not taken from the page: a final upload, or a draft whose
+        Images were already watermarked with its stored settings. A field the
+        request leaves out keeps the draft's value, or the studio default for
+        a new draft."""
+        if not self.uses_watermark_settings:
+            return None
+        if gallery is not None and gallery.images.exists():
+            return None
+        base = watermark.settings_of(gallery) if gallery else self._initial_watermark_settings()
+        base.update({field: request.POST[field] for field in watermark.SETTING_FIELDS if field in request.POST})
+        return WatermarkSettingsForm(base)
+
+    def _initial_watermark_settings(self):
+        """A proofing draft starts from the studio's defaults as they are now;
+        later changes to the defaults never reach it."""
+        if self.gallery_type != Gallery.TYPE_PROOFING:
+            return {}
+        return watermark.settings_of(SiteConfiguration.get_solo())
 
     def _step_create(self, request):
         gallery, error = self._create_draft(request)
@@ -715,10 +796,15 @@ class GalleryUploadBaseView(PhotographerModeMixin, LoginRequiredMixin, TemplateV
         label_formset = ProofingLabelFormSet(request.POST, prefix='labels') if self.uses_labels else None
         if not upload_form.is_valid() or (self.uses_labels and not label_formset.is_valid()):
             return self._invalid(upload_form, label_formset)
+        settings_form = self._submitted_watermark_settings(
+            request, self._draft_for(upload_form.cleaned_data['reservation']),
+        )
+        if settings_form is not None and not settings_form.is_valid():
+            return self._invalid(upload_form, label_formset, settings_form)
 
         gallery, error = self._create_draft(request)
         if error:
-            return self._invalid(upload_form, label_formset)
+            return self._invalid(upload_form, label_formset, settings_form)
         # _create_draft may have handed back a draft built up by earlier
         # chunked sessions, which must survive anything that goes wrong here.
         had_earlier_work = gallery.images.exists()
@@ -772,6 +858,7 @@ class ProofingGalleryUploadView(GalleryUploadBaseView):
     reservation_field = 'gallery'
     page_title = _lazy('Качване на галерия за преглед')
     uses_labels = True
+    uses_watermark_settings = True
 
     def _eligible_reservations(self):
         return Reservation.objects.filter(gallery__isnull=True, date__lte=timezone.localdate())
@@ -872,8 +959,9 @@ def add_proofing_images(request, reservation_id):
             # back but stored files don't, so remove whatever was written.
             logger.exception('Adding images to the gallery of reservation %s failed', reservation.pk)
             for image in images:
-                if image.image and image.image._committed:
-                    delete_file_from_gcs(image.image.name)
+                for field_file in (image.image, image.thumbnail):
+                    if field_file and field_file._committed:
+                        delete_file_from_gcs(field_file.name)
             error = _('Нито една снимка не беше добавена. Възникна грешка при обработката на снимките.')
 
     if error is None:
@@ -909,7 +997,7 @@ def _marked_images_queryset(reservation):
         return Image.objects.none()
     return (
         Image.objects.filter(gallery=reservation.gallery, proof__is_marked=True)
-        .select_related('proof').prefetch_related('proof__labels').order_by('order')
+        .select_related('proof').prefetch_related('proof__labels').order_by('order', 'id')
     )
 
 
@@ -921,17 +1009,12 @@ class MarkedPhotosView(PhotographerModeMixin, LoginRequiredMixin, TemplateView):
         reservation = _get_owned_reservation_for_photo_workflow(self.request, self.kwargs['reservation_id'])
         context['title'] = _('Маркирани снимки')
         context['reservation'] = reservation
-        context['marked_images'] = list(_marked_images_queryset(reservation))
+        marked_images = list(_marked_images_queryset(reservation))
+        for image in marked_images:
+            # Straight from storage, not through Django (ADR 0006).
+            image.thumbnail_url = _proof_image_urls(image)['thumbnail']
+        context['marked_images'] = marked_images
         return context
-
-
-@login_required
-def serve_marked_photo_image(request, reservation_id, image_id):
-    if not settings.IS_PHOTOGRAPHER_WEBSITE:
-        raise Http404
-    reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    image = get_object_or_404(_marked_images_queryset(reservation), pk=image_id)
-    return FileResponse(image.image.open('rb'))
 
 
 @login_required
@@ -939,9 +1022,14 @@ def download_marked_photo(request, reservation_id, image_id):
     if not settings.IS_PHOTOGRAPHER_WEBSITE:
         raise Http404
     reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    image = get_object_or_404(_marked_images_queryset(reservation), pk=image_id)
-    filename = os.path.basename(image.image.name)
-    return FileResponse(image.image.open('rb'), as_attachment=True, filename=filename)
+    image = get_object_or_404(_downloadable_marked_images(reservation), pk=image_id)
+    return FileResponse(image.image.open('rb'), as_attachment=True, filename=image.download_name)
+
+
+def _downloadable_marked_images(reservation):
+    """Marked Images safe to hand out: one without a thumbnail still holds
+    the unwatermarked original (ADR 0007)."""
+    return _marked_images_queryset(reservation).exclude(thumbnail='')
 
 
 def _zip_images_response(images, filename):
@@ -949,9 +1037,12 @@ def _zip_images_response(images, filename):
     with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_STORED) as archive:
         used_names = set()
         for image in images:
-            name = os.path.basename(image.image.name)
-            if name in used_names:
-                name = f'{image.pk}-{name}'
+            name = image.download_name
+            stem, ext = os.path.splitext(name)
+            suffix = 2
+            while name in used_names:
+                name = f'{stem}-{suffix}{ext}'
+                suffix += 1
             used_names.add(name)
             with image.image.open('rb') as source:
                 archive.writestr(name, source.read())
@@ -967,7 +1058,7 @@ def download_marked_photos_zip(request, reservation_id):
     if not settings.IS_PHOTOGRAPHER_WEBSITE:
         raise Http404
     reservation = _get_owned_reservation_for_photo_workflow(request, reservation_id)
-    images = _marked_images_queryset(reservation)
+    images = _downloadable_marked_images(reservation)
     return _zip_images_response(images, f'marked-photos-reservation-{reservation.pk}.zip')
 
 
@@ -1244,119 +1335,60 @@ def _get_owned_proofing_image(request, image_id):
     return image, reservation
 
 
-PROOF_IMAGE_SALT = 'photo_proofing_image'
-PROOF_IMAGE_MAX_AGE = 60 * 60 * 6  # 6 hours — one browsing session's worth
+PROOF_URL_BLOCK_SECONDS = 6 * 60 * 60
 
 
-def _proof_image_token(image_id, user_id):
-    return signing.dumps({'image_id': image_id, 'user_id': user_id}, salt=PROOF_IMAGE_SALT)
+def _proof_url_expiry():
+    """The end of the 6-hour block after the current one: every URL signed
+    within a block shares it, and each lives at least 6 hours."""
+    now = int(timezone.now().timestamp())
+    block_start = now - now % PROOF_URL_BLOCK_SECONDS
+    return datetime.fromtimestamp(block_start + 2 * PROOF_URL_BLOCK_SECONDS, tz=dt_timezone.utc)
 
 
-# Bump when the watermark changes: derivatives are cached by path, so a new
-# version is what makes every client get a freshly watermarked copy. Older
-# files stay in the image's folder and are evicted with it (signals.py).
+def _proof_image_urls(image):
+    """Signed thumbnail and viewer URLs for a proofing Image: the only way a
+    page gets a proof file's URL.
 
-PROOF_DERIVATIVE_VERSION = 4
-
-
-# Bundled, not a system font: shared hosting has no DejaVu and Pillow's
-# built-in fallback font has no Cyrillic, so client names rendered as boxes.
-WATERMARK_FONT_PATH = os.path.join(os.path.dirname(__file__), 'fonts', 'DejaVuSans.ttf')
-
-
-def _proof_derivative_path(image_id, user_id):
-    digest = hashlib.sha256(f'{image_id}:{user_id}:{settings.SECRET_KEY}'.encode()).hexdigest()[:32]
-    return f'proof_derivatives/{image_id}/{digest}-v{PROOF_DERIVATIVE_VERSION}.webp'
-
-
-def _watermark_font_size(width, height):
-    """Sized off the shorter side, so a landscape frame gets the same text as
-    a portrait one. Sizing off the width made landscape text ~1.5x larger,
-    big enough to cover faces."""
-    return max(min(width, height) // 40, 14)
-
-
-def _generate_proof_derivative(image, user, watermark_identifier):
-    path = _proof_derivative_path(image.pk, user.pk)
-    if default_storage.exists(path):
-        return path
-
-    with image.image.open('rb') as source:
-        original = PILImage.open(source).convert('RGB')
-        original.load()
-
-    original.thumbnail((1600, 1600), PILImage.LANCZOS)
-    width, height = original.size
-
-    layer = PILImage.new('RGBA', (width * 2, height * 2), (0, 0, 0, 0))
-    font_size = _watermark_font_size(width, height)
-    try:
-        font = ImageFont.truetype(WATERMARK_FONT_PATH, size=font_size)
-    except OSError:
-        font = ImageFont.load_default(size=font_size)
-    draw = ImageDraw.Draw(layer)
-    # Spacing follows the identifier's rendered width, so a long client name
-    # never overprints itself and the tracking code stays legible. Rows are
-    # staggered (brick pattern) so no clean diagonal strip is left bare.
-    stroke = max(font_size // 14, 1)
-    step_x = int(draw.textlength(watermark_identifier, font=font)) + font_size * 3
-    step_y = font_size * 4
-    for row, y in enumerate(range(0, layer.height, step_y)):
-        offset = step_x // 2 if row % 2 else 0
-        for x in range(-offset, layer.width, step_x):
-            # White text with a dark outline reads on bright and dark areas alike.
-            draw.text(
-                (x, y), watermark_identifier, font=font, fill=(255, 255, 255, 110),
-                stroke_width=stroke, stroke_fill=(0, 0, 0, 80),
-            )
-    layer = layer.rotate(-30, expand=False, resample=PILImage.BICUBIC)
-    layer = layer.crop((width // 2, height // 2, width // 2 + width, height // 2 + height))
-
-    watermarked = PILImage.alpha_composite(original.convert('RGBA'), layer).convert('RGB')
-    buffer = BytesIO()
-    watermarked.save(buffer, format='WEBP', quality=80)
-    buffer.seek(0)
-    default_storage.save(path, ContentFile(buffer.read()))
-    return path
-
-
-PROOF_URL_TTL = timedelta(minutes=15)
+    An Image without a thumbnail predates watermarking at upload, so its
+    stored file is the unwatermarked original (ADR 0007): both URLs are None.
+    """
+    if not image.thumbnail:
+        return {'thumbnail': None, 'viewer': None}
+    return {
+        'thumbnail': _signed_proof_url(image.thumbnail.name),
+        'viewer': _signed_proof_url(image.image.name),
+    }
 
 
 def _signed_proof_url(path):
-    """Signed URL for a watermarked client proof, expiring in 15 minutes.
+    """Signed URL for a stored proof file, the same for the same file all
+    through a 6-hour block so the browser cache works (ADR 0006).
 
-    Scoped to the proofing path on purpose: raising the backend-wide
-    GS_EXPIRATION would also reshape the public marketing image URLs.
+    V2 signing on purpose: a V4 URL carries its signing time (X-Goog-Date),
+    so it changes every second whatever the expiry. Scoped to proofing:
+    changing the backend-wide GS_EXPIRATION would also reshape the public
+    marketing image URLs.
+
+    None for an empty path: signing it would sign the bucket root, and a
+    signed GET on the bucket lists its objects.
     """
+    if not path:
+        return None
     try:
-        return default_storage.url(path, parameters={'expiration': PROOF_URL_TTL})
+        return default_storage.url(path, parameters={'expiration': _proof_url_expiry(), 'version': 'v2'})
     except TypeError:
         # The active storage backend (e.g. local FileSystemStorage in dev) doesn't
-        # support signed/expiring URLs — fall back to its plain url().
-        logger.warning('Storage backend does not support expiring URLs; serving a non-expiring URL for %s', path)
+        # support signed/expiring URLs — fall back to its plain url(). Warned
+        # once per process: a page signs every photo on it.
+        global _warned_unsigned_proof_urls
+        if not _warned_unsigned_proof_urls:
+            _warned_unsigned_proof_urls = True
+            logger.warning('Storage backend does not support expiring URLs; serving non-expiring proof URLs')
         return default_storage.url(path)
 
 
-@login_required
-def serve_proof_image(request, token):
-    try:
-        data = signing.loads(token, salt=PROOF_IMAGE_SALT, max_age=PROOF_IMAGE_MAX_AGE)
-    except signing.BadSignature:
-        raise PermissionDenied
-
-    if data['user_id'] != request.user.id:
-        raise PermissionDenied
-
-    referer = request.META.get('HTTP_REFERER')
-    if referer:
-        referer_host = referer.split('//', 1)[-1].split('/', 1)[0].split(':', 1)[0].lower()
-        if not validate_host(referer_host, settings.ALLOWED_HOSTS):
-            raise PermissionDenied
-
-    image, reservation = _get_owned_proofing_image(request, data['image_id'])
-    path = _generate_proof_derivative(image, request.user, _proof_watermark_identifier(request.user, reservation))
-    return redirect(_signed_proof_url(path))
+_warned_unsigned_proof_urls = False
 
 
 def _reject_if_finalized(reservation):
@@ -1370,21 +1402,22 @@ PROOF_FILTERS = ('all', 'marked', 'finalized')
 
 
 def _proof_watermark_identifier(client, reservation):
-    return f'{client.get_full_name() or client.phone_number or client.email} · #{reservation.pk}'
+    return client_identity(client, reservation)
 
 
-def _photo_proofing_context(request, reservation, image_url):
+def _photo_proofing_context(request, reservation):
     """The Photo Proofing page's context for `reservation`, shared by the
     client's own page and the Client Preview so the two render identically.
-    `image_url(image_id)` gives each photo's URL; watermarks always carry the
-    reservation's client."""
+    Photos link straight to their stored, watermarked files (ADR 0006/0007),
+    so the browser never asks Django for an image."""
     client = reservation.user
     is_finalized = reservation.is_proofing_finalized
     current_filter = request.GET.get('filter', 'all')
     if current_filter not in PROOF_FILTERS:
         current_filter = 'all'
 
-    images = reservation.gallery.images.all()
+    # `id` breaks ties in `order`, so a photo can't repeat or vanish between pages.
+    images = reservation.gallery.images.order_by('order', 'id')
     total_photos = images.count()
     marked_total = ImageProof.objects.filter(
         image__gallery=reservation.gallery, is_marked=True,
@@ -1412,16 +1445,18 @@ def _photo_proofing_context(request, reservation, image_url):
     frame_numbers = {
         pk: index
         for index, pk in enumerate(
-            reservation.gallery.images.values_list('pk', flat=True), start=1,
+            reservation.gallery.images.order_by('order', 'id').values_list('pk', flat=True), start=1,
         )
     }
     photos = []
     for img in page_obj.object_list:
         proof = proofs.get(img.pk)
+        urls = _proof_image_urls(img)
         photos.append({
             'id': img.pk,
             'number': frame_numbers.get(img.pk),
-            'url': image_url(img.pk),
+            'thumbnail_url': urls['thumbnail'],
+            'viewer_url': urls['viewer'],
             'alt': img.alt_text,
             # Drives the uncropped tile; None (dimensions not yet recorded)
             # makes the tile fall back to a 4:5 crop.
@@ -1463,11 +1498,7 @@ class PhotoProofingGallery(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        user_pk = self.request.user.pk
-        context.update(_photo_proofing_context(
-            self.request, self.reservation,
-            lambda image_id: reverse('photo_proofing_image', args=[_proof_image_token(image_id, user_pk)]),
-        ))
+        context.update(_photo_proofing_context(self.request, self.reservation))
         return context
 
 
@@ -1489,25 +1520,9 @@ class ClientPreviewView(PhotographerModeMixin, LoginRequiredMixin, TemplateView)
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         reservation = _get_client_preview_reservation(self.request, self.kwargs['reservation_id'])
-        context.update(_photo_proofing_context(
-            self.request, reservation,
-            lambda image_id: reverse('client_preview_image', args=[reservation.pk, image_id]),
-        ))
+        context.update(_photo_proofing_context(self.request, reservation))
         context['is_preview'] = True
         return context
-
-
-@login_required
-def serve_client_preview_image(request, reservation_id, image_id):
-    """The client's own Proof Derivative (same file, same watermark), served
-    to the specialist/staff opening Client Preview."""
-    if not settings.IS_PHOTOGRAPHER_WEBSITE:
-        raise Http404
-    reservation = _get_client_preview_reservation(request, reservation_id)
-    image = get_object_or_404(Image, pk=image_id, gallery_id=reservation.gallery_id)
-    client = reservation.user
-    path = _generate_proof_derivative(image, client, _proof_watermark_identifier(client, reservation))
-    return redirect(_signed_proof_url(path))
 
 
 @login_required
