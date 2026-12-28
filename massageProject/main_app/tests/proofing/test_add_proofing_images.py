@@ -20,7 +20,7 @@ from massageProject.main_app.views import ADD_PROOFING_IMAGES_MAX
 
 
 @override_settings(IS_PHOTOGRAPHER_WEBSITE=True)
-class AddProofingImagesTest(TestCase):
+class AddProofingImagesTestBase(TestCase):
     def setUp(self):
         self.tmp_media = tmp_media = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp_media, ignore_errors=True)
@@ -92,6 +92,8 @@ class AddProofingImagesTest(TestCase):
         self.client = Client()
         self.url = reverse('add_proofing_images', args=[self.reservation.pk])
 
+
+class AddProofingImagesTest(AddProofingImagesTestBase):
     def _post(self, images, **extra):
         return self.client.post(self.url, {'images': images, **extra})
 

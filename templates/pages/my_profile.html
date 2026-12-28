@@ -440,6 +440,21 @@
     }
   });
 
+  document.addEventListener('click', function (e) {
+    var modal = document.querySelector(SECTION + ' #offline-selection-modal');
+    if (!modal) return;
+    var opener = e.target.closest(SECTION + ' .js-offline-selection-open');
+    if (opener) {
+      e.preventDefault();
+      closeActionMenus();
+      modal.querySelector('form').action = opener.dataset.action;
+      modal.querySelector('.js-offline-selection-warning').hidden = !('hasClientInput' in opener.dataset);
+      modal.style.display = 'flex';
+    } else if (e.target === modal || e.target.closest('.js-offline-selection-close')) {
+      modal.style.display = 'none';
+    }
+  });
+
   // Row "▾" menus. Fixed-positioned under their toggle so the table's overflow doesn't clip them.
   function closeActionMenus(except) {
     document.querySelectorAll(SECTION + ' .action-menu:not([hidden])').forEach(function (menu) {

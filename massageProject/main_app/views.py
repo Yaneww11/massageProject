@@ -19,7 +19,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _, gettext_lazy as _lazy
 from datetime import datetime, timedelta, timezone as dt_timezone
 from django.db import IntegrityError, transaction
-from django.db.models import Count, Max, Q, Value
+from django.db.models import Count, Exists, Max, OuterRef, Q, Value
 from django.db.models.functions import Concat
 from django.contrib import messages
 from django.core.cache import cache
@@ -896,6 +896,33 @@ def mark_finals_delivered(request, reservation_id):
     return _redirect_to_profile_table(request)
 
 
+@login_required
+@require_POST
+def record_offline_selection(request, reservation_id):
+    """Record that the client chose their photos outside the site, moving a
+    reservation awaiting review on to editing. Sends no email. The gallery's
+    images are deleted later by the purge_finalized_proofs cron command."""
+    if not settings.IS_PHOTOGRAPHER_WEBSITE:
+        raise Http404
+    _get_owned_reservation_for_photo_workflow(request, reservation_id)
+    try:
+        with transaction.atomic():
+            # Locked and re-read, so the phase check sees a review the client
+            # has finalized since the page was loaded.
+            reservation = get_object_or_404(Reservation.objects.select_for_update(), pk=reservation_id)
+            allowed = reservation.phase == Reservation.PHASE_AWAITING_REVIEW
+            if allowed:
+                reservation.record_offline_selection()
+    except ValidationError as exc:
+        messages.error(request, ' '.join(exc.messages))
+    else:
+        if allowed:
+            messages.success(request, _('Отбелязано е, че клиентът е избрал снимките извън сайта.'))
+        else:
+            messages.error(request, _('Резервацията вече не изчаква преглед от клиента.'))
+    return _redirect_to_profile_table(request)
+
+
 # One plain request, no chunking: kept small so the WebP conversion of the
 # whole batch stays inside the gunicorn timeout (see GALLERY_UPLOAD_CHUNK_SIZE).
 # If production starts timing out, lower this rather than adding chunking.
@@ -1151,7 +1178,17 @@ def _build_reservations_table_context(request, base_qs, is_staff):
     recent first — mirroring the client profile's active/past convention."""
     is_photographer = settings.IS_PHOTOGRAPHER_WEBSITE
 
-    qs = base_qs.select_related('service', 'specialist', 'user')
+    qs = base_qs.select_related('service', 'specialist', 'user').annotate(
+        has_marked_images=Exists(
+            ImageProof.objects.filter(image__gallery_id=OuterRef('gallery_id'), is_marked=True)
+        ),
+        has_client_input=Exists(
+            ImageProof.objects.filter(
+                Q(is_marked=True) | Q(labels__isnull=False) | ~Q(comment=''),
+                image__gallery_id=OuterRef('gallery_id'),
+            )
+        ),
+    )
 
     phase_choices = list(Reservation.PHOTO_PHASE_CHOICES) if is_photographer else []
     phase_choices += [c for c in Reservation.STATUS_CHOICES if c[0] != Reservation.STATUS_DELETED]
@@ -1325,11 +1362,12 @@ def _get_reviewable_proofing_reservation(user):
 
 
 def _get_owned_proofing_image(request, image_id):
+    """Locks the reservation, so the review cannot be closed between the
+    caller's finalized check and its write. Call inside transaction.atomic."""
     image = get_object_or_404(Image, pk=image_id)
-    try:
-        reservation = image.gallery.reservations
-    except Reservation.DoesNotExist:
-        raise Http404
+    reservation = get_object_or_404(
+        Reservation.all_objects.select_for_update(), gallery_id=image.gallery_id,
+    )
     if reservation.user_id != request.user.id:
         raise Http404
     return image, reservation
@@ -1527,6 +1565,7 @@ class ClientPreviewView(PhotographerModeMixin, LoginRequiredMixin, TemplateView)
 
 @login_required
 @require_POST
+@transaction.atomic
 def mark_photo(request, image_id):
     image, reservation = _get_owned_proofing_image(request, image_id)
     blocked = _reject_if_finalized(reservation)
@@ -1540,6 +1579,7 @@ def mark_photo(request, image_id):
 
 @login_required
 @require_POST
+@transaction.atomic
 def toggle_photo_label(request, image_id, label_id):
     image, reservation = _get_owned_proofing_image(request, image_id)
     blocked = _reject_if_finalized(reservation)
@@ -1557,6 +1597,7 @@ def toggle_photo_label(request, image_id, label_id):
 
 @login_required
 @require_POST
+@transaction.atomic
 def save_photo_comment(request, image_id):
     image, reservation = _get_owned_proofing_image(request, image_id)
     blocked = _reject_if_finalized(reservation)
@@ -1577,12 +1618,16 @@ def finalize_photo_proofing(request):
     reservation = _get_current_proofing_reservation(request.user)
     if not reservation:
         raise Http404
-    if reservation.is_proofing_finalized:
-        return JsonResponse({'success': False, 'error': _('Прегледът вече е финализиран.')}, status=403)
-    marked_count = ImageProof.objects.filter(image__gallery=reservation.gallery, is_marked=True).count()
-    if marked_count == 0:
-        return JsonResponse({'success': False, 'error': _('Маркирайте поне една снимка.')}, status=400)
-    reservation.finalize_proofing()
+    with transaction.atomic():
+        # Locked and re-read: the specialist may have just closed the review
+        # as an Offline Selection.
+        reservation = get_object_or_404(Reservation.objects.select_for_update(), pk=reservation.pk)
+        if reservation.is_proofing_finalized:
+            return JsonResponse({'success': False, 'error': _('Прегледът вече е финализиран.')}, status=403)
+        marked_count = ImageProof.objects.filter(image__gallery=reservation.gallery, is_marked=True).count()
+        if marked_count == 0:
+            return JsonResponse({'success': False, 'error': _('Маркирайте поне една снимка.')}, status=400)
+        reservation.finalize_proofing()
     messages.success(request, _('Изборът ви е финализиран. Благодарим ви!'))
     if settings.IS_PHOTOGRAPHER_WEBSITE:
         send_marks_finalized_email(reservation)
