@@ -46,6 +46,8 @@
       </div>
       {% endfor %}
     </div>
+    {% elif reservation.is_offline_selection %}
+    <p class="empty-state-msg">{% trans "Клиентът е избрал снимките извън сайта." %}</p>
     {% else %}
     <p class="empty-state-msg">{% trans "Клиентът все още не е маркирал снимки." %}</p>
     {% endif %}

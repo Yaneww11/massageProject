@@ -20,6 +20,10 @@ _Avoid_: tag, category
 The one-way action that closes Photo Proofing for a Reservation. Once finalized, the client can no longer change any ImageProof state; only an admin can unlock it to allow further changes.
 _Avoid_: submitting, locking
 
+**Offline Selection**:
+The specialist or staff recording that the client chose their photos outside the site (the Proofing Gallery was not used for the choice). It closes Photo Proofing the way Finalizing does, so the Reservation moves to editing, but no Image is marked: any marks the client left are discarded and the Proofing Gallery's Proof Derivatives are deleted, since the originals are on the specialist's computer and the choice was made elsewhere. Sends no email.
+_Avoid_: manual finalizing, skipping review
+
 **Proof Derivative**:
 The watermarked copy of an Image that a Proofing Gallery keeps instead of the original. It is made when the Image is uploaded, carries the client's identity and the gallery's Watermark Settings, and is the only copy the site ever stores. The original stays on the photographer's computer and is found again by its original file name.
 _Avoid_: preview, thumbnail, derivative cache

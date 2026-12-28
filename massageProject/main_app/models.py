@@ -404,7 +404,8 @@ class Reservation(models.Model):
             'предадени на <дата>“, а в таблицата с резервации на специалиста и персонала '
             'резервацията се води като доставена и бутонът „Маркирай като предадени“ не се '
             'показва. Попълва се от този бутон, но може да се зададе или изчисти и на ръка '
-            'тук. Може да се зададе само след като клиентът е финализирал прегледа на снимките си.'
+            'тук. Може да се зададе само след като клиентът е финализирал прегледа на снимките си '
+            'или е отбелязано, че е избрал снимките извън сайта.'
         ),
     )
 
@@ -414,7 +415,8 @@ class Reservation(models.Model):
             'Отбележете, когато галерията е готова и клиентът трябва да прегледа и '
             'маркира снимките си в профила си. Показва се на страницата за преглед на '
             'снимки в профила на клиента, докато отметката е включена — автоматично '
-            'се изключва, след като клиентът финализира избора си. Докато е включена, '
+            'се изключва, след като клиентът финализира избора си или специалистът/персоналът '
+            'отбележи „Клиентът избра извън сайта“ в таблицата с резервации. Докато е включена, '
             'в таблицата с резервации на специалиста и персонала до резервацията се '
             'показва бутонът „Преглед като клиент“, с който може да се види страницата '
             'за преглед на снимки така, както я вижда клиентът.'
@@ -430,7 +432,8 @@ class Reservation(models.Model):
         null=True, blank=True,
         help_text=_(
             'Кога клиентът е финализирал избора на снимки от страницата за преглед на '
-            'снимки от резервацията си. Докато е попълнено, клиентът вижда страницата '
+            'снимки от резервацията си, или кога специалистът/персоналът е отбелязал „Клиентът '
+            'избра извън сайта“. Докато е попълнено, клиентът вижда страницата '
             'като заключена за преглед.'
         ),
     )
@@ -600,6 +603,27 @@ class Reservation(models.Model):
         self.proofing_finalized_at = timezone.now()
         self.need_client_review = False
         self.save(update_fields=['proofing_finalized_at', 'need_client_review'])
+
+    def record_offline_selection(self):
+        """Close the review for a client who chose their photos outside the site.
+        Any marks they left here are dropped, so purge_finalized_proofs() clears
+        the whole gallery; proofs_purged_at is reset so that also happens for a
+        review that was purged once and then unlocked."""
+        with transaction.atomic():
+            ImageProof.objects.filter(image__gallery_id=self.gallery_id).delete()
+            self.proofs_purged_at = None
+            self.save(update_fields=['proofs_purged_at'])
+            self.finalize_proofing()
+
+    @property
+    def is_offline_selection(self):
+        """Derived, not stored: a client cannot finalize without marking at
+        least one Image, so a finalized gallery with no marks was closed by
+        record_offline_selection()."""
+        return bool(
+            self.proofing_finalized_at and self.gallery_id
+            and not ImageProof.objects.filter(image__gallery_id=self.gallery_id, is_marked=True).exists()
+        )
 
     def unlock_proofing(self):
         self.proofing_finalized_at = None
